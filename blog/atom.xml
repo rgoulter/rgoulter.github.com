@@ -11,8 +11,63 @@
         <email>richard.goulter+blog@gmail.com</email>
         
     </author>
-    <updated>2026-06-09T00:00:00Z</updated>
+    <updated>2026-11-15T00:00:00Z</updated>
     <entry>
+    <title>Anno 2070</title>
+    <link href="http://www.rgoulter.com/blog//posts/games/2026-11-15-anno-2070.html" />
+    <id>http://www.rgoulter.com/blog//posts/games/2026-11-15-anno-2070.html</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html"><![CDATA[<p>So I finally got around to playing Anno 2070.</p>
+<p>It had been sitting in my Steam library for some time,
+and I’d taken one go at it years ago,
+but never made it passed the tutorial.</p>
+<p>Picking it up again, I was able to complete the campaign,
+and I’ve put a few hours into a freeplay game.</p>
+<p>I hadn’t played any of the other Anno games before.</p>
+<p><em>Loosely</em>, Anno 2070 is a city-building RTS-ish game,
+focused on constructing systems for a balanced economy.</p>
+<p>Loosely, the closest thing it reminds me of is Factorio. And with my Factorio hat on… Factorio is better at being Factorio.</p>
+<p>I think both games scratch similar itches: systems sandboxes, where you make <em>your</em> systems.</p>
+<p>With Factorio: overall you build up logistics systems.<br />
+You gotta automate mining inputs, getting them from where they’ve been gathered to the factories which need them. The main constraint of the game is having to physically lay things out. (It’s not necessarily about finite space so much as like: e.g. you’ve got two lanes of inputs, how to split off from each lane without disrupting the current system). As the game progresses, you get more complex and sophisticated tools for automation, with different advantages and disadvantages. (e.g. you can use belts to move items around; or robots; or trains; and each is good for different things).<br />
+Factorio’s setting? Practically an infinitely large ‘pangea’. Or you could say Space Age adds “space” and spaceships for connecting between different worlds.<br />
+Factorio has combat; but, you can also play on peaceful; and at a certain point, typically combat comes across more as pressure on the logistics system than as a crucial aspect of the game.</p>
+<p>Anno’s focus is on the economics of it, rather than the logistics, as such.</p>
+<p>The game primarily takes place on islands.<br />
+You have some capital, and can mine resources from the island as well as farm food. You get more money primarily by creating worker houses.<br />
+The core loop, essentially: you build more worker houses; you scale out the income by building more houses, and scale up the income by providing items which come from increasingly more complicated production chains. (e.g. at the start, the workers just want fish, which can simply be gathered by fishing boats; tier 3 workers want food which involves combining different items together; e.g. taking wheat and making it into pasta, then producing a pasta dish by combining this with vegetables).</p>
+<p>Logistics? All the storage on the island is shared; logistics is abstracted away. (Though, you do need to ensure there’s a road from the item producer to an island storage depot).<br />
+Inter-island requires using ships to load/unload items from one port to another.</p>
+<p>Combat? Anno’s combat looks more like an RTS, in the sense that if you’ve got units you’d control them as you would in an RTS game.<br />
+I’m .. hestitant to otherwise call it like an RTS. Maybe ’cause I’m not playing the game at a good enough level. But it just doesn’t feel like, say, Age of Empires to me. Anno feels like a game where it’s satisfying to build a system; and the military aspects are secondary.<br />
+From what I’ve played, seems that, say, Anno keeps the combat less of a focus by making defensive structures relatively powerful.</p>
+<p>Constraints?<br />
+Well.<br />
+Since Anno doesn’t fuss with logistics the same way Factorio does, of course there are other constraints.<br />
+It feels like <em>what</em> resources you can gather on each island is quite limited. A limited number of mining sites; a limited set of what can be gathered on each island. – e.g. you might want “vegetables, rice” to make some food for a higher tier worker; and the island J1 might have vegetables, and island J2 might have rice, so you have to build a trade network in order to bring these together..<br />
+The islands can be relatively small, too; and so “can you lay out the farms in this constrained space” is its own challenge.<br />
+The game’s setting is also post-global-warming future. It’s bleak, it’s optimistic. But e.g. “environment health” is a resource; so you’ve got the option of using technologies which are more efficient in terms of maintenance cost or power use, but more damaging to the environment; or vice-versa.</p>
+<p>That environmental health dimension plays really well with the setting and with having to balance things.<br />
+(Come to think of it, Factorio also has pollution; where more pollution results in some rather upset locals giving you a piece of their mind. For Factorio, practically it’s just “do I have enough dakka to address this?”, though..).</p>
+<p>What Anno has, which Factorio doesn’t, is a whole bunch of diplomacy and trading.<br />
+My natural instinct playing the game is to build all the production systems myself.. – but, it’s possible (and often obviously a great idea) to have your islands pay money for the goods so they don’t have to produce the goods themselves, with the downside that you don’t necessarily have the stable supply of that good.</p>
+<p>Ah. Though another thing Anno 2070 lacks is clarity around the numbers as to how much of each item is being produced. That is, there’s no “this building produces X items per minute” or whatever.</p>
+<p>Other than combat, Anno 2070 will also try adding variety to the gameplay by having various sidequests. e.g. Deliver a certain amount of certain resources to some location; or escort some transport ship.<br />
+These are .. okay. They work better with the RTS-ish side of the game than the system building, I think.. – But I suppose that makes sense. You use the economic system building half to support the more action oriented parts.<br />
+(For Factorio, the end result from having a smoothly running system? Stuff like jetpacks and powerful railguns, which helped other parts of the game go smoother).</p>
+<p>Anyway.</p>
+<p>I think Anno 2070 and Factorio are loosely similar in terms of scratching that system building itch.<br />
+For both games, the default way of playing the game is that “freeplay” where there’s technically a way to win the game, but really the default is “the factory must grow”.</p>
+<p>I played through the campaign, since I thought that’s what you’re supposed to do with single player games.<br />
+The campaign does a decent job of slowly introducing the mechanics of the game, I guess.<br />
+It’s fine.<br />
+Anno’s core loop, of building systems, is satisfying, and that comes through.<br />
+Some of the constraints did seem a bit contrived IMO.<br />
+The campaign’s combat? I mean.. again, comparing with Factorio: I’d say in Factorio, combat is <em>there</em>, but combat integrates really well with the system building part of the game. You build munitions in your factory, use those munitions to support expanding the territory you control, and automate supplying your defenses. So, Factorio’s combat is essentially a logistics problem, in a game about logistics. – Whereas with Anno.. in the campaign, the combat felt more like an objective milestone to beat, rather than, say, a part of the economics.<br />
+– I feel that both games want to focus on the core loop of systems building which they both do quite well; as such, both would rather be “chill” rather than combat focused. But from what I’ve played, I’d say Anno 2070 doesn’t quite land this.</p>]]></summary>
+</entry>
+<entry>
     <title>Review of Elizabeth Boyle's "Tempted by the Night"</title>
     <link href="http://www.rgoulter.com/blog//posts/romance/2026-06-09-review-of-elizabeth-boyles-tempted-by-the-night.html" />
     <id>http://www.rgoulter.com/blog//posts/romance/2026-06-09-review-of-elizabeth-boyles-tempted-by-the-night.html</id>
@@ -1463,114 +1518,6 @@ Auto-reload is on. Simply save files over USB to run them or enter REPL to disab
 code.py output:
 
 ...</code></pre>]]></summary>
-</entry>
-<entry>
-    <title>Indicating Success on QMK Keyboards</title>
-    <link href="http://www.rgoulter.com/blog//posts/programming/2024-06-23-indicating-success-on-qmk-keyboards.html" />
-    <id>http://www.rgoulter.com/blog//posts/programming/2024-06-23-indicating-success-on-qmk-keyboards.html</id>
-    <published>2024-06-23T00:00:00Z</published>
-    <updated>2024-06-23T00:00:00Z</updated>
-    <summary type="html"><![CDATA[<p>In the previous post, I discussed ways of <a href="/blog/posts/programming/2024-06-16-using-the-qmk-leader-key-for-fancy-keyboard-functionality.html">using QMK leader key sequences in QMK keymaps</a>.</p>
-<p>One of the downsides with this is that QMK leader key sequences are handled only
-after a timeout (i.e. enter the key sequence, then wait a moment).</p>
-<p>One way of improving the UX of this is having the keyboard provide some feedback
-when a leader sequence is activated.</p>
-<p>The <a href="https://docs.qmk.fm/features/leader_key">QMK docs page for the Leader key
-sequences</a> gives an example using the
-<code>AUDIO</code> feature, with <code>PLAY_SONG</code>, and will play song indicating whether a
-leader key sequences was activated successfully or not.</p>
-<p>My keyboards don’t support the <code>AUDIO</code> feature.</p>
-<p>But, I do have keyboards with per-key RGB or with haptic feedback.</p>
-<p>The <code>leader_end_user</code> function (which handles leader key sequences after
-timeout) can be updated with:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> leader_end_user<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">bool</span> did_leader_succeed <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>leader_sequence_two_keys<span class="op">(</span>KC_Q<span class="op">,</span> KC_B<span class="op">))</span> <span class="op">{</span> <span class="co">// mnemonic: QMK Boot</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        reset_keyboard<span class="op">();</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span><span class="co">/* ... */</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="co">/* .... */</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        did_leader_succeed <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    leader_end_notify<span class="op">(</span>did_leader_succeed<span class="op">);</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>i.e. call some <code>leader_end_notify</code> function, unless the leader key sequence
-wasn’t recognised. (It’s conceptually neater to initialize <code>did_leader_succeed</code> with
-<code>false</code>, and only set it to <code>true</code> when handling a key sequence.. but, that
-would take more lines of code for the same effect).</p>
-<p>The <code>leader_end_notify</code> can be written like this:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> leader_end_notify<span class="op">(</span><span class="dt">bool</span> succeeded<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#    ifdef HAPTIC_ENABLE</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>succeeded <span class="op">&amp;&amp;</span> haptic_get_enable<span class="op">())</span> <span class="op">{</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        haptic_play<span class="op">();</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#    endif</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="pp">#    ifdef RGB_MATRIX_ENABLE</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    rgb_matrix_blink_start<span class="op">(</span>succeeded<span class="op">);</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="pp">#    endif</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>The <code>rgb_matrix_blink_start</code> is a function can is a bit trickier.</p>
-<p>On a split keyboard, it’s a bit difficult to communicate state between the
-master half and the slave half. – My first attempt, I tried using the
-<code>rgb_matrix_set_color_all</code> function; but, this didn’t update the RGB LEDs
-on the slave half.</p>
-<p>I work with this limitation by using the RGB matrix effects. The QMK framework’s
-split keyboard transport protocol already handles syncing state for RGB effects.</p>
-<p>So, we “blink” the keyboard by:</p>
-<ul>
-<li>setting the effect to “solid color” (white).</li>
-<li>waiting a bit.</li>
-<li>restoring the effect/color to what it was before.</li>
-</ul>
-<p>Hence, the implmentation, we have some extra state to store:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#ifdef RGB_MATRIX_ENABLE</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span>  old_mode               <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>HSV      old_hsv                <span class="op">=</span> <span class="op">{</span>HSV_OFF<span class="op">};</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="dt">uint32_t</span> rgb_matrix_blink_timer <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>     blinking_active        <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif</span></span></code></pre></div>
-<p>In <code>rgb_matrix_blink_start</code>, we store the current RGB effect and colour, and keep track of the time:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> rgb_matrix_blink_start<span class="op">(</span><span class="dt">bool</span> succeeded<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* impl. note: in order to get the &#39;blink&#39; to work across split keyboard,</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">     *  save the old mode &amp; hsv, then set to solid white.</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">     * The old mode &amp; hsv are then restored after some time,</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">     *  in the rgb_matrix_indicators_user callback.</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">     */</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    old_mode <span class="op">=</span> rgb_matrix_get_mode<span class="op">();</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    old_hsv  <span class="op">=</span> rgb_matrix_get_hsv<span class="op">();</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    rgb_matrix_mode_noeeprom<span class="op">(</span>RGB_MATRIX_SOLID_COLOR<span class="op">);</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>succeeded<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        rgb_matrix_sethsv_noeeprom<span class="op">(</span>HSV_WHITE<span class="op">);</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        rgb_matrix_sethsv_noeeprom<span class="op">(</span>HSV_RED<span class="op">);</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    rgb_matrix_blink_timer <span class="op">=</span> timer_read32<span class="op">();</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    blinking_active        <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> rgb_matrix_blink_end<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    rgb_matrix_mode_noeeprom<span class="op">(</span>old_mode<span class="op">);</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    rgb_matrix_sethsv_noeeprom<span class="op">(</span>old_hsv<span class="op">.</span>h<span class="op">,</span> old_hsv<span class="op">.</span>s<span class="op">,</span> old_hsv<span class="op">.</span>v<span class="op">);</span></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    blinking_active <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>and in <code>rgb_matrix_blink_end</code>, we restore the RGB effect and colour.</p>
-<p>This <code>rgb_matrix_blink_end</code> is called by a “housekeeping task”, which is called by QMK at the end of each scan loop.
-It simply checks the blink timer, and calls the blink end function if enough time has passed.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> housekeeping_task_user<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>blinking_active <span class="op">&amp;&amp;</span> timer_elapsed32<span class="op">(</span>rgb_matrix_blink_timer<span class="op">)</span> <span class="op">&gt;=</span> RGB_MATRIX_BLINK_INTERVAL<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        rgb_matrix_blink_end<span class="op">();</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>With this, I can now confidently be notified that a leader sequence succeeded,
-using either haptic feedback, or RGB matrix functionality.</p>
-<p>I expect that code for the <code>RGBLIGHT</code> QMK feature would be similar to the RGB matrix implementation above.</p>
-<p>So, e.g., if I use a leader key sequence to enable caps word, I can be confident
-caps word has activated. Or if I invoke a sequence and don’t see the keyboard
-‘blink’ (or don’t receive haptic feedback), then I can understand that I failed
-to enter a leader key sequence.</p>]]></summary>
 </entry>
 
 </feed>
