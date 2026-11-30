@@ -107,7 +107,7 @@ terminal emulator window, and not running it within tmux or
 <p>This can be used to connect a serial console to the UART output.</p>
 <p>The jumper on the FTDI board should be changed to 3V3.</p>
 <p>Connect a cable from the TX of the CH58x TX (A9) to the RX on the FTDI board.</p>
-<p><img src="../../blog/images/embedded/serial_uart_ftdi_weact_ch592.jpg" /></p>
+<p><img src="../../images/embedded/serial_uart_ftdi_weact_ch592.jpg" /></p>
 <p>Then, with the FTDI board connected to the computer, and the CH58x board
 powered, connecting to the serial console (<code>/dev/ttyUSB0</code> with baudrate 115200)
 should display output from Kirei:</p>
@@ -142,7 +142,7 @@ has some code that’s close to what we want.</p>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        usb_cdc.console.write(data)</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        usb_cdc.console.flush()</span></code></pre></div>
 <p>Connect a cable from the TX of the CH58x TX (A9) to the RX on the RP2040 board (GP1).</p>
-<p><img src="../../blog/images/embedded/serial_uart_weact_rp2040_weact_ch592.jpg" /></p>
+<p><img src="../../images/embedded/serial_uart_weact_rp2040_weact_ch592.jpg" /></p>
 <p>Then, with the RP2040 board connected to the computer, and the CH58x board powered,
 connecting to the serial console (<code>/dev/ttyACM0</code>) should display output from Kirei:</p>
 <pre><code>$ tio /dev/ttyACM0
