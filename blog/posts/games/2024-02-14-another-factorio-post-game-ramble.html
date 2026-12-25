@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -55,7 +51,7 @@ Ultimately, the whole ‘challenge’ of Factorio is finding a way to arrange th
 <p>This time, I played on a “ribbon world”. I also set the resource patches to be more frequent and richer (although didn’t change them to be bigger than normal). I decided to play on non-peaceful; but, disabled enemy expansion.</p>
 <p>“Ribbon world” limits the height of the map. – This adds some challenge to laying out the base. e.g. the limited vertical space constrains how ‘vertical’ any part of the factory can be; whereas horizontal space has to be cleared (especially on non-peaceful, where enemies have to be cleared), and inputs will end up <em>really far</em> from where they need to be.<br />
 On the flipside, the limited height makes defending from the enemies trivial: the enemies can only come from the left or the right, so you only need to worry about defending a tiny perimeter to the left and to the right.</p>
-<h2 id="compared-to-previous-playthroughs">Compared to Previous Playthroughs</h2>
+<h3 id="compared-to-previous-playthroughs">Compared to Previous Playthroughs</h3>
 <p>On my previous Factorio runs: I mostly stuck to peaceful, and have tried out different strategies for organising the factory.<br />
 I did complete a game of non-peaceful.. I’d say that the enemy attacks add some pushback and constraints. e.g. you need to supply defenses, and in order to expand the factory, you somewhat need to clear enemy bases.<br />
 In terms of strategies I’ve tried: I’ve tried the game without trains or even bots(!), I tried the game where I used trains to augment a ‘main bus’. I tried a game where I had the whole factory covered with the same bot network, and used this to supplement a main bus (albeit, resource patches were frequent, rich, and big).</p>
@@ -65,7 +61,7 @@ One inevitable problem is that the input requirements for your inputs might be l
 I’d hoped for a ‘stacking’ design which automatically could build itself (since the roboports from one part would be able to then build more roboports and other buildings, expanding the factory).<br />
 In hindsight, it was excessive to build roboports that covered the whole of the map. It didn’t really help with moving resources around great distances.</p>
 <p>For this ribbon world, for moving resources great distances, I opted to go for a train-based approach.</p>
-<h3 id="overview-of-the-strategy">Overview of the Strategy</h3>
+<h4 id="overview-of-the-strategy">Overview of the Strategy</h4>
 <p>Generally the strategy I wanted to take for this factory was: use trains to move resources around.</p>
 <p>I aimed to have four lanes of rails at the edge of the map: two on the top, two on the bottom. The idea being, train stations can branch-off from the inner pair of rails, whereas the outer pair of rails only ever has junctions to/from the inner pair of rails; trains need to slow down in order to stop, so hopefully this would reduce the need for trains to slow down before reaching their destination.</p>
 <p>Using trains then means: have train stations which load resources from mines, and then have groups of train stations which consume those resources (and provide more complex resources in turn).</p>
@@ -74,7 +70,7 @@ In hindsight, it was excessive to build roboports that covered the whole of the 
 In the early game, the enemy bases are quite far away. The enemy AI is passive, and only attacks in reaction to pollution from your factory reaching their base. It was easy for pace of conquest to outspeed pace of pollution, since the height of the map is limited.<br />
 However, it doesn’t take too long until conquering enemy bases become too formidable for the player to take on by themselves. Enemy defenses get so strong that it takes a lot of effort to make incremental progress against them. (Although part of the problem is the tank doesn’t control so well on the Nintendo Switch, I reckon).<br />
 In the late game, artillery outreaches the enemy.. so expanding the factory involves building up a wall &amp; some turrets, building out the railway to the wall, then using an artillery train to blast the enemy bases. – Notably, construction bots can be used to build out these, so it can be done without needing the player nearby.</p>
-<h3 id="what-went-well-scale">What Went Well: Scale</h3>
+<h4 id="what-went-well-scale">What Went Well: Scale</h4>
 <p>One of the challenges of Factorio’s late game is that high-tier items are really expensive, requiring many inputs.<br />
 e.g. The simple green circuits require a few iron and copper pieces. The more advanced red circuits then require a few green circuits, a few copper pieces, and a few bits of plastic. The most advanced blue circuits require <em>twenty</em> green circuits, and some red circuits, and some sulfuric acid. – Many of the late game items require hundreds of blue circuits to build.<br />
 As noted above, even if it’s not difficult to get inputs connected to a system, one of the problems using belts is hitting bandwidth limits.</p>
@@ -84,7 +80,7 @@ I suppose there must be a bandwidth limit on how many resources a rail allows, t
 – With belts, you need a belt that runs all the way from a particular input to where it’s consumed. More resources can be fed into the belt, but resources need to be fed into the belt <em>before</em> where they’re consumed from a belt.<br />
 With rail, there’s not this constraint. Resources loaded anywhere on a rail network will find their way to where they need to be unloaded in the rail network.</p>
 <p>This ends up making “scaling” relatively straightforward: getting more resources essentially either involves building up how many resources are produced at a particular location (e.g. adding more miners to an ore patch) i.e. “scaling vertically”, or by adding more stations to the rail network which produce that resource i.e. “scaling horizontally”.</p>
-<h3 id="practical-differences-between-belt-based-and-rail-based">Practical Differences Between Belt-Based and Rail-Based</h3>
+<h4 id="practical-differences-between-belt-based-and-rail-based">Practical Differences Between Belt-Based and Rail-Based</h4>
 <p>I did run into some practical problems trying a rail-based factory.</p>
 <p>There is some edge case stuff.<br />
 In rare cases, maybe a train runs out of fuel.<br />
@@ -103,7 +99,7 @@ With trains, building a ‘block’ of stations for a resource which takes 5 inp
 <p>One decision to make is “what resources to put on the rail network”.<br />
 If building up the rail network before electric smelting, then coal is required to turn the ore into plates that get used by most recipes. (Which is why it’s a bad idea to build up a rail network before getting electric smelting).<br />
 Yellow Science in particular has complex input requirements, and there are different trade-offs for putting its intermediate input requirements on the bus or assembling them in the same block.</p>
-<h3 id="new-to-me-circuit-network-combinators">New to Me: Circuit Network Combinators</h3>
+<h4 id="new-to-me-circuit-network-combinators">New to Me: Circuit Network Combinators</h4>
 <p>The circuit network allows for programmability with Factorio’s machines.</p>
 <p>I had used it before for simple things like “if ammo below certain amount, send an alarm signal” or “only take stuff out from this storage if there are at least 1000 items”.</p>
 <p>The circuit network logic complements the rail network nicely.</p>
@@ -113,7 +109,7 @@ Yellow Science in particular has complex input requirements, and there are diffe
 <li><p>Dynamically enable or disable the station based on how full the buffer was. Once the buffer was less than 20% (or whatever) full, then enable the station so that resources would be unloaded there; but once it reached 90% or so, then disable the station until the buffer was back down to only 20% full.</p></li>
 </ul>
 <p>The problem above of “starving stations not being filled, while buffers elsewhere were being filled” surely could have been mitigated using the circuit network. (The logic is a bit ‘come-from’: rather than saying where trains go <em>to</em>, you’d say which destinations should receive resources. I’m guessing something like: if any stations are ‘starved’, then limit or disable any stations which have at least some resources in their buffer).</p>
-<h3 id="what-went-less-than-well-slow-progress-to-reach-late-game">What Went Less Than Well: Slow Progress to Reach Late Game</h3>
+<h4 id="what-went-less-than-well-slow-progress-to-reach-late-game">What Went Less Than Well: Slow Progress to Reach Late Game</h4>
 <p>Kinda like how playing Sudoku can be fun even though Sudoku solvers exist, playing Factorio can be fun even if you’re not building the best factory ever.<br />
 Factorio is essentially just a toy.. and the game’s goal of ‘launch a rocket’ is a decent objective to aim for with Factorio’s systems.</p>
 <p>It’d obviously be less fun if I just used console commands to provide infinite resources, or to instantly provide the rocket silo &amp; launch the rocket effortlessly.</p>
@@ -129,7 +125,7 @@ Enemies block expansion.. and late game artillery ‘solves’ this, and laser t
 Building the same pattern of buildings repeatedly is slow; bots trivialise this.<br />
 – But in order to use these technologies, you have to have researched them.<br />
 Aiming to use a train-based factory before the late game ultimately ends up being a bad idea. You don’t have the capacity to expand the factory fast enough to meet the input requirements for the kind of scale that a train-based factory needs.</p>
-<h3 id="a-follow-up-playthrough">A Follow-Up Playthrough</h3>
+<h4 id="a-follow-up-playthrough">A Follow-Up Playthrough</h4>
 <p>As I was writing the above up, I just <em>had to</em> try again to see if I could do better.</p>
 <p>I took time to pre-plan the ‘blocks’ of train stations that I would use. I used the sandbox mode so that this could be done in a safe way.</p>
 <p>On the PC, I played using the default ribbon-world settings. (So, compared to my Nintendo Switch playthrough, resources were less frequent, and not quite as rich; plus, enemy expansion was enabled).</p>
@@ -163,94 +159,5 @@ Aiming to use a train-based factory before the late game ultimately ends up bein
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -55,7 +51,7 @@
 I found the players are mostly friendly.<br />
 The gameplay was mostly pretty fun.<br />
 But, overall, I’m not inclined to think I’m missing out on tonnes of fun by only playing single player games.</p>
-<h3 id="games-are-fun-when-theyre-competitive">Games Are Fun When They’re Competitive</h3>
+<h4 id="games-are-fun-when-theyre-competitive">Games Are Fun When They’re Competitive</h4>
 <p>I do play chess online against others.<br />
 Chess.com and lichess both allow chat; most games won’t result in a chat. The most common interaction is “good game” (which is often more polite than sincere), sometimes people get a bit rude, and very rarely will someone compliment.</p>
 <p>But, since in chess there’s only one person in control of the moves, then chess is ultimately quite personal. Winning is good, losing sucks; but one of the better feelings is reaching a stalemate position when you’re in a completely losing position. – In one game, my opponent had taken all of my pieces, had my king trapped on the side of the board, had three queens on the board, and wanted to gloat by promoting the rest of his queens; fortunately for me, he made the one move which led to a stalemate.</p>
@@ -66,7 +62,7 @@ Chess.com and lichess both allow chat; most games won’t result in a chat. The 
 <p>I guess having balanced teams is supposed to have the same effect. Coursely, it does.. in that whether a game is ‘won’ or ‘lost’ will be closer with a balanced team. – One of the least fun matches I played in ended up with one side completely dominating the other side, such that the losing side couldn’t make any progress beyond the spawn point.</p>
 <p>At the individual level, there are roles to play other than shooting enemies up close (or from a distance). It’s reasonably fun to play the medic in Battlebit; being able to heal others and revive them if they’re shot.</p>
 <p>I wonder about other solutions for making the game fun for people who suck at it (without depriving the fun for those who are good at it). – I’d heard that TitanFall 2’s multiplayer includes a bunch of weak bots in the game, which sounds like it would allow for players like me to have some gratification from helping out by killing those bots.</p>
-<h3 id="social-good-and-the-bad">Social: Good and the Bad</h3>
+<h4 id="social-good-and-the-bad">Social: Good and the Bad</h4>
 <p>I liked Zero Punctuation’s reply to “playing games with other people is more fun” with “watching paint dry is more fun with other people”.</p>
 <p>I think some of the most fun while playing Battlebit was the random messing around in the peaceful pre-match preparation period. It was also fun when people goofed around in character when attacking an enemy’s defense.</p>
 <p>Less-fun was people expressing their frustration about how they thought their teammates suck. (It’s a casual game; chill out).</p>
@@ -93,94 +89,5 @@ Chess.com and lichess both allow chat; most games won’t result in a chat. The 
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

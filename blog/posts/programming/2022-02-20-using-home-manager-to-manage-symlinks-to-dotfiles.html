@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -73,7 +69,7 @@ Nix might seem more trouble than it’s worth.</p>
 <p>Here are my notes on the steps I took, following the <a href="https://nix-community.github.io/home-manager/">home manager
 manual</a> and <a href="https://wiki.nixos.org/wiki/Home_Manager">the NixOS wiki page
 on Home Manager</a>.</p>
-<h1 id="a-taste-of-nixos-but-for-your-home-directory">A Taste of NixOS, but for Your Home Directory</h1>
+<h2 id="a-taste-of-nixos-but-for-your-home-directory">A Taste of NixOS, but for Your Home Directory</h2>
 <p>EDIT: Having tried this a bit.. one significant difference from the dotbot
 approach: dotbot manages symlinks so that e.g. <code>~/.vimrc</code> links to the
 repository where the dotbot was run from. The home-manager approach first
@@ -88,7 +84,7 @@ OS files. I find it slightly more awkward with configuration files for Vim or
 Emacs.</p>
 <p>It’s often possible for configuration files to <code>include</code> other configuration
 files. This is one way to “work around” the above restriction.</p>
-<h1 id="installing-home-manager">Installing Home Manager</h1>
+<h2 id="installing-home-manager">Installing Home Manager</h2>
 <p>I’d recently started using Nix flakes. Nix flakes are cool.</p>
 <p>So, following the <a href="https://nix-community.github.io/home-manager/index.html#ch-nix-flakes">standalone setup with Nix
 Flakes</a>
@@ -157,7 +153,7 @@ how home manager configurations interact with flake outputs. Presumably
 a git repository on my machine:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nix</span> build <span class="at">--no-link</span> .#homeConfigurations.rgoulter-x86_64-linux.activationPackage</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$(</span><span class="ex">nix</span> path-info .#homeConfigurations.rgoulter-x86_64-linux.activationPackage<span class="va">)</span><span class="st">&quot;</span><span class="ex">/activate</span></span></code></pre></div>
-<h1 id="symlinking-to-existing-dotfiles">Symlinking to Existing Dotfiles</h1>
+<h2 id="symlinking-to-existing-dotfiles">Symlinking to Existing Dotfiles</h2>
 <p>Or “using home manager instead of dotbot”.</p>
 <p>Dotbot takes an
 <a href="https://github.com/rgoulter/dotfiles/blob/aa026733cf7c2bcdebc59a4a527257479549694f/install.conf.yaml">install.conf.yaml</a> to configure what files to link where.</p>
@@ -199,7 +195,7 @@ manual</a>.</p>
 <p>I can then apply the <code>home.nix</code> with, as the <a href="https://nix-community.github.io/home-manager/options.html">Home Manager
 manual</a> explains:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">home-manager</span> switch <span class="at">--flake</span> <span class="st">'.#rgoulter-x86_64-linux'</span></span></code></pre></div>
-<h1 id="first-steps-in-refactoring">First Steps in Refactoring</h1>
+<h2 id="first-steps-in-refactoring">First Steps in Refactoring</h2>
 <p>As can be seen in the above commit, it’s … not pretty.</p>
 <p>Look. Complain about or be aware of <a href="https://mikehadlow.blogspot.com/2012/05/configuration-complexity-clock.html">the Configuration Complexity
 Clock</a>.
@@ -256,7 +252,7 @@ functions</a>.</p>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span> <span class="va">x</span> <span class="op">=</span> <span class="st">&quot;foo&quot;</span><span class="op">;</span> <span class="va">y</span> <span class="op">=</span> <span class="st">&quot;bar&quot;</span><span class="op">;</span> <span class="op">}</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># =&gt; { x = &quot;x-foo&quot;; y = &quot;y-bar&quot;; }</span></span></code></pre></div>
 <p>I think this level of functional programming is relatively accessible.</p>
-<h1 id="refactoring-a-bit-further">Refactoring a bit Further</h1>
+<h2 id="refactoring-a-bit-further">Refactoring a bit Further</h2>
 <p>I mean, the above is okay, but it’s just nagging seeing code like <code>.gvimrc" = ./gvimrc;</code>.</p>
 <p>People have different tastes as how how implicit vs explicit they’d prefer things.
 It’s hardly a burden to be explicit if you’re unfamiliar with the domain.</p>
@@ -379,94 +375,5 @@ evaluates to <code>{ a = 3; b = 4; }</code>).</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -51,7 +47,7 @@
 I mean that in an appreciative way.</p>
 <p>And I think the adaptations I’ve seen of Jane Austen’s work are <em>happy</em>, &amp;
 don’t tend to show so much of an angry, bitter side to them.</p>
-<h3 id="pride-and-prejudice">Pride and Prejudice</h3>
+<h4 id="pride-and-prejudice">Pride and Prejudice</h4>
 <p>Take Caroline Bingley, for example:<br />
 She’s (maybe) the girl Darcy would’ve ended up with if not for Elizabeth coming
 onto the scene.<br />
@@ -122,7 +118,7 @@ Austen’s written Darcy to be a total prick to this point. And Elisabeth, thoug
 brilliant, has been blind to the merits of Darcy’s perspective. – So after the
 fight, Darcy aims to be more gentlemanly; Elisabeth feels the shame of
 supporting Wickham, etc. – They each improve, thanks to each other.</p>
-<h3 id="emma">Emma</h3>
+<h4 id="emma">Emma</h4>
 <p>Whenever I mention “Emma”, the usual response is “oh, I hated Emma.”.<br />
 (If you don’t <a href="https://www.youtube.com/watch?v=aeeXkf8LZ_8">hate the first 5s of the 1st
 episode</a> of Emma Approved, you
@@ -142,7 +138,7 @@ tell who the target of the sarcasm is. – But there’s the scathing cry: deman
 people apply themselves. Of Emma, that she was made to be greater.</p>
 <p>– Fortunately, since Emma’s clueless-ness is embedded in the plot, so
 adaptations kinda-have-to include that bastard-ness.</p>
-<h3 id="ha-ha-only-serious">“Ha Ha Only Serious”?</h3>
+<h4 id="ha-ha-only-serious">“Ha Ha Only Serious”?</h4>
 <p>There’s kindof an important element to Austen’s scathing wit, here:</p>
 <p>She’s more ready to criticise and lambaste characters (albeit <em>human</em>
 characters) than she is to praise. – Yet, the “hard to tell what her sarcasm
@@ -182,94 +178,5 @@ the story to do that.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

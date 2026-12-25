@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -52,7 +48,7 @@
 That NixOS allows declarative configuration of a system lends itself to building cloud VM images.</p>
 <p>OpenStack is a standard cloud computing platform. It offers services broadly similar to AWS’ EC2, S3, etc..</p>
 <p>One option for deploying NixOS configurations to a cloud VM is to run a NixOS VM, and then switch that VM to the configuration you want. – If the cloud provider doesn’t have a NixOS VM image to run, you’ll have to build your own image.</p>
-<h3 id="general-approach">General Approach</h3>
+<h4 id="general-approach">General Approach</h4>
 <p>The most ‘challenging’ part of this is wanting to run a NixOS VM, but the cloud provider not having a public NixOS image.</p>
 <p>It’s possible to build a your own image in a format the cloud provider wants.</p>
 <p>The <a href="https://github.com/nix-community/nixos-generators">nix-community’s nixos-generators</a> is a good place to start for this.<br />
@@ -60,7 +56,7 @@ Many popular image formats are supported.</p>
 <p>In the case of OpenStack images, there’s a generator specifically for that.<br />
 I guess for other cloud providers, some customisation may be required; I’d dig through the
 code within <a href="https://github.com/NixOS/nixpkgs/tree/master/nixos/maintainers/scripts/">nixos’ maintainers/scripts/</a> and <a href="https://github.com/NixOS/nixpkgs/tree/master/nixos/modules/virtualisation">modules/virtualisation/</a> to get an idea of what was done for the ones which are supported.</p>
-<h3 id="using-terraform-to-launch-a-vm-on-an-openstack-public-cloud">Using Terraform to Launch a VM on an OpenStack Public Cloud</h3>
+<h4 id="using-terraform-to-launch-a-vm-on-an-openstack-public-cloud">Using Terraform to Launch a VM on an OpenStack Public Cloud</h4>
 <p>I was doing this from a rather weak Macbook Air (Intel). I figured it’d be easier to build Linux images using Linux; so the first thing to do is launch a linux VM in the cloud.</p>
 <p>My experience with using OpenStack on public clouds is that the networking may be handled slightly differently from one public cloud and another.<br />
 (The related “used to hope this would work” is the idea of “Terraform works with different clouds” translating to “plenty of Terraform code can be reused in order to easily support a multi-cloud deployment; e.g. have the same service in both AWS and GCP”. Maybe for OpenStack public clouds this could be largely true; but, it’s unlikely Terraform code for networking resources can be reused).</p>
@@ -251,7 +247,7 @@ This means the VM will have <code>nix</code> available shortly after the VM laun
 <p>(and removing these resources with <code>terraform destroy</code>).</p>
 <p>The public IP is an <code>output</code>, which allows SSH’ing into the VM with a command like:</p>
 <pre><code>ssh debian@(terraform output -json public_ipv4 | jq -r)</code></pre>
-<h3 id="building-the-nixos-image-for-openstack">Building the NixOS Image for OpenStack</h3>
+<h4 id="building-the-nixos-image-for-openstack">Building the NixOS Image for OpenStack</h4>
 <p>This is the <code>flake.nix</code> file. Below, some implementation notes, and the commands for building/uploading.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode nix"><code class="sourceCode nix"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">inputs</span> <span class="op">=</span> <span class="op">{</span></span>
@@ -336,7 +332,7 @@ the image is built by running a command like:</p>
 <pre><code>nix build .#small-openstack</code></pre>
 <p>(A quick &amp; dirty approach is to just copy the <code>flake.nix</code> file to the Linux VM we’re running. But, it’d also be possible to have a <code>nixosGenerate</code> package in a <code>flake.nix</code> in a repository else &amp; refer to it using the appropriate flake URI).</p>
 <p>The resulting file is linked to by <code>./result/nixos.qcow2</code>.</p>
-<h3 id="uploading-the-image">Uploading the Image</h3>
+<h4 id="uploading-the-image">Uploading the Image</h4>
 <p>With the <code>openstack</code> client (use <code>nix shell nixpkgs#openstackclient</code> to make it available to the shell),
 and appropriate openstack credentials (e.g. copying the openstack user RC file over and <code>source</code>’ing it),
 the built image can be uploaded with:</p>
@@ -347,10 +343,10 @@ the built image can be uploaded with:</p>
   --file ./result/nixos.qcow2 \
   my-nixos</code></pre>
 <p>which creates the OpenStack image <code>my-nixos</code>.</p>
-<h3 id="launching-a-vm-with-our-private-nixos-image">Launching a VM with Our Private NixOS Image</h3>
+<h4 id="launching-a-vm-with-our-private-nixos-image">Launching a VM with Our Private NixOS Image</h4>
 <p>This is straightforward, by re-using the code from “Using Terraform to Launch a VM”.</p>
 <p>Simply change the <code>name</code> of the image in the <code>data.openstack_images_image_v2</code> block to <code>"my-nixos"</code>. (e.g. change the value of the Terraform variable <code>image_name</code>). – The NixOS image ignores the user data.</p>
-<h3 id="switching-configuration-after-launch">Switching Configuration After Launch</h3>
+<h4 id="switching-configuration-after-launch">Switching Configuration After Launch</h4>
 <p>There are uses cases where it makes sense to ‘switch’ the NixOS configuration after the VM has launched.</p>
 <p>There are plenty of options for doing this.</p>
 <p>I liked using a command like:</p>
@@ -384,94 +380,5 @@ the built image can be uploaded with:</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

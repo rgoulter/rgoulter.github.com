@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -58,7 +54,7 @@ for navigating code:</p>
 (though his tool is for visual dataflow languages)</p></li>
 <li><p>navigating the structure of the code you’re working on</p></li>
 </ul>
-<h2 id="ribbon-of-open-files-is-a-great-idea">“Ribbon” of Open Files is a Great Idea</h2>
+<h3 id="ribbon-of-open-files-is-a-great-idea">“Ribbon” of Open Files is a Great Idea</h3>
 <p>Of these, I found the “navigating code you’re working on” most exciting.
 The “navigating through history of code” discussed was aimed at visual
 dataflow languages; and tools to navigate code structure sound cool
@@ -90,7 +86,7 @@ it can be managed in a pane” sounds a nice ideal.</li>
 so that it’s easy to recognise which open files are where
 in the ribbon.</li>
 </ul>
-<h3 id="reasons-to-be-excited">Reasons to Be Excited</h3>
+<h4 id="reasons-to-be-excited">Reasons to Be Excited</h4>
 <p>I think there are many reasons to be excited for this idea:</p>
 <ol type="1">
 <li><p>I might not be the most eloquent, but I feel like it’s
@@ -118,12 +114,12 @@ non-trivial software.<br />
 The idea of a “patch grid” sounds like it supports this workflow
 better than “switch between files in the editing pane”.</p></li>
 </ol>
-<h3 id="reasons-to-not-be-excited">Reasons to Not Be Excited</h3>
+<h4 id="reasons-to-not-be-excited">Reasons to Not Be Excited</h4>
 <p>I even made an effort at writing <a href="https://github.com/rgoulter/buffer-ribbon.el">a plugin for
 Emacs</a>,
 so I’ll be trying the idea out.
 (It’s usable, but still a work in progress).</p>
-<h4 id="navigating-to-another-file-is-already-very-quick">Navigating To Another File is Already Very Quick</h4>
+<h5 id="navigating-to-another-file-is-already-very-quick">Navigating To Another File is Already Very Quick</h5>
 <p>“Navigating” to a different file is something that’s already <em>really</em> easy in
 modern editing environments.<br />
 e.g. in an IDE I can have a “jump to file/function” with fuzzy searching
@@ -137,7 +133,7 @@ is in navigation speed.<br />
 I might believe that using “patch grid + scrollable ribbon” would
 allow for less time navigating for power-users of an editor across
 an editing session. But that feels like a less tangible benefit.</p>
-<h4 id="editors-already-support-grid-of-split-editing-panes">Editors Already Support Grid of Split Editing Panes</h4>
+<h5 id="editors-already-support-grid-of-split-editing-panes">Editors Already Support Grid of Split Editing Panes</h5>
 <p>The ‘novel’ idea to me of Henley’s Patchworks is the “ribbon”
 of open files that the editor should be able to scroll through.</p>
 <p>A “patch grid” minus scrolling the “ribbon” is just a 2x3
@@ -152,7 +148,7 @@ into <em>6</em>.<br />
 to work with a set of open files with a grid of editing panes.
 (You don’t have to decide which open file to replace; you just have to
 scroll the ribbon over and open in an unused tile).</p>
-<h4 id="existing-workflows-already-work">Existing Workflows Already Work</h4>
+<h5 id="existing-workflows-already-work">Existing Workflows Already Work</h5>
 <p>Editors / IDEs these days are <em>packed</em> with all sorts of complicated
 features such as multiple cursors or multiline editing.<br />
 There may be features that would be more efficient ways of doing
@@ -167,7 +163,7 @@ I guess) then it might not be worth picking up.</p>
 not every user is a fan of “keyboard for everything”,
 and if using a “patch grid” is a big navigation improvement
 over other mouse-oriented workflows, maybe that’s good enough.</p>
-<h4 id="benefits-of-patch-grid-and-ribbon-may-be-unclear-and-unintuitive">Benefits of Patch Grid and Ribbon May Be Unclear and Unintuitive</h4>
+<h5 id="benefits-of-patch-grid-and-ribbon-may-be-unclear-and-unintuitive">Benefits of Patch Grid and Ribbon May Be Unclear and Unintuitive</h5>
 <p>My impression is that a big benefit to a “patch grid”‘s
 structuring “open working set of files”
 this way isn’t exactly “see everything you need to see at once” so
@@ -185,7 +181,7 @@ to the right of currently occupied panes.<br />
 I’m curious to try this out for myself, I’m curious to see
 how easy it can be to scroll the ribbon to open a different file,
 compared to just switching the file in the current editing pane.</p>
-<h4 id="on-a-laptop-screen-2x3-grid-panes-are-really-tiny">On a Laptop Screen, 2x3 Grid Panes are Really Tiny</h4>
+<h5 id="on-a-laptop-screen-2x3-grid-panes-are-really-tiny">On a Laptop Screen, 2x3 Grid Panes are Really Tiny</h5>
 <p>2x3 isn’t a magical grid size set in stone.<br />
 “2 rows of tiles” is more restrictive than a free-form 2D canvas of editing
 panes.<br />
@@ -218,94 +214,5 @@ patch grid isn’t “editing in the grid panes”.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

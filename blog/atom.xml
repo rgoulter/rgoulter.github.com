@@ -100,12 +100,12 @@ Here? It’s a romance between a shy wallflower character and a bad boy. The par
 I don’t think the above would have spoiled my experience reading the story.<br />
 I’d like to ramble or elaborate on some of these points below.<br />
 If you’ve read that much and aren’t convinced it could be worth reading? You probably won’t have your enjoyment ruined if I discuss some more details about the story.</p>
-<h2 id="rule-of-fun">Rule of Fun</h2>
+<h3 id="rule-of-fun">Rule of Fun</h3>
 <p>A well known rule in fiction is the “rule of cool”.</p>
 <p>The “rule of cool” explains away all sorts of objections like “that’s dumb” or “that makes no sense”.</p>
 <p>I reckon here, respect needs to be given to the “rule of fun”.</p>
 <p>That is to say.. you can have a lot of fun if you allow the book to have fun. Even if some things about the story are dumb.</p>
-<h2 id="my-favourite-moment-in-the-book">My Favourite Moment in the Book</h2>
+<h3 id="my-favourite-moment-in-the-book">My Favourite Moment in the Book</h3>
 <p>Throughout the plot, the hero is trying to discover the heroine’s identity.</p>
 <p>She doesn’t have control over her invisibility; she’s invisible from sunset to sunrise. – So, during the day, the historical romance parts of the story get emphasised, and in the evening, the magical and intimate parts.</p>
 <p>My favourite moment in the book occurs at a party where both the hero and heroine are in attendance:<br />
@@ -113,7 +113,7 @@ The gathering hold an archery competition among the women. The hero’s pretty h
 When it came time to shoot her shot, the heroine chickened out, not wanting to risk the hero discovering who she is and rejecting her.<br />
 But as the sun sets, and no one is looking, she takes another shot and performs masterfully.<br />
 – It’s such a great moment; the hero sees the archer and <em>knows</em> it’s his heroine because he knows her capability.</p>
-<h2 id="thats-not-all">That’s Not All</h2>
+<h3 id="thats-not-all">That’s Not All</h3>
 <p>I have more thoughts on what I love about this book, Elizabeth Boyle’s books more broadly. – They’re not as widely read as they deserve to be. I’d like to write more on that later.</p>
 <p>But I wanted to write this out first.</p>]]></summary>
 </entry>
@@ -138,7 +138,7 @@ that they weren’t able to rekindle my love of reading.</p>
 <p>Compared to Seasons 1-3,
 Season 4 puts much more emphasis on what the show does well,
 and dials down the stuff which brought down the previous seasons.</p>
-<h2 id="season-4-is-more-fun-sweeter">Season 4 is More Fun, Sweeter</h2>
+<h3 id="season-4-is-more-fun-sweeter">Season 4 is More Fun, Sweeter</h3>
 <p>I’ve always enjoyed the sweet parts of Netflix’s Bridgerton series.<br />
 The sweet parts are easy to like, and the show never screwed the sweet parts up.</p>
 <p>The parts of Season 4 I enjoyed the most were really able to bring the sweet
@@ -182,7 +182,7 @@ It plays out as Benedict and Sophie
 (who are already trying hard to avoid each other)
 encounter each other alone in the stairway.
 They passionately make out with each other.</p>
-<h2 id="season-4-does-a-better-job-with-secondary-plotlines">Season 4 Does a Better Job With Secondary Plotlines</h2>
+<h3 id="season-4-does-a-better-job-with-secondary-plotlines">Season 4 Does a Better Job With Secondary Plotlines</h3>
 <p>What the Seasons 1-3 did screw up was the content
 that filled up the rest of the runtime
 when the main romance wasn’t playing out.<br />
@@ -217,7 +217,7 @@ to spreadsheets and document exporting/publishing.</p>
 which allows source code blocks of different languages to interact.</p>
 <p>It’s an underappreciated tool. For how useful the functionality is,
 it’s (at best) limited to Emacs users.</p>
-<h2 id="what-ive-found-it-useful-for">What I’ve Found it Useful For</h2>
+<h3 id="what-ive-found-it-useful-for">What I’ve Found it Useful For</h3>
 <p>“Plaintext Jupyter Notebooks” gets 95% of the way to describing org’s source code block evaluation.<br />
 – “Plaintext”, on the one hand, means it lacks some user-friendliness that Jupyter Lab’s rich web interface provides.
 On the other hand, plaintext has its own advantages.</p>
@@ -245,7 +245,7 @@ supports idiomatically embedding links to reference material, or explanation for
 commands were run. These are useful things for DevOps-related tasks.</li>
 </ul></li>
 </ul>
-<h3 id="nice-to-have-properties-for-notebooks">Nice-to-Have Properties for Notebooks</h3>
+<h4 id="nice-to-have-properties-for-notebooks">Nice-to-Have Properties for Notebooks</h4>
 <p>I suspect this takes a bit of practice to get right.</p>
 <ol type="1">
 <li><p>Easy to execute: notebooks are easy to execute for the notebook author.</p></li>
@@ -260,9 +260,9 @@ as much abstraction as helps make the code understandable, and no more.</p></li>
 (e.g. With the output of commands when querying a system that’s in a malformed state..
 it’d be useful to have a notebook which <em>reported</em> that bad state,
 without overwriting those results with the latest (presumably correct) state).</p>
-<h2 id="dynamics-executable-document-living-document-literate-programming">Dynamics: Executable Document, Living Document, Literate Programming</h2>
+<h3 id="dynamics-executable-document-living-document-literate-programming">Dynamics: Executable Document, Living Document, Literate Programming</h3>
 <p>Emacs org mode’s code block support enables some dynamics:</p>
-<h4 id="executable-document">Executable Document</h4>
+<h5 id="executable-document">Executable Document</h5>
 <p>Because the org mode’s source code blocks can be executed, with the results
 embedded in the document, the resulting document can be described as an
 “executable document”: it’s a document where you can execute the (embedded) code
@@ -273,14 +273,14 @@ you’d just re-execute the document).</p>
 <p>If the document emphasises documentation/specification, you can call it “executable documentation” or “executable specification”.<br />
 i.e. the benefits of a specification (communicating what something is) with the
 benefits of an automated check (confidence in the system’s correctness).</p>
-<h4 id="living-document">Living Document</h4>
+<h5 id="living-document">Living Document</h5>
 <p>A “living” document is a document which is fresh and maintained. (As opposed to
 outdated).</p>
 <p>In programming, ‘living documents’ often are associated with some kind of
 automated execution or generation.</p>
 <p>Executable documents can be maintained as living documents: you can be confident
 the document is ‘up to date’ by re-executing it.</p>
-<h4 id="literate-programming">Literate Programming</h4>
+<h5 id="literate-programming">Literate Programming</h5>
 <p>I think ‘literate programming’ is broadly (mis)understood as programming where
 the code and prose are freely mixed together.</p>
 <p>I think a more accurate and precise definition is: literate programming
@@ -292,7 +292,7 @@ by order that a compiler would require).</p>
 <p>Org mode’s source code supports this.<br />
 Though, I suspect good ‘literate programming’ is requires a good amount of
 discipline and thought.</p>
-<h2 id="org-babel-is-meta-programming">Org-Babel is Meta-Programming</h2>
+<h3 id="org-babel-is-meta-programming">Org-Babel is Meta-Programming</h3>
 <p>From <a href="https://orgmode.org/worg/org-contrib/babel/intro.html">the org mode community’s introduction to org babel</a>:</p>
 <blockquote>
 <p>Because the return value of a function written in one language can be passed
@@ -309,7 +309,7 @@ with R.</p>
 It’s up to the programmer to choose an appropriate way of arranging the code.</p>
 <p>I have not made much use of the <em>polyglot</em> nature of org-babel. But, I think it’s interesting.<br />
 It’s easy to imagine how having a notebook with a mix of =shell= (e.g. bash) cells, some =python= shells could be useful.</p>
-<h2 id="notebooks-interface-partway-between-manual-and-automated">Notebooks Interface: Partway Between “Manual” and “Automated”</h2>
+<h3 id="notebooks-interface-partway-between-manual-and-automated">Notebooks Interface: Partway Between “Manual” and “Automated”</h3>
 <p>I think the most common ways to interact with some program are either entirely manual, or entirely automated.</p>
 <p>e.g. if you’ve got some Python code, you’ll either run the code to observe its output;
 or perhaps you’ll write some automated check to have confidence that the code works.</p>
@@ -335,7 +335,7 @@ don’t quite have a fully automated setup easily available.</p>]]></summary>
 rewrite</a> of how the keys
 were stored in my <a href="https://github.com/rgoulter/smart-keymap">smart-keymap</a>
 keyboard firmware.</p>
-<h2 id="smart-keymap">Smart Keymap</h2>
+<h3 id="smart-keymap">Smart Keymap</h3>
 <p>In case you’ve found this blogpost and aren’t familiar with <code>smart-keymap</code>:</p>
 <p><code>smart-keymap</code> is a library for building keyboard firmware by declaring keymaps
 in <a href="https://nickel-lang.org/">Nickel</a>, powered by
@@ -351,7 +351,7 @@ or
 <a href="https://github.com/rgoulter/smart-keymap/tree/master/stm32f4-rtic-smart-keyboard">RTIC</a>,
 or quickly provide powerful keymap functionality to <a href="https://github.com/rgoulter/smart-keymap/tree/master/firmware/ch32x035-usb-device-compositekm-c">EVT example code written in
 C</a>.</p>
-<h2 id="rewrite-motivation">Rewrite Motivation</h2>
+<h3 id="rewrite-motivation">Rewrite Motivation</h3>
 <p>I was asked in a <a href="https://github.com/rgoulter/smart-keymap/issues/357">GitHub
 issue</a> if was possible to
 implement the sophisticated <a href="https://artsey.io">artseyio</a> in <code>smart-keymap</code>.</p>
@@ -361,7 +361,7 @@ low-budget CH32X035 MCU. (With a slightly older compiler version, I observed it
 didn’t even fit).</p>
 <p>I considered that the implementation (details discussed below) maybe wasn’t the
 most efficient; I wanted the artseyio keymap firmware to fit on the CH32X035.</p>
-<h2 id="the-numbers">The Numbers</h2>
+<h3 id="the-numbers">The Numbers</h3>
 <p>The rewrite can be found at pull request <a href="https://github.com/rgoulter/smart-keymap/pull/381">#381 of
 smart-keymap</a>.</p>
 <p>Overall, the summary says +6,783 −8,730.</p>
@@ -375,7 +375,7 @@ For the example firmware built as a CI check, its size reduced from 78% of the
 CH32X’s flash size, down to 54% of the firmware’s flash size.<br />
 For the motivating artseyio keymap, its size reduced from 95% of the CH32X’s
 flash size, down to 60%.</p>
-<h2 id="rewrite-details-from-tree-based-key-storage-to-struct-of-arrays">Rewrite Details: from Tree-Based Key Storage, to Struct-of-Arrays</h2>
+<h3 id="rewrite-details-from-tree-based-key-storage-to-struct-of-arrays">Rewrite Details: from Tree-Based Key Storage, to Struct-of-Arrays</h3>
 <p>The inspiration for writing <code>smart-keymap</code> was <a href="https://github.com/semickolon/kirei">semickolon’s
 kirei</a>.
 Kirei emphasised the somewhat unusual “keys as the main abstraction of keymap behaviour”.<br />
@@ -399,7 +399,7 @@ is a key which behaves differently depending on which layers are active; so, <co
        | HidKeyCode
        | LayerModifier
        | ...</code></pre>
-<h4 id="tree-like-structs-on-the-stack">Tree-like Structs on the Stack</h4>
+<h5 id="tree-like-structs-on-the-stack">Tree-like Structs on the Stack</h5>
 <p>There were a couple of problems of directly implementing the structs like this,
 particularly for embedded firmware:</p>
 <p>Similar to how with a linked list <code>List&lt;x&gt; = Node&lt;x&gt; | Empty</code>, <code>enum&lt;T&gt; {  Node(T), Empty }</code> doesn’t work in Rust,
@@ -425,7 +425,7 @@ which is a bit annoying if <code>chord</code> is an <code>HidKeyCode</code>, and
 For the struct above: a TapHold key is going to be twice as large as a base key,
 a LayeredKey might be NumLayers times that.<br />
 A ChordedKey will be twice that. (And, if <code>smart-keymap</code> were to have another kind of smart key that nests ChordedKeys…).</p>
-<h4 id="flattening-the-tree-using-struct-of-arrays">Flattening the Tree using Struct-of-Arrays</h4>
+<h5 id="flattening-the-tree-using-struct-of-arrays">Flattening the Tree using Struct-of-Arrays</h5>
 <p>The idea to reduce storage size: instead of <code>TapHold&lt;K&gt; { tap: K, hold: K }</code>, we
 have <code>TapHold { tap: Ref, hold: Ref }</code>, and a struct like <code>Keys { keyboard:  [...], tap_hold: [...], layered: [...], ... }</code>.</p>
 <p>That is, rather than nesting the key data inside each key, the key definitions
@@ -440,7 +440,7 @@ tree structure implementation.</p>
 <p>:o) This is a very straightforward to change to make to the code.</p>
 <p>I think if you squint, this is comparable to going from an AST-based
 interpreter, to compiling the AST to instructions.</p>
-<h4 id="lesson-learned">Lesson Learned</h4>
+<h5 id="lesson-learned">Lesson Learned</h5>
 <p>Things you might be able to take away from this?</p>
 <ul>
 <li><p>For emdedded firmware, even low cost MCUs like the CH32X have enough flash
@@ -449,7 +449,7 @@ having a particularly efficient implementation.</p></li>
 <li><p>If firmware size is an issue, having using tree-like structs on the stack is
 something to avoid.</p></li>
 </ul>
-<h2 id="rewrite-approach-a-pragmatic-all-in-one-go">Rewrite Approach: A Pragmatic All-in-One-Go</h2>
+<h3 id="rewrite-approach-a-pragmatic-all-in-one-go">Rewrite Approach: A Pragmatic All-in-One-Go</h3>
 <p>I was impatient to implement this change.</p>
 <p>It probably would have been possible to add indirection so that the old code
 still worked, add in the new code (&amp; make use of the common functionality),
@@ -462,7 +462,7 @@ until the rewrite was finished.</p>
 commits and have a working project. Because traits core to the implementation
 were written, the tests would fail (or not even compile) for practically
 everything more granular than the full rewrite.</p>
-<h2 id="positive-about-rust-frictionless-refactoring">Positive About Rust: Frictionless Refactoring</h2>
+<h3 id="positive-about-rust-frictionless-refactoring">Positive About Rust: Frictionless Refactoring</h3>
 <p>The rewrite basically involved smooshing two different traits (<code>key::Key</code> and
 <code>key::KeyState</code>) into one (<code>key::System</code>).</p>
 <p>Because the associated types and methods were similar, (and because I’d reshaped
@@ -472,7 +472,7 @@ the rewrite was fairly straightforward.</p>
 confidence that the code was working as it should; or catch times when <a href="https://github.com/rgoulter/smart-keymap/pull/381#issuecomment-3296490855">I’d trip over Rust subtleties</a>.</p>
 <p>Rust’s enums make for a really clean way of expressing different Rust states
 some value might have. This made the rewrite flow.</p>
-<h4 id="typo-preventer">Typo-Preventer</h4>
+<h5 id="typo-preventer">Typo-Preventer</h5>
 <p>Using Rust’s enums and pattern matching helps prevent typos.</p>
 <p>In the <code>smart-keymap</code> codebase, the various smart key implementations (keyboard,
 tap-hold, layered, etc.) get aggregated by a <code>composite</code> key. This composite
@@ -480,7 +480,7 @@ type has a <code>Ref</code> type like <code>enum Ref{ Keyboard(keyboard::Ref), T
 <p>This sum type make it easier to retain type safety across code which dispatches
 method calls to the respective key system implementations, helping to catch
 typos from copy pasting.</p>
-<h4 id="rusts-enums-help-keep-code-small">Rust’s Enums Help Keep Code Small</h4>
+<h5 id="rusts-enums-help-keep-code-small">Rust’s Enums Help Keep Code Small</h5>
 <p>The meat of this rewrite, where replacing <code>key::Key</code> and <code>key::KeyState</code> with
 <code>key::System</code> involved the most thought, was in the <code>keymap::Keymap</code>
 implementation itself.</p>
@@ -508,7 +508,7 @@ and replayed through its two sequels,
 <p>Gameplay-wise, it’s ostensibly a first-person shooter, but the game places significant emphasis on squad-based tactics.</p>
 <p>What sets the first two games of the “Brothers in Arms” series apart from other first person shooters is its grounded realism. – The YouTube channel <a href="https://www.youtube.com/watch?v=Pl_SP9WHOsg">Animarchy History points out</a>, the missions closely resemble the after action reports from the historical events.</p>
 <p>I really enjoyed the first two games, and I think the third one is comparatively trash. Here’s some elaboration:</p>
-<h1 id="brothers-in-arms-road-to-hill-30">Brothers in Arms: Road to Hill 30</h1>
+<h2 id="brothers-in-arms-road-to-hill-30">Brothers in Arms: Road to Hill 30</h2>
 <p>BiA released in 2005.</p>
 <p>For a comparison of tone, Medal of Honor’s Allied Assault (and its expansion packs) released in 2002-2003; Pacific Assault in 2004.
 Call of Duty released in 2003.<br />
@@ -532,7 +532,7 @@ Well. The game is quite jank.<br />
 In order to emphasise the squad-based tactics, the gunplay is quite bad. As intended, this discourages playing BiA as you would a typical FPS game. But, it also frustrates the player carrying out the flanking maneouver.<br />
 The AI behaviour is also … rough. The ultimate section of the game gives you two tanks as the squads you order about. The tanks’ path finding is quite terrible, which somewhat undermines an otherwise satisfying denouement.<br />
 The game is ‘hard’; but, some of the difficulty comes from being unfair. On the last level in particular, often you’ll be behind cover and <em>still</em> get take damage by enemies. When you try the same checkpoint over and over again, taking the same actions often leads to different outcomes. (Sometimes you take no damage, sometimes you take lots of damage).</p>
-<h1 id="brothers-in-arms-earned-in-blood">Brothers in Arms: Earned in Blood</h1>
+<h2 id="brothers-in-arms-earned-in-blood">Brothers in Arms: Earned in Blood</h2>
 <p>Brothers in Arms: Earned in Blood was the first of the series that I played.</p>
 <p>EiB released just 7 months after BiA. It’s best thought of as an expansion pack.</p>
 <p>It’s a better game than BiA: it’s less unfair, its levels are more challenging, and it’s got some quality of life improvements.</p>
@@ -549,7 +549,7 @@ The game is ‘hard’; but, some of the difficulty comes from being unfair. On 
 The story follows Sgt. Hartsock, who we saw as a side character in the first game, as he provides after action reports to Brigadier General S.L.A. Marshall. The story overlaps with BiA; showing BiA’s climactic battle from another perspective, and some battles afterwards.<br />
 The story is less emo (Hartsock is not as senior as Baker, and has a more pragmatic view of the death of soldiers, even though he is still affected by their deaths).</p>
 <p>If you had to play only one game from this series, this would be it.</p>
-<h1 id="brothers-in-arms-hells-highway">Brothers in Arms: Hell’s Highway</h1>
+<h2 id="brothers-in-arms-hells-highway">Brothers in Arms: Hell’s Highway</h2>
 <p>Brothers in Arms: Hell’s Highway released in 2008.</p>
 <p>The game is generally well liked.<br />
 But, in my opinion, compared to EiB or BiA, it’s relatively awful.</p>
@@ -630,7 +630,7 @@ sufficiently powerful spaceship which reaches the Solar System Edge.</p>
 <p>“First time as a scientist, second time as an engineer, third time as a
 technician.” – The experience with Space Age is like playing Factorio
 for the first time, for another few times.</p>
-<h2 id="the-factorio-formula-and-the-twists">The Factorio Formula, and the Twists</h2>
+<h3 id="the-factorio-formula-and-the-twists">The Factorio Formula, and the Twists</h3>
 <p>The planet you start out on plays out the same as a typical Factorio playthrough
 does. – Though, since launching rockets is a fundamental aspect of Space Age,
 launching rockets takes significantly fewer resources than it did in vanilla
@@ -723,7 +723,7 @@ arranged.<br />
 It also makes getting started on Aquilo really interesting: solar power is very
 limited on Aquilo, and it requires power to get water, and other power sources
 require water to provide power.</p>
-<h2 id="constrained-land">Constrained Land</h2>
+<h3 id="constrained-land">Constrained Land</h3>
 <p>A common denominator across these new enviroments is that the area you have to
 work with is relatively constrained.</p>
 <p>On the starting planet, cliffs restrict where you can build. (Cliffs can be
@@ -741,7 +741,7 @@ Common advice to new players is to not condense the factory too much. By leaving
 plenty of space between buildings in your factory, you’ve got room to make
 adjustments and refinements to the factory. Whereas, a dense, compact factory
 risks being difficult to make changes to.</p>
-<h2 id="combat">Combat</h2>
+<h3 id="combat">Combat</h3>
 <p>Factorio is not a combat-oriented game.</p>
 <p>In the base game, combat plays a role as you expand your factory.<br />
 But by mid/late game, you’ve likely automated your factory’s defenses, turning
@@ -758,7 +758,7 @@ mini-bosses each guard a region. Once killed, you’re able to build in that
 territory.
 - Fulgora doesn’t have any combat/enemies.
 - Aquilo doesn’t have any either.</p>
-<h2 id="new-toys">New Toys</h2>
+<h3 id="new-toys">New Toys</h3>
 <p>In the base game, you unlock more powerful buildings which help make the game
 easier.<br />
 You unlock higher tiers of belts or assembling machines, which require more
@@ -796,7 +796,7 @@ is a limited resource in some Factorio settings. Fusion power’s only input
 requirements are its fuel cells.</p>
 <p>Late game (into post game) also allows for capturing the enemy nests &amp; using
 these. But, this wasn’t a system I made use of in game.</p>
-<h2 id="quality">Quality</h2>
+<h3 id="quality">Quality</h3>
 <p>The Space Age expansion also includes a “quality” mechanic. (“uncommon”, “rare”,
 “epic”, “legendary”).<br />
 Items can have a higher quality, which makes the item better. e.g. “rare
@@ -835,7 +835,7 @@ behind the faster belts).<br />
 And, it does offer a nice post-game challenge for players who find that
 appealing.<br />
 But, in my playthrough, I wasn’t interested.</p>
-<h2 id="space-age-has-a-more-interesting-systems-sandbox">Space Age Has a More Interesting Systems Sandbox</h2>
+<h3 id="space-age-has-a-more-interesting-systems-sandbox">Space Age Has a More Interesting Systems Sandbox</h3>
 <p>As with the vanilla game, in Space Age, the challenges are intrinsic to the
 gameplay.<br />
 The game has a bunch of systems you use to build up a factory.</p>
@@ -855,7 +855,7 @@ it’s probably worth making use of fusion power everywhere.</p>
 <p>The quality system provides an added challenge, and a concrete goal to reach
 towards. The player can aim to scale up their factory by upgrading the
 buildings to higher tiers.</p>
-<h2 id="highlight-rescuing-a-spaceship-from-a-failure-cascade">Highlight: Rescuing a Spaceship from a Failure Cascade</h2>
+<h3 id="highlight-rescuing-a-spaceship-from-a-failure-cascade">Highlight: Rescuing a Spaceship from a Failure Cascade</h3>
 <p>One highlight of my playthrough was having to rescue a spaceship in Aquilo
 orbit:</p>
 <p>I had a space platform that lingered in Aquilo orbit.<br />
@@ -905,7 +905,7 @@ planet.</p>
 <p>It wouldn’t have been the end of the game to have lost the spaceship.</p>
 <p>But, the challenge provoked some creative problem solving, and made me consider
 things I otherwise wouldn’t have.</p>
-<h2 id="what-i-liked">What I Liked</h2>
+<h3 id="what-i-liked">What I Liked</h3>
 <p>Railgun goes <em>thwip-pew</em>.</p>
 <p>I mean. Yeah. The overpowered mechanics are great to unlock.</p>
 <p>It’s tense the first time you have a spaceship travel to a new destination. –
@@ -915,7 +915,7 @@ like you’re testing a scrappy prototype of a ship.</p>
 which puts emphasis on different aspects of factory designs, challenging your
 mental models for how you’ve approached problems before.</p>
 <p>Despite how long the game takes to play, it was constantly engaging.</p>
-<h2 id="what-i-disliked">What I Disliked</h2>
+<h3 id="what-i-disliked">What I Disliked</h3>
 <p>Uhhh.</p>
 <p>I did watch Dosh’s video on Space Age before playing the game. In that, he said
 that it’s a shame that the factory on each planet didn’t need to be all that
@@ -1075,7 +1075,7 @@ writing C).</p>]]></summary>
 <p>The code is published over at: <a href="https://github.com/rgoulter/smart-keymap" class="uri">https://github.com/rgoulter/smart-keymap</a>.</p>
 <p>This post is to introduce this, go over what it is, and why I’ve found it
 exciting to work on.</p>
-<h1 id="smart-keymap">“Smart Keymap”</h1>
+<h2 id="smart-keymap">“Smart Keymap”</h2>
 <p>By “smart keymap”, I mean the keymap behaviour for “smart keyboards”.</p>
 <p>And by “smart keyboards”, I mean keyboards like those which run QMK or ZMK firmware.<br />
 (I first saw the term used on the <a href="https://sites.google.com/alanreiser.com/handsdown">Hands Down
@@ -1086,7 +1086,7 @@ which allow the keys to have sophisticated behaviour.</p>
 keyboard to within easy reach of the hands resting on home row. (e.g. <a href="https://www.youtube.com/watch?v=bQUx2KtJ6TA">here’s a
 video demonstrating how the miryoku layout does
 this</a>).</p>
-<h2 id="what-the-project-is">What the Project is</h2>
+<h3 id="what-the-project-is">What the Project is</h3>
 <p>The smart keymap library allows declaring a “smart keymap” which can be used as
 part of a smart keyboard’s firmware.</p>
 <p>The keymap is declared using <a href="https://nickel-lang.org/">the Nickel configuration
@@ -1096,7 +1096,7 @@ language.<br />
 firmware</a>, you can understand the smart
 keymap libary as like FAK, but targetting a broader set of MCUs than just the
 CH55x).</p>
-<h3 id="example-keymap">Example Keymap</h3>
+<h4 id="example-keymap">Example Keymap</h4>
 <p>To illustrate, here’s an example keymap declared in Nickel for a 5x15
 ortholinear keyboard:</p>
 <pre class="nickel"><code>let K = import &quot;keys.ncl&quot; in
@@ -1210,7 +1210,7 @@ Rust than to make use of CPP; but, Rust’s strictness make it practically much 
 difficult for Rust code to match how bespoke a keymap’s implementation can be.
 Certainly in the case of QMK keymaps vs keyberon keymaps. – <a href="https://github.com/rgoulter/keyboard-labs/tree/master/firmware/keyberon/src/layouts">My own keymaps written in
 Rust can be found here</a>).</p>
-<h3 id="context-and-motivation-the-keymap-abstraction">Context and Motivation: The Keymap Abstraction</h3>
+<h4 id="context-and-motivation-the-keymap-abstraction">Context and Motivation: The Keymap Abstraction</h4>
 <p>From my experience <a href="https://github.com/rgoulter/keyboard-labs/tree/master/firmware/keyberon">writing firmware for different keyboards / MCUs with
 keyberon</a>,
 in order to best re-use code across those different firmware binaries, a fairly
@@ -1228,7 +1228,7 @@ b c d …”. – That is, to make a practical keyboard firmware from the EVT
 examples, you’d need to implement matrix scanning, and implement the keymap
 behaviour. So, the same abstraction which was useful for code-reuse in writing keyberon
 firmware would also be useful for writing keyboard firmware for the CH58x.</p>
-<h3 id="keymap-not-keyboard">Keymap, not Keyboard</h3>
+<h4 id="keymap-not-keyboard">Keymap, not Keyboard</h4>
 <p>The smart-keymap library’s scope is limited to “keymap functionality”, rather
 than the broader scope of “keyboard functionality”.</p>
 <p>This allows for the project to have a narrower focus on what it supports.</p>
@@ -1240,15 +1240,15 @@ Whereas e.g. “split keyboard” functionality is definitely a keyboard featur
 For things like “change the RGB effect”, the keymap doesn’t need to know how the
 RGB system is implemented. – All the keymap needs to provide is a way of invoking things
 like “change the RGB effect”.</p>
-<h3 id="library-not-framework">Library, not Framework</h3>
+<h4 id="library-not-framework">Library, not Framework</h4>
 <p>Providing smart keymap functionality as a library also narrows the project’s
 scope compared to writing an entire (keyboard) firmware framework.</p>
 <p>Practically, I think it’s always going to be easier to bring up keyboard
 firmware for some unsupported MCU by integrating a library into the an HID
 keyboard example from an EVT, compared to the effort it’d take to adapt the EVT
 into the platform-supporting code of a framework.</p>
-<h1 id="why-this-has-been-exciting-to-write">Why This Has Been Exciting to Write</h1>
-<h2 id="nickel-is-a-powerful-config-language">Nickel is a Powerful Config Language</h2>
+<h2 id="why-this-has-been-exciting-to-write">Why This Has Been Exciting to Write</h2>
+<h3 id="nickel-is-a-powerful-config-language">Nickel is a Powerful Config Language</h3>
 <p>I first came across <a href="https://nickel-lang.org/">Nickel</a> in relation to
 the <a href="https://nixos.org/">Nix package manager</a>. – Nix is pretty neat;
 so Nix-related things are likely to be neat.</p>
@@ -1262,7 +1262,7 @@ firmware which use Nickel for configuring the keymap.</p>
 <p>After having written much more Nickel code for smart-keymap,
 a couple of things which stand out are its contracts,
 and its modular configuration.</p>
-<h3 id="nickel-contracts">Nickel Contracts</h3>
+<h4 id="nickel-contracts">Nickel Contracts</h4>
 <p><a href="https://nickel-lang.org/user-manual/correctness/">The Nickel manual discusses how the language helps write ‘correct’
 configurations</a>.</p>
 <p>It took me some time to build an intuition for use of contracts.</p>
@@ -1273,7 +1273,7 @@ statically. Nickel doesn’t have user-defined types / aliases.</p>
 aspects of &amp; assertions about a value. Contracts are evaluated at runtime.
 Contracts can be user defined; and can even be constructed from predicate or
 validator functions on values.</p>
-<h3 id="nickel-modular-configuration">Nickel Modular Configuration</h3>
+<h4 id="nickel-modular-configuration">Nickel Modular Configuration</h4>
 <p><a href="https://nickel-lang.org/user-manual/modular-configurations/">The Nickel manual discusses how its record merging enables modular configuration</a>.</p>
 <p>In the Nix ecosystem, several tools make use of modules. e.g. NixOS
 configuration is done with modules, <a href="https://devenv.sh/">DevEnv</a> configuration
@@ -1290,7 +1290,7 @@ contracts it expects those inputs to satisfy, and its outputs.</p>
 <p>How might that apply to keymaps?<br />
 For example: a keymap might be defined using colemak by default, <code>{ alphas | default = colemak_dh, .. }</code>.
 Nickel syntax would then allow re-using this keymap and changing <code>alphas</code> with <code>other_keymap &amp; { alphas = qwerty }</code>.</p>
-<h2 id="inspirations-kirei-and-key-as-the-primary-keymap-abstraction">Inspirations: Kirei, and “Key as the primary keymap abstraction”</h2>
+<h3 id="inspirations-kirei-and-key-as-the-primary-keymap-abstraction">Inspirations: Kirei, and “Key as the primary keymap abstraction”</h3>
 <p>Aside from using Nickel as the configuration language, and targeting the CH58x
 MCU, smart-keymap also takes further inspiration from Kirei with its “key as the
 primary keymap abstraction” idea.</p>
@@ -1311,7 +1311,7 @@ where “key behaviour” was the primary abstraction. (&amp; e.g. not “layer
 smart keymap’s output (what keycodes get sent by a keymap, from a sequence of
 key presses &amp; releases) resembles parsing a grammar. (What AST is constructed
 from tokens for a grammar, from a sequence of input tokens).</p>
-<h2 id="cheap-powerful-mcus-ch32x-ch58x">Cheap, Powerful MCUs: CH32X, CH58x</h2>
+<h3 id="cheap-powerful-mcus-ch32x-ch58x">Cheap, Powerful MCUs: CH32X, CH58x</h3>
 <p>One of the great things about the fak firmware is its support for low-cost MCUs.</p>
 <p><a href="https://www.wch-ic.com/products/CH552.html">WCH’s CH552T</a> has an MCU in
 TSSOP-20 for about $0.5, with 16KB flash, and about 1KB XRAM.</p>
@@ -1321,7 +1321,7 @@ with 60KB flash and 6KB XRAM).</p>
 <p>Since smart-keymap is written in Rust, <a href="https://doc.rust-lang.org/nightly/rustc/platform-support.html">it can run on targets that Rust
 supports</a>.</p>
 <p>In my case, I care about CH32X and CH58x:</p>
-<h3 id="mcus-ch32x">MCUs: CH32X</h3>
+<h4 id="mcus-ch32x">MCUs: CH32X</h4>
 <p><a href="https://www.wch-ic.com/products/CH32X035.html">WCH’s CH32X</a> MCUs are about as
 cheap as the CH552, but have a more powerful processor.</p>
 <p>CH32X in the TSSOP-20 package costs around $0.45, its LQFP-48 package costs
@@ -1330,16 +1330,16 @@ The MCU has 62KB flash, 20KB SRAM.</p>
 <p>The CH32X is just as simple to use in PCBs as the CH55x is.</p>
 <p>The CH32X runs risc-v, and <a href="https://github.com/ch32-rs/ch32-hal/">can run Rust
 firmware</a>.</p>
-<h3 id="mcus-ch58x">MCUs: CH58X</h3>
+<h4 id="mcus-ch58x">MCUs: CH58X</h4>
 <p><a href="https://www.wch-ic.com/products/CH583.html">WCH’s CH58x</a> is notable for being
 relatively a BLE-capable MCU that’s relatively cheap.</p>
 <p>e.g. <a href="https://aliexpress.com/item/1005004784988010.html">WeAct Studio’s CH58x core
 board</a> costs about $2.5.</p>
 <p>It also <a href="https://github.com/ch32-rs/ch58x-hal/">can run Rust firmware</a>.</p>
-<h1 id="whats-been-done-so-far">What’s Been Done So Far</h1>
+<h2 id="whats-been-done-so-far">What’s Been Done So Far</h2>
 <p>Quite a bit has been done! I’ve been using keyboards running smart-keymap-based
 firmware for quite some time.</p>
-<h2 id="smart-key-functionality">Smart Key functionality</h2>
+<h3 id="smart-key-functionality">Smart Key functionality</h3>
 <p><a href="https://rgoulter.com/smart-keymap/features.html">A broad set of features have been
 implemented</a>.</p>
 <p>At the time of writing, the following have been implemented:</p>
@@ -1356,7 +1356,7 @@ implemented</a>.</p>
 configuring the tap-hold resolution behaviour for key interrupts, or configuring
 a required idle time before a tap-hold key can resolve as its hold key.</p>
 <p>(Tap-hold was surprisingly difficult to implement!)</p>
-<h2 id="example-firmware">Example Firmware</h2>
+<h3 id="example-firmware">Example Firmware</h3>
 <p>I’ve written some basic firmware for some of the different keyboards I’ve made:</p>
 <ul>
 <li>Using Rust’s <a href="https://rtic.rs/1/book/en/">RTIC</a>, firmware for <a href="https://github.com/rgoulter/smart-keymap/tree/master/rp2040-rtic-smart-keyboard">the
@@ -1374,7 +1374,7 @@ and for
 <p>The Rust implementations cover examples of col-to-row and direct pins matrices,
 as well as split keyboards (both full-duplex usart, and 1-wire half-duplex
 usart).</p>
-<h2 id="ch32x-pcbs">CH32X PCBs</h2>
+<h3 id="ch32x-pcbs">CH32X PCBs</h3>
 <p>Previously, I had designed a couple of keyboards which used the CH552 and fak firmware.</p>
 <p>The CH32X’s TSSOP-20 pinout isn’t compatible with CH552T, but porting a PCB from
 using CH552T to CH32X is nevertheless straightforward.</p>
@@ -1386,7 +1386,7 @@ as well as making use of the LQFP-48 CH32X to make the
 <a href="https://github.com/rgoulter/keyboard-labs?tab=readme-ov-file#ch32x-75-lpr-low-budget-pcba-with-low-profile-redragon-switches">CH32X-75</a>.</p>
 <p>If you’re interested in designing a keyboard with the CH32X, the kicad sources
 for these PCBs are available.</p>
-<h1 id="getting-started">Getting Started</h1>
+<h2 id="getting-started">Getting Started</h2>
 <p>If that sounds interesting enough to give a try, I’d recommend digging through
 the firmware code in the
 <a href="https://github.com/rgoulter/smart-keymap">smart-keymap</a> repository to figure
@@ -1422,14 +1422,14 @@ MCUs</a> (for the
 <p>(There aren’t many keyboards using these core boards; <a href="https://www.youtube.com/watch?v=mc6wTqoDZe8">but I recently recorded a demonstration of a prototype I’ve been working on</a>; <a href="https://youtu.be/5eCvUGTr0aU">including tap-hold &amp; layers functionality</a>).</p>
 <p>For Kirei’s CH58x platform, <a href="https://github.com/semickolon/kirei/blob/27df23f37165d8a2b597134b32948745b8b1bee5/src/platforms/ch58x/debug.zig">it supports logging output to UART</a>.</p>
 <p>Here are some notes on viewing that output on a computer:</p>
-<h2 id="uart">UART</h2>
+<h3 id="uart">UART</h3>
 <p>I see the terms “TTL” and “RS232” mentioned alongside “UART”.</p>
 <p>These StackExchange questions are relevant:</p>
 <ul>
 <li><a href="https://electronics.stackexchange.com/questions/274287/what-is-the-difference-between-rs-232-and-ttl-uart" class="uri">https://electronics.stackexchange.com/questions/274287/what-is-the-difference-between-rs-232-and-ttl-uart</a></li>
 <li><a href="https://electronics.stackexchange.com/questions/37814/usart-uart-rs232-usb-spi-i2c-ttl-etc-what-are-all-of-these-and-how-do-th" class="uri">https://electronics.stackexchange.com/questions/37814/usart-uart-rs232-usb-spi-i2c-ttl-etc-what-are-all-of-these-and-how-do-th</a></li>
 </ul>
-<h2 id="connecting-to-serial-consoles">Connecting to Serial Consoles</h2>
+<h3 id="connecting-to-serial-consoles">Connecting to Serial Consoles</h3>
 <p>Some articles discussing how to connect to a serial console:</p>
 <ul>
 <li><p><a href="https://wiki.archlinux.org/title/Working_with_the_serial_console#Making_Connections">from Arch Wiki “Working with the serial console”</a></p>
@@ -1438,7 +1438,7 @@ MCUs</a> (for the
 </ul></li>
 <li><p><a href="https://learn.adafruit.com/welcome-to-circuitpython/kattni-connecting-to-the-serial-console">from AdaFruid’s “Welcome to CircuitPython”</a></p></li>
 </ul>
-<h3 id="tio">TIO</h3>
+<h4 id="tio">TIO</h4>
 <p>The Arch Wiki article mentions that <code>tio</code> is intended to replace <code>screen</code> for
 this use case, for <code>tmux</code> users.</p>
 <p>With <a href="https://nixos.org/">the Nix package manager</a>, getting <code>tio</code> is as simple
@@ -1450,7 +1450,7 @@ as <code>nix shell nixpkgs#tio</code>.</p>
 <pre><code>[09:22:12.178] tio v2.8
 [09:22:12.178] Press ctrl-t q to quit
 [09:22:12.179] Connected</code></pre>
-<h3 id="screen">Screen</h3>
+<h4 id="screen">Screen</h4>
 <p>With <a href="https://nixos.org/">the Nix package manager</a>, getting <code>screen</code> is as
 simple as <code>nix shell nixpkgs#screen</code>; although I’d recommend opening a new
 terminal emulator window, and not running it within tmux or
@@ -1459,21 +1459,21 @@ terminal emulator window, and not running it within tmux or
 <pre><code>screen /dev/ttyUSB0 115200</code></pre>
 <p>(115200 is used as a baudrate, since that’s what the <code>debug.zig</code> sets).</p>
 <p>Killing the session uses the sequence: <code>Ctrl-a k</code></p>
-<h2 id="connecting-to-ch58xs-uart">Connecting to CH58x’s UART</h2>
+<h3 id="connecting-to-ch58xs-uart">Connecting to CH58x’s UART</h3>
 <p>As the <code>debug.zig</code> code suggests, it’s using <code>A9</code> to transmit data.</p>
-<h3 id="connecting-using-ftdi-ft232rl-usb-adapter">Connecting using FTDI FT232RL USB Adapter</h3>
+<h4 id="connecting-using-ftdi-ft232rl-usb-adapter">Connecting using FTDI FT232RL USB Adapter</h4>
 <p>I happen to have an <a href="https://aliexpress.com/item/1005005857014294.html">FTDI FT232RL USB adapter</a>.</p>
 <p>This can be used to connect a serial console to the UART output.</p>
 <p>The jumper on the FTDI board should be changed to 3V3.</p>
 <p>Connect a cable from the TX of the CH58x TX (A9) to the RX on the FTDI board.</p>
-<p><img src="/images/embedded/serial_uart_ftdi_weact_ch592.jpg" /></p>
+<p><img src="/images/embedded/serial_uart_ftdi_weact_ch592.jpg" alt="FTDI FT232RL wired to a WeAct CH592" /></p>
 <p>Then, with the FTDI board connected to the computer, and the CH58x board
 powered, connecting to the serial console (<code>/dev/ttyUSB0</code> with baudrate 115200)
 should display output from Kirei:</p>
 <pre><code>$ tio /dev/ttyUSB0 --baudrate 115200
 [I] Kirei 🌸
 ...</code></pre>
-<h3 id="connecting-using-circuitpython">Connecting using CircuitPython</h3>
+<h4 id="connecting-using-circuitpython">Connecting using CircuitPython</h4>
 <p>Another way of connecting to the CH58x UART is with an Arduino board or a
 CircuitPython board.</p>
 <p>CircuitPython is much easier to use than Arduino.</p>
@@ -1501,7 +1501,7 @@ has some code that’s close to what we want.</p>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        usb_cdc.console.write(data)</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        usb_cdc.console.flush()</span></code></pre></div>
 <p>Connect a cable from the TX of the CH58x TX (A9) to the RX on the RP2040 board (GP1).</p>
-<p><img src="/images/embedded/serial_uart_weact_rp2040_weact_ch592.jpg" /></p>
+<p><img src="/images/embedded/serial_uart_weact_rp2040_weact_ch592.jpg" alt="WeAct RP2040 wired to a WeAct CH592" /></p>
 <p>Then, with the RP2040 board connected to the computer, and the CH58x board powered,
 connecting to the serial console (<code>/dev/ttyACM0</code>) should display output from Kirei:</p>
 <pre><code>$ tio /dev/ttyACM0

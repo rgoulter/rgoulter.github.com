@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -57,7 +53,7 @@ variables in a per-directory basis.</p>
 <p>Since direnv runs arbitrary bash code in the <code>.envrc</code> files, it’s possible to
 use direnv to automatically load programs specified in a nix file into the
 enviroment.</p>
-<h3 id="using-nix-direnv">Using <code>nix-direnv</code></h3>
+<h4 id="using-nix-direnv">Using <code>nix-direnv</code></h4>
 <p>With the new flake-aware <code>nix</code> cli commands, a <code>flake.nix</code> file is preferred
 over <code>shell.nix</code> or <code>default.nix</code>. The
 <a href="https://github.com/nix-community/nix-direnv/">nix-direnv</a> project integrates
@@ -96,7 +92,7 @@ programs from the <code>devShell</code>. (As can be verified by evaluating <code
 <pre><code>use flake</code></pre>
 <p>and I often find it useful to refer to a <code>devShell</code> output of a flake elsewhere:</p>
 <pre><code>use flake github:rgoulter/nix-user-repository#python_3_10</code></pre>
-<h3 id="example-go-lang">Example: Go-lang</h3>
+<h4 id="example-go-lang">Example: Go-lang</h4>
 <p>e.g. for Go-lang, we want <code>go</code> and <code>gopls</code>, so our <code>devShell</code> is defined in the
 <code>flake.nix</code> as:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode nix"><code class="sourceCode nix"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>devShell = pkgs<span class="op">.</span>mkShell <span class="op">{</span></span>
@@ -105,7 +101,7 @@ programs from the <code>devShell</code>. (As can be verified by evaluating <code
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    gopls</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">];</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span>;</span></code></pre></div>
-<h3 id="example-terraform">Example: Terraform</h3>
+<h4 id="example-terraform">Example: Terraform</h4>
 <p>e.g. for Terraform:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode nix"><code class="sourceCode nix"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>devShell = pkgs<span class="op">.</span>mkShell <span class="op">{</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">packages</span> <span class="op">=</span> <span class="kw">with</span> pkgs<span class="op">;</span> <span class="op">[</span></span>
@@ -119,7 +115,7 @@ order to get the LSP working, I needed to fill <code>.dir-locals.el</code> with:
 <pre class="elisp"><code>((terraform-mode . ((eval . (progn
                               (direnv-update-environment)
                               (setq-local lsp-terraform-server `(&quot;terraform-ls&quot; &quot;serve&quot;)))))))</code></pre>
-<h3 id="downsides">Downsides</h3>
+<h4 id="downsides">Downsides</h4>
 <ul>
 <li><p>Some tooling (linting, LSP) can be a bit finicky with editors depending on the
 load order of the direnv plugin, and the load order of the tool. This can
@@ -156,94 +152,5 @@ start the LSP server in this outside-of-project-directory folder).</li>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

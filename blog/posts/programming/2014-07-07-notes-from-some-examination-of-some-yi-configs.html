@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -60,7 +56,7 @@ these … are taken into the configuration. I’m not particularly sure how at
 present.</p>
 <p>Anyway, beyond this, I had another look at how custom actions had been
 configured by some users.</p>
-<h3 id="a-vim-keymap-configured-with-customized-keymap">A Vim Keymap Configured with Customized Keymap</h3>
+<h4 id="a-vim-keymap-configured-with-customized-keymap">A Vim Keymap Configured with Customized Keymap</h4>
 <p><a href="https://github.com/yi-editor/yi/blob/master/yi-contrib/src/Yi/Config/Users/Jeff.hs">Jeff’s config</a>
 has these lines:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ot">    myConfig ::</span> <span class="dt">Config</span></span>
@@ -107,7 +103,7 @@ in <code>Yi.Search</code>.. hey, <code>Yi.Search</code> has documentation!).<br 
 inserting snippets making use of <code>Yi.Snippets</code> and <code>Yi.Snippets.Haskell</code>.<br />
 There also seems to be inputs for Insert mode, so that <code>Alt+Left</code>
 (or <code>Alt+Right</code>) will move by words left/right.</p>
-<h3 id="an-emacs-keymap-with-a-simple-config">An Emacs Keymap with a Simple Config</h3>
+<h4 id="an-emacs-keymap-with-a-simple-config">An Emacs Keymap with a Simple Config</h4>
 <p><a href="https://github.com/yi-editor/yi/blob/master/yi-contrib/src/Yi/Config/Users/Reiner.hs">Reiner’s config</a>
 takes a different approach (although is ‘based’ on the Emacs keymap):</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>    main <span class="ot">=</span> configMain defaultEmacsConfig setup</span>
@@ -137,7 +133,7 @@ much closer to a <code>.vimrc</code> or other whatever else.</p>
 this case the configuration is for Emacs not Vim. I suspect it will work, but
 will need to try.<br />
 (Not clear how the equivalent would be set with the non-<code>Simple</code> configs).</p>
-<h3 id="a-vim-keymap-with-overridden-bindings">A Vim Keymap with Overridden Bindings</h3>
+<h4 id="a-vim-keymap-with-overridden-bindings">A Vim Keymap with Overridden Bindings</h4>
 <p><a href="https://github.com/yi-editor/yi/blob/master/yi-contrib/src/Yi/Config/Users/Michal.hs">Michal’s Config</a>
 (which is somewhat documented) has the following code of interest:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ot">    myKeymapSet ::</span> <span class="dt">KeymapSet</span></span>
@@ -204,94 +200,5 @@ The way Michal modifies his <code>KeymapSet</code> is quite different from Jeff�
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

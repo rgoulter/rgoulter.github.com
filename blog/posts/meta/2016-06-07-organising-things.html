@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -68,7 +64,7 @@ phone top-up”).</p>
 <p>In a sense, “organising stuff” is rather an ubiquitous problem. (Wisdom from my
 Algorithms professor: algorithms are boring, but algorithms are everywhere). –
 Here I’d like to consider just the organising for consuming content:</p>
-<h1 id="webpage-bookmarks">Webpage Bookmarks</h1>
+<h2 id="webpage-bookmarks">Webpage Bookmarks</h2>
 <p>There are basically two ‘operations’ you need when dealing with links:</p>
 <ul>
 <li><p>storing a bookmark to a page, with some meaningful information,</p></li>
@@ -85,7 +81,7 @@ find I’d refer to “something I read months ago”. That’s a somewhat expen
 use one computer/OS/browser..). (As well as saving “obviously interesting”
 things, like programming tutorials, or things that’d’ve been useful in previous
 arguments).</p>
-<h2 id="tools-for-links">Tools for Links</h2>
+<h3 id="tools-for-links">Tools for Links</h3>
 <p>The ‘tools’ helping me with links at the moment:</p>
 <ul>
 <li><p>Pinboard - Let’s you tag bookmarks.</p>
@@ -107,7 +103,7 @@ full blogpost content in their RSS feed, which somewhat defeats the purpose.
 game).</p></li>
 </ul>
 <p>– There’re other tools/techniques people can use (e.g. HN/Reddit, or sharing aggregates of links on a blog), but the above works for me. (Twitter in particular, while full of tribal garbage fires of cancer, is also pretty good at content discovery; stuff which is popular on HN/Reddit can find its way onto Tweets, too).</p>
-<h2 id="tags-tag-atrophy">Tags &amp; Tag Atrophy</h2>
+<h3 id="tags-tag-atrophy">Tags &amp; Tag Atrophy</h3>
 <p>Pinboard uses ‘tags’ for organising things, rather than hierarchical categories.<br />
 Tags are less constrained than categories. (Bookmarking by folders/subfolders
 is more disjoint, say). And you could emulate categories using tags if you’d
@@ -119,7 +115,7 @@ think there’s some atrophy to categories, too, but not as quickly, not as
 badly).<br />
 – Pinboard does let you ‘organise’ through your collection (or subset of) to
 quickly edit through your bookmarks; that strikes me as a useful tool.</p>
-<h1 id="books">Books</h1>
+<h2 id="books">Books</h2>
 <p>With books, the problem isn’t particularly “how can I recall what I’ve read”
 (although this is useful for non-fiction); it’s “how do I organise what to read
 next?”.<br />
@@ -173,94 +169,5 @@ summarise this common usecase of GoodReads.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

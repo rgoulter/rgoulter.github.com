@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -55,7 +51,7 @@ and replayed through its two sequels,
 <p>Gameplay-wise, it’s ostensibly a first-person shooter, but the game places significant emphasis on squad-based tactics.</p>
 <p>What sets the first two games of the “Brothers in Arms” series apart from other first person shooters is its grounded realism. – The YouTube channel <a href="https://www.youtube.com/watch?v=Pl_SP9WHOsg">Animarchy History points out</a>, the missions closely resemble the after action reports from the historical events.</p>
 <p>I really enjoyed the first two games, and I think the third one is comparatively trash. Here’s some elaboration:</p>
-<h1 id="brothers-in-arms-road-to-hill-30">Brothers in Arms: Road to Hill 30</h1>
+<h2 id="brothers-in-arms-road-to-hill-30">Brothers in Arms: Road to Hill 30</h2>
 <p>BiA released in 2005.</p>
 <p>For a comparison of tone, Medal of Honor’s Allied Assault (and its expansion packs) released in 2002-2003; Pacific Assault in 2004.
 Call of Duty released in 2003.<br />
@@ -79,7 +75,7 @@ Well. The game is quite jank.<br />
 In order to emphasise the squad-based tactics, the gunplay is quite bad. As intended, this discourages playing BiA as you would a typical FPS game. But, it also frustrates the player carrying out the flanking maneouver.<br />
 The AI behaviour is also … rough. The ultimate section of the game gives you two tanks as the squads you order about. The tanks’ path finding is quite terrible, which somewhat undermines an otherwise satisfying denouement.<br />
 The game is ‘hard’; but, some of the difficulty comes from being unfair. On the last level in particular, often you’ll be behind cover and <em>still</em> get take damage by enemies. When you try the same checkpoint over and over again, taking the same actions often leads to different outcomes. (Sometimes you take no damage, sometimes you take lots of damage).</p>
-<h1 id="brothers-in-arms-earned-in-blood">Brothers in Arms: Earned in Blood</h1>
+<h2 id="brothers-in-arms-earned-in-blood">Brothers in Arms: Earned in Blood</h2>
 <p>Brothers in Arms: Earned in Blood was the first of the series that I played.</p>
 <p>EiB released just 7 months after BiA. It’s best thought of as an expansion pack.</p>
 <p>It’s a better game than BiA: it’s less unfair, its levels are more challenging, and it’s got some quality of life improvements.</p>
@@ -96,7 +92,7 @@ The game is ‘hard’; but, some of the difficulty comes from being unfair. On 
 The story follows Sgt. Hartsock, who we saw as a side character in the first game, as he provides after action reports to Brigadier General S.L.A. Marshall. The story overlaps with BiA; showing BiA’s climactic battle from another perspective, and some battles afterwards.<br />
 The story is less emo (Hartsock is not as senior as Baker, and has a more pragmatic view of the death of soldiers, even though he is still affected by their deaths).</p>
 <p>If you had to play only one game from this series, this would be it.</p>
-<h1 id="brothers-in-arms-hells-highway">Brothers in Arms: Hell’s Highway</h1>
+<h2 id="brothers-in-arms-hells-highway">Brothers in Arms: Hell’s Highway</h2>
 <p>Brothers in Arms: Hell’s Highway released in 2008.</p>
 <p>The game is generally well liked.<br />
 But, in my opinion, compared to EiB or BiA, it’s relatively awful.</p>
@@ -173,94 +169,5 @@ I’d probably really appreciate its squad controls and the game’s emphasis on
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

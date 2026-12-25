@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -61,7 +57,7 @@ word</a>.</p>
 key”</a> feature. This feature
 is named after Vim’s <a href="https://vimhelp.org/map.txt.html#%3CLeader%3E">leader
 key</a>.</p>
-<h2 id="vim-and-key-sequences">Vim and Key Sequences</h2>
+<h3 id="vim-and-key-sequences">Vim and Key Sequences</h3>
 <p>In vim, the leader key is a placeholder, and can be used for the start of <a href="https://vimhelp.org/map.txt.html#key-mapping">a
 sequences of keys which maps to some
 command</a>.</p>
@@ -81,7 +77,7 @@ e.g. <code>spc t b</code> to Toggles the font to a Big size. <code>spc f s</cod
 e.g. Ctrl+K Ctrl+C adds a line comment.</p>
 <p>In QMK, the leader key is used to start listening for a sequence of keypresses,
 which can then be handled by custom functionality.</p>
-<h2 id="typical-uses-of-the-qmk-leader-key">Typical Uses of the QMK Leader Key</h2>
+<h3 id="typical-uses-of-the-qmk-leader-key">Typical Uses of the QMK Leader Key</h3>
 <p>What to use QMK’s leader key for?</p>
 <p>QMK’s <a href="https://docs.qmk.fm/features/leader_key">documentation for the leader
 key</a> gives examples of sequences which
@@ -98,7 +94,7 @@ out” for me; <a href="https://fishshell.com/docs/current/cmds/abbr.html">fish 
 abbr</a> seems a useful way of
 “save typing the same thing out”. This is similar to typical shell aliases,
 except it expands the abbreviation before executing it.</p>
-<h2 id="another-idea-for-qmk-leader-key-sequences">Another Idea for QMK Leader Key Sequences</h2>
+<h3 id="another-idea-for-qmk-leader-key-sequences">Another Idea for QMK Leader Key Sequences</h3>
 <p>Putting 2 and 2 together, I had another idea of what to use the QMK leader functionality for:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> leader_end_user<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>leader_sequence_two_keys<span class="op">(</span>KC_Q<span class="op">,</span> KC_B<span class="op">))</span> <span class="op">{</span> <span class="co">// mnemonic: QMK Boot</span></span>
@@ -174,7 +170,7 @@ within the same keymap, but without needing to take the effort to remember which
 key I put where.</p>
 <p>I put my <code>leader_end_user</code> implementation in <a href="https://github.com/rgoulter/qmk_userspace">my
 userspace</a>.</p>
-<h2 id="downside-discoverability">Downside: Discoverability</h2>
+<h3 id="downside-discoverability">Downside: Discoverability</h3>
 <p>One obvious downside to this approach is that a keyboard’s firmware is not easily discoverable.</p>
 <p>There’d be no easy way to discover what leader key sequences are implemented in a keymap.</p>
 <p>Whereas, say, in VSCode, the keyboard shortcuts are shown as part of the command
@@ -184,7 +180,7 @@ automatically show a map of keybindings (and the commands they’re bound to)
 after pressing some key.<br />
 e.g. pressing <code>spc f</code> presents a map of keybindings for next keys to press (such
 as <code>s</code> to save file, <code>C</code> to copy the file, <code>D</code> to delete the file).</p>
-<h2 id="similar-functionality-qmks-command">Similar Functionality: QMK’s Command</h2>
+<h3 id="similar-functionality-qmks-command">Similar Functionality: QMK’s Command</h3>
 <p>The idea of using the keyboard to dynamically configure the keyboard
 configuration is similar to what the <a href="https://docs.qmk.fm/features/command">Command
 feature</a> does. – Except these commands
@@ -195,7 +191,7 @@ features is more general (&amp; implemented by the keymap, rather than as part o
 QMK’s framework).</p>
 <p>Incidentally, this Command feature has a “print help to the console” keybinding,
 which is one way of addressing lack of discoverability.</p>
-<h2 id="recall-cost-for-custom-and-small-keyboard-keymaps">Recall Cost for Custom and Small Keyboard Keymaps</h2>
+<h3 id="recall-cost-for-custom-and-small-keyboard-keymaps">Recall Cost for Custom and Small Keyboard Keymaps</h3>
 <p>Maybe the idea of using leader key sequences seems complex; but I think it’s
 worth comparing the above idea to other techniques used in keymap
 implementations for custom (and small) keyboards:</p>
@@ -244,7 +240,7 @@ home row, or in a vi-style hjkl position).</p>
 <p>Using QMK leader key sequences for “fancy keycodes” might be complex, but the
 effort to remember the key sequence doesn’t rely on finding a position for it on
 a layer, nor having to recall that position later.</p>
-<h2 id="leader-key-sequence-cost-multiple-key-presses">Leader Key Sequence Cost: Multiple Key Presses</h2>
+<h3 id="leader-key-sequence-cost-multiple-key-presses">Leader Key Sequence Cost: Multiple Key Presses</h3>
 <p>Another obvious cost to using QMK leader sequences like suggested is the
 sequence is not very quick to type out.</p>
 <p>It involves pressing the <code>LEAD</code> key, and then some sequence of keys.<br />
@@ -255,12 +251,12 @@ keys comes with the benefit that it’s easier to recall how to invoke it.</p>
 <p>I’m optimistic that using leader key sequences are suitable for making it easier
 to invoke behaviour that’s otherwise not frequently invoked enough to be easy to
 position on a keyboard.</p>
-<h2 id="leader-key-sequence-cost-firmware-size-and-complexity">Leader Key Sequence Cost: Firmware Size and Complexity</h2>
+<h3 id="leader-key-sequence-cost-firmware-size-and-complexity">Leader Key Sequence Cost: Firmware Size and Complexity</h3>
 <p>I’m guessing a large number leader key sequences wouldn’t fit neatly on a
 keyboard with a weak atmega32u4 MCU.</p>
 <p>That’s probably another reason why getting an ARM-based custom keyboard. (Plugging again: <a href="https://github.com/rgoulter/keyboard-labs">I’ve designed a
 few such keyboards</a>).</p>
-<h2 id="other-possible-use-cases">Other Possible Use Cases</h2>
+<h3 id="other-possible-use-cases">Other Possible Use Cases</h3>
 <p>Without having to worry about “where do I position these keys”, I reckon it’s
 easier to add additional functionality to a keymap by adding a leader key
 sequence which invokes it.</p>
@@ -312,7 +308,7 @@ mods.</li>
 </ul></li>
 </ul></li>
 </ul>
-<h2 id="a-new-kind-of-modifier">“A New Kind of Modifier”</h2>
+<h3 id="a-new-kind-of-modifier">“A New Kind of Modifier”</h3>
 <p>The docs page for the QMK leader key has the subtitle “a new kind of modifier”.</p>
 <p>Most keyboard shortcuts operate with modifier keys that you have to hold down.</p>
 <ul>
@@ -329,14 +325,14 @@ holding down one or more Fn keys.</li>
 <p>Modifier keys allow re-using the same set of physical keys for more actions.</p>
 <p>Key sequences are another way of mapping functionality onto a set of keys.
 (Although I’m not sure “modify key behaviour” is the best way to describe).</p>
-<h2 id="implementation-notes-qmk-lead-timeout">Implementation Notes: QMK Lead Timeout</h2>
+<h3 id="implementation-notes-qmk-lead-timeout">Implementation Notes: QMK Lead Timeout</h3>
 <p>I like defining <code>#define LEADER_NO_TIMEOUT</code> so that when inputting <code>LEAD r r</code>, I
 don’t have to rush after invoking <code>LEAD</code>.</p>
 <p>Setting <code>LEADER_PER_KEY_TIMING</code> also helps with long sequences. Maybe a
 <code>LEADER_TIMEOUT</code> longer than the default 350ms might help for leader key
 sequences same-finger bigrams.</p>
 <p>https://docs.qmk.fm/features/leader_key#disabling-initial-timeout</p>
-<h2 id="qmk-leader-key-sequence-idiosyncracies">QMK Leader Key Sequence Idiosyncracies</h2>
+<h3 id="qmk-leader-key-sequence-idiosyncracies">QMK Leader Key Sequence Idiosyncracies</h3>
 <p>The behaviour of key sequences I’m used to in Doom Emacs is that each sequence
 must be unique and not the prefix of another sequence. (e.g. <code>spc f s</code> saves
 file, but <code>spc f</code> does not map to a command).</p>
@@ -349,7 +345,7 @@ the leader key command behaviour is checked in the callback after the timeout,
 there’s no way for the leader to end before the timeout).</p>
 <p>I suspect an alternative implementation could overcome those limitations
 (albeit, for different implementation costs).</p>
-<h2 id="implementation-notes-qmk-combo">Implementation Notes: QMK Combo</h2>
+<h3 id="implementation-notes-qmk-combo">Implementation Notes: QMK Combo</h3>
 <p>I have <code>LEAD</code> as a combo (chord) on my keymap.</p>
 <p>In order to still use <code>LEAD</code> (and other combo keys) with different base layers
 (e.g. qwerty instead of dvorak), I define:</p>
@@ -376,94 +372,5 @@ there’s no way for the leader to end before the timeout).</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

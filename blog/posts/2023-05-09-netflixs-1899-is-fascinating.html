@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../js/my_analytics.js"></script>
-        <script src="../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -51,7 +47,7 @@
 <p>I’d watched “Dark” a few years ago; watching the first two seasons in 2019, and then its final third season some time later.</p>
 <p>It’s very much a case of “if you like one, you’ll like the other”.<br />
 With “1899”, I definitely enjoyed it enough to binge my way through it.</p>
-<h2 id="summary-of-the-show">Summary of the Show</h2>
+<h3 id="summary-of-the-show">Summary of the Show</h3>
 <p>I think an apt enough comparison to make is that watching “Dark” in many ways engages the same parts of my brain as programming does.<br />
 – I think more precisely, “Dark” and “1899” are probably most entertaining for people who love modelling for modelling’s sake. The shows each provide interesting and dense relations between each of the characters. – e.g. I recall that “Dark”, a show about time travelling, plays with at least two grandfather paradoxes: a classic ‘her daughter is her mother’, and a more fun ‘his girlfriend is his father’s sister’.</p>
 <p>I’m not sure if these shows are quite for everyone.<br />
@@ -61,7 +57,7 @@ Another is that these shows dawdle their way around their mysteries elements, an
 Rather, “Dark” takes 3 seasons to tell its story. And each season essentially added a whole other dimension to the world. Or it crawled, then walked, then ran.<br />
 So, that, and, I’d heard “1899” wasn’t going to get its second and third seasons.<br />
 – Netflix not renewing seasons reminds me of the YouTube channel “Achievement Hunter”, which would not follow through on series they would start because of a lack of views; and so each episode they put out would be immature (since the ensemble were getting familiar with the game they made a video about). The end result (amongst many other controversies) was that people stopped watching the series, and viewership slowly spiraled down.</p>
-<h2 id="what-i-found-engaging-its-themes-and-setting">What I Found Engaging: Its Themes and Setting</h2>
+<h3 id="what-i-found-engaging-its-themes-and-setting">What I Found Engaging: Its Themes and Setting</h3>
 <p>I’d say what makes “1899” so fascinating is its setting, and the themes it plays with as part of its story.<br />
 I think the plot (and the mystery aspect of that), and the characters are somewhat weaker.</p>
 <p>“1899” is set on an ocean liner at sea in … 1899.<br />
@@ -85,7 +81,7 @@ Each episode ends with a 60’s rock song. (Or some are the 70’s).<br />
 – There’s a ‘risk’ of using pop music in media. The viewer might already associate the song with some feeling or emotion. And it seems clear to me that the writers know that, since the story often makes points about being reminded of the past, or of seeing what you want to see.<br />
 One episode ended with “(Don’t Fear) the Reaper”.<br />
 Or as I know it as: the “More Cowbell” song.</p>
-<h2 id="where-the-show-felt-weak-plot-and-characters">Where the Show Felt Weak: Plot and Characters</h2>
+<h3 id="where-the-show-felt-weak-plot-and-characters">Where the Show Felt Weak: Plot and Characters</h3>
 <p>The plot?</p>
 <p>Well. Each episode will end with a teasing reveal of something mysterious, the effect of which is you’ll want to watch the next episode right away.<br />
 This works even if you know it’s going for a cliffhanger; and works even if you’re pretty sure it won’t get explained. (’cause, hey, there’s only so many episodes; some of them will have to explain some stuff).<br />
@@ -102,7 +98,7 @@ e.g. I did spot the show’s main symbol appearing behind the ear on one charac
 The main character is a women who studied science. And so of course we get such insightful dialogue like “Woman disagrees with me? That’s because she’s letting her emotions affect her” or some such flat thing like that.<br />
 The characters feel constructed as if by the morals that would have the Christians all be either naive, crazy, or faking their belief; where the same morality would also emphasise and lament that Muslims aren’t treated with respect in society.<br />
 Mostly the show’s characters avoid filling such a sanctimonious role as this.</p>
-<h2 id="woulda-been-nice-to-see-the-rest-of-the-story">Woulda Been Nice to See the Rest of the Story</h2>
+<h3 id="woulda-been-nice-to-see-the-rest-of-the-story">Woulda Been Nice to See the Rest of the Story</h3>
 <p>In any case, I did enjoy watching the show.</p>
 <p>I think it’s a shame that the series didn’t continue. (I wonder if it’s the kind of story where by the end of season of season 3, the characters come to realise they’re characters in a TV show).</p>
 <p>If a storyteller’s able to come up with something as intruiging as this with this set of toys, it’s a shame to not let them go on present the rest of their toychest.</p>
@@ -127,94 +123,5 @@ Mostly the show’s characters avoid filling such a sanctimonious role as this.<
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

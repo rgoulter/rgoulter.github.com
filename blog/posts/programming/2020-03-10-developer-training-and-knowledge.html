@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -60,7 +56,7 @@ So, online discussions about new tools/technolgies are relevant because
 they ask: “what skills should programmers have?”,
 and this is implicitly subject to
 “how much time/effort should be spent learning?”.</p>
-<h3 id="costs-and-benefits">Costs and Benefits</h3>
+<h4 id="costs-and-benefits">Costs and Benefits</h4>
 <p>The universal answer to questions in computing is “it depends”.</p>
 <p>Different groups/contexts consider costs and benefits differently.</p>
 <p>There are innumerably many factors which can be better or worse
@@ -84,7 +80,7 @@ Yegge further builds on this idea, with different preferences for ‘liberal’
 vs ‘conservative’ programmers. The split is seen as different levels of comfort
 with the risk of breaking code in production. (“just fix it” vs
 “high level of confidence in correctness”).</p>
-<h5 id="why-learn-and-what-to-learn">Why Learn and What to Learn</h5>
+<h6 id="why-learn-and-what-to-learn">Why Learn and What to Learn</h6>
 <p>This would be irrelavent if you just stuck with the tools/skills you’ve
 got and never bother to learn anything new.</p>
 <p>The main external reasons to need to learn things are because you need to
@@ -110,7 +106,7 @@ Technology’</a>.
 only use a few ‘new technologies’). The perjoratives “Hype-Driven Development”
 and “Resume Driven Development” also try and push back against choosing
 technologies for the benefit without understanding the cost.</p>
-<h3 id="forever-learning-and-forever-forgetting">Forever Learning and Forever Forgetting</h3>
+<h4 id="forever-learning-and-forever-forgetting">Forever Learning and Forever Forgetting</h4>
 <p>Developers tend to take a ‘just in time’ approach to learning for work;
 taking advantage of ‘monkey-see monkey-do’.<br />
 This somewhat changes the interpretation of “forever learning” from
@@ -131,7 +127,7 @@ information up in your mind”) is less important than ‘recognition memory’
 <p>This feels like a pretty good model to me.</p>
 <p>Maybe this means incremental reading isn’t such a bad idea.
 (Though it’s certainly not a <em>common</em> idea).</p>
-<h5 id="boost-recall-with-spaced-repetition">Boost Recall with Spaced Repetition</h5>
+<h6 id="boost-recall-with-spaced-repetition">Boost Recall with Spaced Repetition</h6>
 <p>Programmers are familiar the idea of external memory.
 Search engines lead us to StackOverflow, or GitHub issues.<br />
 Often documentation is pretty good, and editors with LSP support
@@ -178,7 +174,7 @@ aren’t likely to use the API again.</p>
 Added around 3900 cards. The vast majority of these cards are for vocabulary.<br />
 – I do feel Anki does have a great benefit for the cost put into it.
 But it’s a bit more effort than “recall for free”.</p>
-<h5 id="personal-knowledge-base">Personal Knowledge Base</h5>
+<h6 id="personal-knowledge-base">Personal Knowledge Base</h6>
 <p>I’m beginning to like the idea of using a zettelkasten approach
 to storing reference.<br />
 This seems a more suitable approach between “ankify everything” and
@@ -190,7 +186,7 @@ lookup/search of the notes.</p>
 <p>In particular, there’s not necessarily a hierarchical structure
 to the notes. The benefit of this is you don’t have to try to
 remember where a note was put.</p>
-<h3 id="examples">Examples</h3>
+<h4 id="examples">Examples</h4>
 <p>Some examples in my mind make a bit more sense with “cost vs benefit”.</p>
 <ul>
 <li><p>I’m hopeful for elm-lang.
@@ -316,94 +312,5 @@ it’s not a technical decision anyone would make.</p></li>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

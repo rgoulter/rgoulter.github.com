@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../js/my_analytics.js"></script>
-        <script src="../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -49,7 +45,7 @@
 
 <p>I’ve been going to the gym consistently for the last six months or so.</p>
 <p>Some thoughts:</p>
-<h2 id="goals">Goals</h2>
+<h3 id="goals">Goals</h3>
 <p>I started going to the gym to improve my health; especially to lose fat.</p>
 <p>Alongside going to the gym, I’ve restricted the amount of soft drink I drink, &amp; limited the amount of fried food I eat.<br />
 Those changes alone had a significant impact on the progress I made.<br />
@@ -59,11 +55,11 @@ Those changes alone had a significant impact on the progress I made.<br />
 <p>In terms of progress?<br />
 Shorts which used to tightly hug my bum will now fall off if I don’t wear a belt.<br />
 My chess rating has improved online, which I mainly attribute to improved physical fitness.</p>
-<h2 id="start-small-then-work-up">Start Small then Work Up</h2>
+<h3 id="start-small-then-work-up">Start Small then Work Up</h3>
 <p>When I first started going to the gym, I would go two or three times each week. Starting out, I focused exclusively on using the treadmill.</p>
 <p>Since starting out, I’ve increased the pace at which I run at, and increased the amount of time I run for.</p>
 <p>After developing that to a level I was happy with, I was then able to use the days between running to do whatever else at the gym.</p>
-<h2 id="regarding-initial-anxiety-and-such">Regarding Initial Anxiety and Such</h2>
+<h3 id="regarding-initial-anxiety-and-such">Regarding Initial Anxiety and Such</h3>
 <p>I certainly felt anxious about going to the gym when I started going. I think pretty much everyone feels that way.</p>
 <p>I think what I was initially most anxious about was looking silly.. or feeling like some kind of imposter that didn’t belong at the gym.</p>
 <p>Part of that was surely thinking “oh, I don’t know what exercises to do; I don’t know how to use the weights or machines”.<br />
@@ -79,7 +75,7 @@ But another reason is curiousity. I know that I’ll want to see what others are
 – The gym I go to has a SkiErg machine. In my months of attending the gym, I hadn’t seen anyone use it. (Although after I used it, I saw PTs advise gym-goers to use it, where the Personal Trainer’s technique diverged unusually/weirdly from the recommended technique[3]).</p>
 <p>It varies from gym to gym, but my experience has been that the Personal Trainers are typically unpleasant to interact with. Ideally, PTs would be knowledgeable, friendly, supportive and encouraging. Somehow, commission-based incentives don’t necessarily lead to this. – I mean, dealing with these PTs is an unpleasant part of gym going.</p>
 <p>Positively: If you go to the gym routinely, you’ll recognise other people who follow an overlapping routine.</p>
-<h2 id="going-to-the-gym-can-be-fun">Going to the Gym Can be Fun</h2>
+<h3 id="going-to-the-gym-can-be-fun">Going to the Gym Can be Fun</h3>
 <p>I became a gym member in order to improve my health, not for the fun of it. And I’m not always excited to go to the gym, and the gym isn’t always fun. Sure.<br />
 But I do think it’s kind of a shame that exercise is thought of as a burdensome chore, rather than something fun.</p>
 <p>I reckon in the same way that a dog likes going to the park, your body ought to appreciate the chance to exercise.</p>
@@ -97,7 +93,7 @@ At the gym I go to, the rowing machines are often unused. I think that’s a sha
 I recently found out there are metronome apps for rowing that give useful cues for stroke rate. These make it much easier to do a workout which aims for maintaining a stroke rate for some period of time.</p>
 <p>I recently started attending BodyPump group sessions.<br />
 I’ve found these to be pretty fun. It’s a good way of getting a good workout in a good amount of time. This is also a neat way to get familiar with free weights and some free weight exercises.</p>
-<h2 id="using-chatgpt-for-learning-basic-things">Using ChatGPT for Learning Basic Things</h2>
+<h3 id="using-chatgpt-for-learning-basic-things">Using ChatGPT for Learning Basic Things</h3>
 <p>In addition to seeing demonstations in YouTube videos, I found it useful to ask ChatGPT about fitness things.<br />
 Of course, ChatGPT isn’t completely reliable; but.. it’s probably not worse than the blogposts that come up in search engine results (and not worse than a bad PT).
 Perhaps it’s comparable to what people say about Wikipedia: you ought to not rely too heavily on it, but it makes for a good starting point.</p>
@@ -105,7 +101,7 @@ Perhaps it’s comparable to what people say about Wikipedia: you ought to not r
 Similarly, the public chat-based LLMs are <em>pathologically</em> positive.<br />
 – Whereas, when reading articles or blogposts or watching videos, often these will include strong opinions that you have to evaluate.</p>
 <p>Another limitation is as the topic of discussion gets more precise, ChatGPT tends to be less useful.</p>
-<h2 id="footnotes">Footnotes</h2>
+<h3 id="footnotes">Footnotes</h3>
 <p>[1] <a href="https://www.youtube.com/watch?v=8QpjX2K-JY0">Dr. Mike Israetel’s discussion about ‘losing fat while building muscle’</a> seems coherent to me.</p>
 <p>[2] <a href="https://www.concept2.com/indoor-rowers/training/tips-and-general-info/damper-setting-101" class="uri">https://www.concept2.com/indoor-rowers/training/tips-and-general-info/damper-setting-101</a></p>
 <p>[3] <a href="https://www.youtube.com/watch?v=B0lIgT5PHc8">Concept2’s SkiErg technique demonstration</a></p>
@@ -130,94 +126,5 @@ Similarly, the public chat-based LLMs are <em>pathologically</em> positive.<br /
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

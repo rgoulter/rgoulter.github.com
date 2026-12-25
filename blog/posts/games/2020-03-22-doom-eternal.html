@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -47,7 +43,7 @@
     
 </div>
 
-<h2 id="hype">Hype</h2>
+<h3 id="hype">Hype</h3>
 <p>I watched several interviews the Doom Eternal’s game director Hugo
 Martin on YouTube.</p>
 <p>That he played with a controller on Nightmare difficulty is
@@ -88,13 +84,13 @@ weaker ‘demon’ units and are supported by weak AI demon units.<br />
 games which are single player oriented and have multiplayer which tries to
 feel like single player</p>
 <p>I was hyped for this game, and pre-ordered it.</p>
-<h2 id="what-i-thought-of-the-game">What I Thought of the Game</h2>
+<h3 id="what-i-thought-of-the-game">What I Thought of the Game</h3>
 <p>I enjoyed it.</p>
 <p>It’s intense.<br />
 I’m not so good, but I still enjoyed it.</p>
 <p>The gameplay itself is, uh, complicated.<br />
 It builds off of Doom 2016’s gameplay.</p>
-<h4 id="recall-doom-2016s-gameplay">Recall Doom 2016’s Gameplay</h4>
+<h5 id="recall-doom-2016s-gameplay">Recall Doom 2016’s Gameplay</h5>
 <p>Doom 2016’s gameplay seemed quite innovative. It certainly rewarded
 fast-paced gameplay.<br />
 The traditional way of treating a player character’s health in first
@@ -127,7 +123,7 @@ it gets better.
 - ‘Runes’, which provide a passive ability (e.g. player gets a speed boost
 after glory killing an enemy). The runes can also be ‘mastered’ so that
 they get better.</p>
-<h4 id="doom-eternals-additions">Doom Eternal’s Additions</h4>
+<h5 id="doom-eternals-additions">Doom Eternal’s Additions</h5>
 <p>Doom Eternal is mostly more complicated than <em>that</em>.<br />
 The one simpler thing is: they combine the passive abilities and upgrades for
 the player.</p>
@@ -163,7 +159,7 @@ The different strengths/weaknesses really lend to the need to <strong>think</str
 in order to fight well.</p>
 <p>There are also unlocks for ‘cheat codes’ which can be used to replay
 a mission. (e.g. infinite ammo, semi-‘god mode’, etc.).</p>
-<h4 id="controversial-design-decisions">Controversial Design Decisions</h4>
+<h5 id="controversial-design-decisions">Controversial Design Decisions</h5>
 <p>The most controversial enemy (judging by the discussion forums) is the
 ‘marauder’ enemy.<br />
 It’s <em>very</em> tough, even on the easiest difficulty.<br />
@@ -214,94 +210,5 @@ I don’t see the issue.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

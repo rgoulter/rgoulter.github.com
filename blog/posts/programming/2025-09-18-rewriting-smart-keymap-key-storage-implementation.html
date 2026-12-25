@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -51,7 +47,7 @@
 rewrite</a> of how the keys
 were stored in my <a href="https://github.com/rgoulter/smart-keymap">smart-keymap</a>
 keyboard firmware.</p>
-<h2 id="smart-keymap">Smart Keymap</h2>
+<h3 id="smart-keymap">Smart Keymap</h3>
 <p>In case you’ve found this blogpost and aren’t familiar with <code>smart-keymap</code>:</p>
 <p><code>smart-keymap</code> is a library for building keyboard firmware by declaring keymaps
 in <a href="https://nickel-lang.org/">Nickel</a>, powered by
@@ -67,7 +63,7 @@ or
 <a href="https://github.com/rgoulter/smart-keymap/tree/master/stm32f4-rtic-smart-keyboard">RTIC</a>,
 or quickly provide powerful keymap functionality to <a href="https://github.com/rgoulter/smart-keymap/tree/master/firmware/ch32x035-usb-device-compositekm-c">EVT example code written in
 C</a>.</p>
-<h2 id="rewrite-motivation">Rewrite Motivation</h2>
+<h3 id="rewrite-motivation">Rewrite Motivation</h3>
 <p>I was asked in a <a href="https://github.com/rgoulter/smart-keymap/issues/357">GitHub
 issue</a> if was possible to
 implement the sophisticated <a href="https://artsey.io">artseyio</a> in <code>smart-keymap</code>.</p>
@@ -77,7 +73,7 @@ low-budget CH32X035 MCU. (With a slightly older compiler version, I observed it
 didn’t even fit).</p>
 <p>I considered that the implementation (details discussed below) maybe wasn’t the
 most efficient; I wanted the artseyio keymap firmware to fit on the CH32X035.</p>
-<h2 id="the-numbers">The Numbers</h2>
+<h3 id="the-numbers">The Numbers</h3>
 <p>The rewrite can be found at pull request <a href="https://github.com/rgoulter/smart-keymap/pull/381">#381 of
 smart-keymap</a>.</p>
 <p>Overall, the summary says +6,783 −8,730.</p>
@@ -91,7 +87,7 @@ For the example firmware built as a CI check, its size reduced from 78% of the
 CH32X’s flash size, down to 54% of the firmware’s flash size.<br />
 For the motivating artseyio keymap, its size reduced from 95% of the CH32X’s
 flash size, down to 60%.</p>
-<h2 id="rewrite-details-from-tree-based-key-storage-to-struct-of-arrays">Rewrite Details: from Tree-Based Key Storage, to Struct-of-Arrays</h2>
+<h3 id="rewrite-details-from-tree-based-key-storage-to-struct-of-arrays">Rewrite Details: from Tree-Based Key Storage, to Struct-of-Arrays</h3>
 <p>The inspiration for writing <code>smart-keymap</code> was <a href="https://github.com/semickolon/kirei">semickolon’s
 kirei</a>.
 Kirei emphasised the somewhat unusual “keys as the main abstraction of keymap behaviour”.<br />
@@ -115,7 +111,7 @@ is a key which behaves differently depending on which layers are active; so, <co
        | HidKeyCode
        | LayerModifier
        | ...</code></pre>
-<h4 id="tree-like-structs-on-the-stack">Tree-like Structs on the Stack</h4>
+<h5 id="tree-like-structs-on-the-stack">Tree-like Structs on the Stack</h5>
 <p>There were a couple of problems of directly implementing the structs like this,
 particularly for embedded firmware:</p>
 <p>Similar to how with a linked list <code>List&lt;x&gt; = Node&lt;x&gt; | Empty</code>, <code>enum&lt;T&gt; {  Node(T), Empty }</code> doesn’t work in Rust,
@@ -141,7 +137,7 @@ which is a bit annoying if <code>chord</code> is an <code>HidKeyCode</code>, and
 For the struct above: a TapHold key is going to be twice as large as a base key,
 a LayeredKey might be NumLayers times that.<br />
 A ChordedKey will be twice that. (And, if <code>smart-keymap</code> were to have another kind of smart key that nests ChordedKeys…).</p>
-<h4 id="flattening-the-tree-using-struct-of-arrays">Flattening the Tree using Struct-of-Arrays</h4>
+<h5 id="flattening-the-tree-using-struct-of-arrays">Flattening the Tree using Struct-of-Arrays</h5>
 <p>The idea to reduce storage size: instead of <code>TapHold&lt;K&gt; { tap: K, hold: K }</code>, we
 have <code>TapHold { tap: Ref, hold: Ref }</code>, and a struct like <code>Keys { keyboard:  [...], tap_hold: [...], layered: [...], ... }</code>.</p>
 <p>That is, rather than nesting the key data inside each key, the key definitions
@@ -156,7 +152,7 @@ tree structure implementation.</p>
 <p>:o) This is a very straightforward to change to make to the code.</p>
 <p>I think if you squint, this is comparable to going from an AST-based
 interpreter, to compiling the AST to instructions.</p>
-<h4 id="lesson-learned">Lesson Learned</h4>
+<h5 id="lesson-learned">Lesson Learned</h5>
 <p>Things you might be able to take away from this?</p>
 <ul>
 <li><p>For emdedded firmware, even low cost MCUs like the CH32X have enough flash
@@ -165,7 +161,7 @@ having a particularly efficient implementation.</p></li>
 <li><p>If firmware size is an issue, having using tree-like structs on the stack is
 something to avoid.</p></li>
 </ul>
-<h2 id="rewrite-approach-a-pragmatic-all-in-one-go">Rewrite Approach: A Pragmatic All-in-One-Go</h2>
+<h3 id="rewrite-approach-a-pragmatic-all-in-one-go">Rewrite Approach: A Pragmatic All-in-One-Go</h3>
 <p>I was impatient to implement this change.</p>
 <p>It probably would have been possible to add indirection so that the old code
 still worked, add in the new code (&amp; make use of the common functionality),
@@ -178,7 +174,7 @@ until the rewrite was finished.</p>
 commits and have a working project. Because traits core to the implementation
 were written, the tests would fail (or not even compile) for practically
 everything more granular than the full rewrite.</p>
-<h2 id="positive-about-rust-frictionless-refactoring">Positive About Rust: Frictionless Refactoring</h2>
+<h3 id="positive-about-rust-frictionless-refactoring">Positive About Rust: Frictionless Refactoring</h3>
 <p>The rewrite basically involved smooshing two different traits (<code>key::Key</code> and
 <code>key::KeyState</code>) into one (<code>key::System</code>).</p>
 <p>Because the associated types and methods were similar, (and because I’d reshaped
@@ -188,7 +184,7 @@ the rewrite was fairly straightforward.</p>
 confidence that the code was working as it should; or catch times when <a href="https://github.com/rgoulter/smart-keymap/pull/381#issuecomment-3296490855">I’d trip over Rust subtleties</a>.</p>
 <p>Rust’s enums make for a really clean way of expressing different Rust states
 some value might have. This made the rewrite flow.</p>
-<h4 id="typo-preventer">Typo-Preventer</h4>
+<h5 id="typo-preventer">Typo-Preventer</h5>
 <p>Using Rust’s enums and pattern matching helps prevent typos.</p>
 <p>In the <code>smart-keymap</code> codebase, the various smart key implementations (keyboard,
 tap-hold, layered, etc.) get aggregated by a <code>composite</code> key. This composite
@@ -196,7 +192,7 @@ type has a <code>Ref</code> type like <code>enum Ref{ Keyboard(keyboard::Ref), T
 <p>This sum type make it easier to retain type safety across code which dispatches
 method calls to the respective key system implementations, helping to catch
 typos from copy pasting.</p>
-<h4 id="rusts-enums-help-keep-code-small">Rust’s Enums Help Keep Code Small</h4>
+<h5 id="rusts-enums-help-keep-code-small">Rust’s Enums Help Keep Code Small</h5>
 <p>The meat of this rewrite, where replacing <code>key::Key</code> and <code>key::KeyState</code> with
 <code>key::System</code> involved the most thought, was in the <code>keymap::Keymap</code>
 implementation itself.</p>
@@ -230,94 +226,5 @@ difficult to use incorrectly than an arbitrary method call.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

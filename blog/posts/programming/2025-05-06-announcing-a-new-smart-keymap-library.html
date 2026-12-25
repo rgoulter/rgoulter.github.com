@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -51,7 +47,7 @@
 <p>The code is published over at: <a href="https://github.com/rgoulter/smart-keymap" class="uri">https://github.com/rgoulter/smart-keymap</a>.</p>
 <p>This post is to introduce this, go over what it is, and why I’ve found it
 exciting to work on.</p>
-<h1 id="smart-keymap">“Smart Keymap”</h1>
+<h2 id="smart-keymap">“Smart Keymap”</h2>
 <p>By “smart keymap”, I mean the keymap behaviour for “smart keyboards”.</p>
 <p>And by “smart keyboards”, I mean keyboards like those which run QMK or ZMK firmware.<br />
 (I first saw the term used on the <a href="https://sites.google.com/alanreiser.com/handsdown">Hands Down
@@ -62,7 +58,7 @@ which allow the keys to have sophisticated behaviour.</p>
 keyboard to within easy reach of the hands resting on home row. (e.g. <a href="https://www.youtube.com/watch?v=bQUx2KtJ6TA">here’s a
 video demonstrating how the miryoku layout does
 this</a>).</p>
-<h2 id="what-the-project-is">What the Project is</h2>
+<h3 id="what-the-project-is">What the Project is</h3>
 <p>The smart keymap library allows declaring a “smart keymap” which can be used as
 part of a smart keyboard’s firmware.</p>
 <p>The keymap is declared using <a href="https://nickel-lang.org/">the Nickel configuration
@@ -72,7 +68,7 @@ language.<br />
 firmware</a>, you can understand the smart
 keymap libary as like FAK, but targetting a broader set of MCUs than just the
 CH55x).</p>
-<h3 id="example-keymap">Example Keymap</h3>
+<h4 id="example-keymap">Example Keymap</h4>
 <p>To illustrate, here’s an example keymap declared in Nickel for a 5x15
 ortholinear keyboard:</p>
 <pre class="nickel"><code>let K = import &quot;keys.ncl&quot; in
@@ -186,7 +182,7 @@ Rust than to make use of CPP; but, Rust’s strictness make it practically much 
 difficult for Rust code to match how bespoke a keymap’s implementation can be.
 Certainly in the case of QMK keymaps vs keyberon keymaps. – <a href="https://github.com/rgoulter/keyboard-labs/tree/master/firmware/keyberon/src/layouts">My own keymaps written in
 Rust can be found here</a>).</p>
-<h3 id="context-and-motivation-the-keymap-abstraction">Context and Motivation: The Keymap Abstraction</h3>
+<h4 id="context-and-motivation-the-keymap-abstraction">Context and Motivation: The Keymap Abstraction</h4>
 <p>From my experience <a href="https://github.com/rgoulter/keyboard-labs/tree/master/firmware/keyberon">writing firmware for different keyboards / MCUs with
 keyberon</a>,
 in order to best re-use code across those different firmware binaries, a fairly
@@ -204,7 +200,7 @@ b c d …”. – That is, to make a practical keyboard firmware from the EVT
 examples, you’d need to implement matrix scanning, and implement the keymap
 behaviour. So, the same abstraction which was useful for code-reuse in writing keyberon
 firmware would also be useful for writing keyboard firmware for the CH58x.</p>
-<h3 id="keymap-not-keyboard">Keymap, not Keyboard</h3>
+<h4 id="keymap-not-keyboard">Keymap, not Keyboard</h4>
 <p>The smart-keymap library’s scope is limited to “keymap functionality”, rather
 than the broader scope of “keyboard functionality”.</p>
 <p>This allows for the project to have a narrower focus on what it supports.</p>
@@ -216,15 +212,15 @@ Whereas e.g. “split keyboard” functionality is definitely a keyboard featur
 For things like “change the RGB effect”, the keymap doesn’t need to know how the
 RGB system is implemented. – All the keymap needs to provide is a way of invoking things
 like “change the RGB effect”.</p>
-<h3 id="library-not-framework">Library, not Framework</h3>
+<h4 id="library-not-framework">Library, not Framework</h4>
 <p>Providing smart keymap functionality as a library also narrows the project’s
 scope compared to writing an entire (keyboard) firmware framework.</p>
 <p>Practically, I think it’s always going to be easier to bring up keyboard
 firmware for some unsupported MCU by integrating a library into the an HID
 keyboard example from an EVT, compared to the effort it’d take to adapt the EVT
 into the platform-supporting code of a framework.</p>
-<h1 id="why-this-has-been-exciting-to-write">Why This Has Been Exciting to Write</h1>
-<h2 id="nickel-is-a-powerful-config-language">Nickel is a Powerful Config Language</h2>
+<h2 id="why-this-has-been-exciting-to-write">Why This Has Been Exciting to Write</h2>
+<h3 id="nickel-is-a-powerful-config-language">Nickel is a Powerful Config Language</h3>
 <p>I first came across <a href="https://nickel-lang.org/">Nickel</a> in relation to
 the <a href="https://nixos.org/">Nix package manager</a>. – Nix is pretty neat;
 so Nix-related things are likely to be neat.</p>
@@ -238,7 +234,7 @@ firmware which use Nickel for configuring the keymap.</p>
 <p>After having written much more Nickel code for smart-keymap,
 a couple of things which stand out are its contracts,
 and its modular configuration.</p>
-<h3 id="nickel-contracts">Nickel Contracts</h3>
+<h4 id="nickel-contracts">Nickel Contracts</h4>
 <p><a href="https://nickel-lang.org/user-manual/correctness/">The Nickel manual discusses how the language helps write ‘correct’
 configurations</a>.</p>
 <p>It took me some time to build an intuition for use of contracts.</p>
@@ -249,7 +245,7 @@ statically. Nickel doesn’t have user-defined types / aliases.</p>
 aspects of &amp; assertions about a value. Contracts are evaluated at runtime.
 Contracts can be user defined; and can even be constructed from predicate or
 validator functions on values.</p>
-<h3 id="nickel-modular-configuration">Nickel Modular Configuration</h3>
+<h4 id="nickel-modular-configuration">Nickel Modular Configuration</h4>
 <p><a href="https://nickel-lang.org/user-manual/modular-configurations/">The Nickel manual discusses how its record merging enables modular configuration</a>.</p>
 <p>In the Nix ecosystem, several tools make use of modules. e.g. NixOS
 configuration is done with modules, <a href="https://devenv.sh/">DevEnv</a> configuration
@@ -266,7 +262,7 @@ contracts it expects those inputs to satisfy, and its outputs.</p>
 <p>How might that apply to keymaps?<br />
 For example: a keymap might be defined using colemak by default, <code>{ alphas | default = colemak_dh, .. }</code>.
 Nickel syntax would then allow re-using this keymap and changing <code>alphas</code> with <code>other_keymap &amp; { alphas = qwerty }</code>.</p>
-<h2 id="inspirations-kirei-and-key-as-the-primary-keymap-abstraction">Inspirations: Kirei, and “Key as the primary keymap abstraction”</h2>
+<h3 id="inspirations-kirei-and-key-as-the-primary-keymap-abstraction">Inspirations: Kirei, and “Key as the primary keymap abstraction”</h3>
 <p>Aside from using Nickel as the configuration language, and targeting the CH58x
 MCU, smart-keymap also takes further inspiration from Kirei with its “key as the
 primary keymap abstraction” idea.</p>
@@ -287,7 +283,7 @@ where “key behaviour” was the primary abstraction. (&amp; e.g. not “layer
 smart keymap’s output (what keycodes get sent by a keymap, from a sequence of
 key presses &amp; releases) resembles parsing a grammar. (What AST is constructed
 from tokens for a grammar, from a sequence of input tokens).</p>
-<h2 id="cheap-powerful-mcus-ch32x-ch58x">Cheap, Powerful MCUs: CH32X, CH58x</h2>
+<h3 id="cheap-powerful-mcus-ch32x-ch58x">Cheap, Powerful MCUs: CH32X, CH58x</h3>
 <p>One of the great things about the fak firmware is its support for low-cost MCUs.</p>
 <p><a href="https://www.wch-ic.com/products/CH552.html">WCH’s CH552T</a> has an MCU in
 TSSOP-20 for about $0.5, with 16KB flash, and about 1KB XRAM.</p>
@@ -297,7 +293,7 @@ with 60KB flash and 6KB XRAM).</p>
 <p>Since smart-keymap is written in Rust, <a href="https://doc.rust-lang.org/nightly/rustc/platform-support.html">it can run on targets that Rust
 supports</a>.</p>
 <p>In my case, I care about CH32X and CH58x:</p>
-<h3 id="mcus-ch32x">MCUs: CH32X</h3>
+<h4 id="mcus-ch32x">MCUs: CH32X</h4>
 <p><a href="https://www.wch-ic.com/products/CH32X035.html">WCH’s CH32X</a> MCUs are about as
 cheap as the CH552, but have a more powerful processor.</p>
 <p>CH32X in the TSSOP-20 package costs around $0.45, its LQFP-48 package costs
@@ -306,16 +302,16 @@ The MCU has 62KB flash, 20KB SRAM.</p>
 <p>The CH32X is just as simple to use in PCBs as the CH55x is.</p>
 <p>The CH32X runs risc-v, and <a href="https://github.com/ch32-rs/ch32-hal/">can run Rust
 firmware</a>.</p>
-<h3 id="mcus-ch58x">MCUs: CH58X</h3>
+<h4 id="mcus-ch58x">MCUs: CH58X</h4>
 <p><a href="https://www.wch-ic.com/products/CH583.html">WCH’s CH58x</a> is notable for being
 relatively a BLE-capable MCU that’s relatively cheap.</p>
 <p>e.g. <a href="https://aliexpress.com/item/1005004784988010.html">WeAct Studio’s CH58x core
 board</a> costs about $2.5.</p>
 <p>It also <a href="https://github.com/ch32-rs/ch58x-hal/">can run Rust firmware</a>.</p>
-<h1 id="whats-been-done-so-far">What’s Been Done So Far</h1>
+<h2 id="whats-been-done-so-far">What’s Been Done So Far</h2>
 <p>Quite a bit has been done! I’ve been using keyboards running smart-keymap-based
 firmware for quite some time.</p>
-<h2 id="smart-key-functionality">Smart Key functionality</h2>
+<h3 id="smart-key-functionality">Smart Key functionality</h3>
 <p><a href="https://rgoulter.com/smart-keymap/features.html">A broad set of features have been
 implemented</a>.</p>
 <p>At the time of writing, the following have been implemented:</p>
@@ -332,7 +328,7 @@ implemented</a>.</p>
 configuring the tap-hold resolution behaviour for key interrupts, or configuring
 a required idle time before a tap-hold key can resolve as its hold key.</p>
 <p>(Tap-hold was surprisingly difficult to implement!)</p>
-<h2 id="example-firmware">Example Firmware</h2>
+<h3 id="example-firmware">Example Firmware</h3>
 <p>I’ve written some basic firmware for some of the different keyboards I’ve made:</p>
 <ul>
 <li>Using Rust’s <a href="https://rtic.rs/1/book/en/">RTIC</a>, firmware for <a href="https://github.com/rgoulter/smart-keymap/tree/master/rp2040-rtic-smart-keyboard">the
@@ -350,7 +346,7 @@ and for
 <p>The Rust implementations cover examples of col-to-row and direct pins matrices,
 as well as split keyboards (both full-duplex usart, and 1-wire half-duplex
 usart).</p>
-<h2 id="ch32x-pcbs">CH32X PCBs</h2>
+<h3 id="ch32x-pcbs">CH32X PCBs</h3>
 <p>Previously, I had designed a couple of keyboards which used the CH552 and fak firmware.</p>
 <p>The CH32X’s TSSOP-20 pinout isn’t compatible with CH552T, but porting a PCB from
 using CH552T to CH32X is nevertheless straightforward.</p>
@@ -362,7 +358,7 @@ as well as making use of the LQFP-48 CH32X to make the
 <a href="https://github.com/rgoulter/keyboard-labs?tab=readme-ov-file#ch32x-75-lpr-low-budget-pcba-with-low-profile-redragon-switches">CH32X-75</a>.</p>
 <p>If you’re interested in designing a keyboard with the CH32X, the kicad sources
 for these PCBs are available.</p>
-<h1 id="getting-started">Getting Started</h1>
+<h2 id="getting-started">Getting Started</h2>
 <p>If that sounds interesting enough to give a try, I’d recommend digging through
 the firmware code in the
 <a href="https://github.com/rgoulter/smart-keymap">smart-keymap</a> repository to figure
@@ -396,94 +392,5 @@ is easy to do).</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -56,7 +52,7 @@ This post is also quite long. There may be mistakes. Hopefully no one’s forcin
 you to read it.</p>
 <p>If you’re wondering whether anything here intends to offend or not, then of
 course it’s meant to offend. Probably you, personally.</p>
-<h2 id="the-problem">The Problem</h2>
+<h3 id="the-problem">The Problem</h3>
 <p>I don’t think the topic of “representation in tech” need be only about gender.
 I doubt tech has a good representation of class/race, also. But since the
 rallying cry I hear is always “we need more women in tech”, and
@@ -118,7 +114,7 @@ solve world hunger.<br />
 there’s a <em>need</em> for more of a certain group, your reasoning had better be
 good. (‘fewer role models = less inspiration or motivation’, which sounds
 sensible, is less sexist).</p>
-<h3 id="cmu">CMU</h3>
+<h4 id="cmu">CMU</h4>
 <p>– I was fascinated to come across <a href="https://www.cs.cmu.edu/afs/cs/project/gendergap/www/papers/sigcse97/sigcse97.html">this from
 CMU</a>
 which discussed the question.<br />
@@ -138,7 +134,7 @@ But what interests me further is this takes the question away from an “oh thos
 sexist white men in the patriarchy” narrative to a “how can we better market
 and introduce CS so as to make it more accessible for women”. (Though I guess
 this comes from the “women don’t know they need to be in CS” perspective).</p>
-<h2 id="feministhackerbarbie-and-cs-culture">#FeministHackerBarbie and CS Culture</h2>
+<h3 id="feministhackerbarbie-and-cs-culture">#FeministHackerBarbie and CS Culture</h3>
 <p>So.<br />
 <a href="http://knowyourmeme.com/memes/barbie-i-can-be-a-computer-engineer-parodies">KnowYourMeme</a>
 has, as usual, a good detailing of this.<br />
@@ -168,7 +164,7 @@ scary” kindof way, but in a mocking and belittling lesser people kindof way).<
 Secondly, the notion of ‘imposter syndrome’. (The feeling that everyone else is
 much better than you are, and that you’re an imposter among them since you’re
 not as good).</p>
-<h3 id="dont-be-a-dick">“Don’t be a dick”</h3>
+<h4 id="dont-be-a-dick">“Don’t be a dick”</h4>
 <p>This one I have mixed feelings about.<br />
 Moreso because despite what I may say about CS culture and it’s inherent
 relationship with “being a dick”, I’ve a lot of love and respect for my peers.</p>
@@ -232,7 +228,7 @@ ability.</p>
 can’t deny I’m effective.”; and characters who live this motto (like Dr House,
 or recent renditions of Sherlock Holmes) seem to be popular enough. - And I’m
 not exactly sure what to make of that.</p>
-<h4 id="when-nerds-collide">‘When Nerds Collide’</h4>
+<h5 id="when-nerds-collide">‘When Nerds Collide’</h5>
 <p>Since I began writing this post, <a href="https://medium.com/@maradydd/when-nerds-collide-31895b01e68c"><span class="citation" data-cites="maradydd">@maradydd</span>’s “When Nerds
 Collide”</a> came up
 on my feed.<br />
@@ -246,7 +242,7 @@ politics” of the incurring isn’t going down so well with a culture which val
 ideas &amp; proofs so highly.<br />
 It’s a fascinating read on the issue. There’re some pretty choice quotes/ideas
 in the piece.</p>
-<h3 id="imposter-culture">Imposter Culture</h3>
+<h4 id="imposter-culture">Imposter Culture</h4>
 <p>So, again. #FeministHackerBarbie is super pretentious/elite about everything
 she touches.<br />
 Fun as that is, it reminds me of “Imposter Syndrome”. - Which is along the
@@ -313,94 +309,5 @@ school.).</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

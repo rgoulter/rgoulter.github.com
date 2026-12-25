@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -52,7 +48,7 @@ Time”</a>
 came to my attention; shortly after <a href="http://www.suleikhasnyder.com/2015/07/rwa15-in-nyc-tale-of-two-conferences.html">Suleikha Snyder’s rundown of
 RWA</a>
 did.</p>
-<h2 id="snyders-post">Snyder’s Post</h2>
+<h3 id="snyders-post">Snyder’s Post</h3>
 <p>Snyder’s post is easier to summarise: She first says how great it was to meet
 with friends at RWA, then goes on to lament her other experience she describes
 as “a convergence of microaggressions.”. Credit where credit is due, Snyder’s
@@ -65,7 +61,7 @@ Was no one Jewish involved in the awards process? Do we really need, in this
 day and age, to have a Jewish person tell us that concentration camp romance
 is deeply fucked up? Shouldn’t that be, like, COMMON KNOWLEDGE?</p>
 </blockquote>
-<h2 id="wendells-post">Wendell’s Post</h2>
+<h3 id="wendells-post">Wendell’s Post</h3>
 <p>Wendell’s begins with an ostensibly much more neutral tone, although manages to
 share many of the same attitudes.<br />
 Key points:</p>
@@ -90,13 +86,13 @@ publishing, nominating the book.</li>
 <li>Nomination of the book tarnishes a community of a genre which has changed for
 the better.</li>
 </ul>
-<h2 id="common-thesis">Common Thesis</h2>
+<h3 id="common-thesis">Common Thesis</h3>
 <p>Before replying to these points, I’ll note that both share the same thoughts:
 <em>“The romance community is becoming more diverse, and this book is offensive,
 shouldn’t have been nominated, or even written.”</em>.</p>
 <p>I find this attitude to not only be toxic, but also exclusionary, and not what
 reading is all about.</p>
-<h2 id="on-diversity-in-media-and-romance-novels">On Diversity in Media and Romance Novels</h2>
+<h3 id="on-diversity-in-media-and-romance-novels">On Diversity in Media and Romance Novels</h3>
 <p>Diversity in content isn’t controversial at all. If there are a wide variety of
 books to read, it benefits the readers, so then not every book involves a
 handsome billionaire/duke ending up hitched to the hitherto unnoticed
@@ -126,7 +122,7 @@ those who are should adapt or go away.</p>
 but not for people like this.”; “Diversity is wonderful / so long as people
 think how I think.”. Because a community homogeneous in its thought, which
 excludes attitudes it doesn’t like, sounds nothing like diversity to me.</p>
-<h2 id="problematic-romance-novels">Problematic Romance Novels</h2>
+<h3 id="problematic-romance-novels">Problematic Romance Novels</h3>
 <p>Diverse or not, a story featuring a Nazi and Jew romancing, set in the
 Holocaust is obviously offensive, right?<br />
 – Well, be honest: even if the characters were on equal footing, wouldn’t you
@@ -161,7 +157,7 @@ that!” stifles creativity. – The above books are all outstandingly good book
 it’d be a shame if they weren’t read for having problems.</p>
 <p>I’ll admit I have no faith that cries of “that’s offensive” will be used with
 discernment.</p>
-<h2 id="different-attitudes-amongst-diversity">Different Attitudes Amongst Diversity</h2>
+<h3 id="different-attitudes-amongst-diversity">Different Attitudes Amongst Diversity</h3>
 <p>I imagine neither Snyder nor Wendell would be a fan of George Carlin’s
 (somewhat pro-feminist) <a href="https://www.youtube.com/watch?v=fwMukKqx-Os">“don’t let people control what you can or can’t
 say”</a>.</p>
@@ -186,7 +182,7 @@ It would probably be worth buying a copy of this RITA-nominated book, if you
 haven’t already:
 <a href="https://store.kobobooks.com/en-US/ebook/for-such-a-time-1">Kobo</a>, <a href="http://www.amazon.com/For-Such-Time-Kate-Breslin-ebook/dp/B00DWA695U">Amazon
 Kindle</a>.</p>
-<h2 id="where-to-go-from-here">Where to Go From Here</h2>
+<h3 id="where-to-go-from-here">Where to Go From Here</h3>
 <p>Just a reminder that Romance Novels are happy books.<br />
 Getting angry with each other and yelling is probably not a constructive
 effort.</p>
@@ -224,94 +220,5 @@ link on this page, and it’s left all the way at the bottom..).</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

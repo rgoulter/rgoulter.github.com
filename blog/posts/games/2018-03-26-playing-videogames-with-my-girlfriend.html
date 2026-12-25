@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -48,7 +44,7 @@
 </div>
 
 <p>My girlfriend and I have had a bunch of fun playing videogames together.</p>
-<h2 id="laytons-mysteries">Layton’s Mysteries</h2>
+<h3 id="laytons-mysteries">Layton’s Mysteries</h3>
 <p>I had bought this for the Nintendo 2DS.<br />
 I didn’t realise it was available on Android phones, and I’d heard
 good things about the Layton series.<br />
@@ -72,7 +68,7 @@ where we had to use all 3 clues. – Mostly I’d blame this on
 poor phrasing/wording.<br />
 But for the most part, we were able to have fun thinking about it
 and trying “this is the answer, no this is the answer”.</p>
-<h2 id="overcooked">Overcooked</h2>
+<h3 id="overcooked">Overcooked</h3>
 <p>“Overcooked” on Steam is Windows only. (Although maybe it’s available on
 PlayStation and Xbox).<br />
 And it doesn’t have multiplayer over internet. So, you can only play it
@@ -114,7 +110,7 @@ to get along.
 - Low barrier to entry: The games rules are actually very simple. And it
 doesn’t seem like it demands huge skill with a controller. The challenge
 comes more from decisions about <em>how</em> to go about doing tasks.</p>
-<h2 id="pit-people">Pit People</h2>
+<h3 id="pit-people">Pit People</h3>
 <p>“Pit People” was developed by The Behemoth. The Behemoth also made
 “Castle Crashers” and “Battleblock Theatre”.<br />
 Their games on Steam have overwhelmingly positive reviews.</p>
@@ -153,7 +149,7 @@ is only 8 slots. And campfires don’t stack.<br />
 And you need inventory space to collect spoils from a fight.<br />
 – I believe the complaint I saw in a negative review which said “you have to
 return to the city every two skirmishes, no matter what”.</p>
-<h2 id="lego-star-wars">Lego Star Wars</h2>
+<h3 id="lego-star-wars">Lego Star Wars</h3>
 <p>I’d played through “Lego Star Wars” by myself a couple of times before, many
 years ago. (As well as having played “Lego LotR”, and “Lego Star Wars: The
 Force Awakens”).</p>
@@ -169,7 +165,7 @@ and it’s cute to play as the Lego characters.</p>
 <p>The other fun thing was the “what’s this person’s name again?” type things.<br />
 – I’d done a movie-marathon of all the Star Wars movies with my girlfriend
 leading up to The Last Jedi’s release.</p>
-<h2 id="ibb-and-obb">Ibb and Obb</h2>
+<h3 id="ibb-and-obb">Ibb and Obb</h3>
 <p>I’d heard good things about “Ibb and Obb”.<br />
 I also had seen Achievement Hunter’s PlayPals play this (though they edited out
 most of their gameplay).</p>
@@ -182,7 +178,7 @@ I think the puzzle-platforming did require a good amount of skill/precision in
 places. (I’m not sure if it requires it from both players, though).</p>
 <p>I don’t think there was too much discussion about <em>how</em> to solve puzzles. Most
 of the time it was more a matter of struggling to execute a particular plan.</p>
-<h2 id="cutthroat">Cutthroat</h2>
+<h3 id="cutthroat">Cutthroat</h3>
 <p>“Cutthroat” is similar to “Hidden in Plain Sight”, or “Thieftown”.<br />
 The basic premise of these games is that the game screen has many units on
 screen, but there’s no indication of which unit is controlled by which player.
@@ -199,7 +195,7 @@ where almost every non-player unit was removed from the map before someone won.<
 <p>I kinda felt that the units on the map lacked vitality. It felt kinda dead to
 look at. But, perhaps if they were livelier, it would be more difficult to
 spot other characters.</p>
-<h2 id="ultimate-chicken-horse">Ultimate Chicken Horse</h2>
+<h3 id="ultimate-chicken-horse">Ultimate Chicken Horse</h3>
 <p>I’d also seen “Ultimate Chicken Horse” on Achievement Hunter’s videos.<br />
 They played with four players. I was concerned that it wouldn’t work as well
 with two people. – But mostly it works just as well.</p>
@@ -247,94 +243,5 @@ four players, it’s possible for multiple players to win.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

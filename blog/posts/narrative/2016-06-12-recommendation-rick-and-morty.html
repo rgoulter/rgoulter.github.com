@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -55,7 +51,7 @@
 It’s not completely outstanding/amazing; but where it is, it’s great, and when
 it’s not it’s still not bad. (Overall, the start of Season 2 is much stronger
 than the rest).</p>
-<h2 id="without-spoilers">Without spoilers</h2>
+<h3 id="without-spoilers">Without spoilers</h3>
 <p>Rick &amp; Morty (R&amp;M) is a cartoon, loosely in the spirit of, say, Futurama.
 Episodic adventures, with sci-fi themes. Loosely, Rick &amp; Morty are bastardised
 Doc &amp; Marty from Back to the Future.</p>
@@ -88,9 +84,9 @@ than it adores anything else.</p>
 <hr />
 <p>I can’t say it’s a show where it’s valuable for its plot, but just to discuss
 more specifics:</p>
-<h2 id="with-spoilers">With Spoilers</h2>
+<h3 id="with-spoilers">With Spoilers</h3>
 <p>Some of the episodes are pretty cute.</p>
-<h3 id="gods-batteries">God’s Batteries</h3>
+<h4 id="gods-batteries">God’s Batteries</h4>
 <p>I quite liked the “Recursive Other World” theme they use several times.<br />
 My favourite was this one:</p>
 <blockquote>
@@ -110,7 +106,7 @@ the recursion), he asserts that his battery now works. “It’s simple: either 
 return &amp; find a broken battery [which I dispose of], or I find my battery
 works.” Shots are shown of the battery-planet’s people working as before, and a
 very bitter battery-planet scientist.</p>
-<h3 id="e-pluribus-unum">E Pluribus Unum</h3>
+<h4 id="e-pluribus-unum">E Pluribus Unum</h4>
 <p>By far the best Rick and Morty episode was S02E03.<br />
 It’s gross. At times not great. Packs a lot of fun questions about some tough
 issues. And just a little heart-wrenching/sweet. – Kinda like R&amp;M on the
@@ -128,7 +124,7 @@ differences.</p>
 </blockquote>
 <p>Not exactly a ringing criticism of J.S. Mill,<br />
 but I guess what was great about the episode wasn’t its sci-fi parts.</p>
-<h3 id="recoverability">Recoverability</h3>
+<h4 id="recoverability">Recoverability</h4>
 <p>Probably the most striking sci-fi toy R&amp;M makes use of, (apparently the 2nd
 episode they wrote), was from the episode “Rick Potion #9”. Basically:</p>
 <blockquote>
@@ -161,94 +157,5 @@ after some iterations).</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

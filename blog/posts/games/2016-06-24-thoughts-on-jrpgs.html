@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -54,7 +50,7 @@ portable, you can play through these on the bus or the train or whatever).</p>
 <p>So far, my experience in JRPGs consists of Final Fantasy IV, Chrono Trigger and
 Final Fantasy VII. (With “South Park: Stick of Truth” being the closest I’d
 otherwise experienced of the genre).</p>
-<h3 id="combat">Combat</h3>
+<h4 id="combat">Combat</h4>
 <p>“Western RPGs are for gameplay, Japanese RPGs are for story” is the rule of
 thumb I was told.<br />
 In case you’ve not played (or seen) Final Fantasy’s combat in these games, it
@@ -85,7 +81,7 @@ the game’).</p>
 if you’re not skilled at playing a game, you can’t proceed. With
 levelled-games, all you need to do is grind-through enough enemies until what
 was previously insurmountable becomes .. surmountable.</p>
-<h3 id="referring-to-the-wiki">Referring to the Wiki</h3>
+<h4 id="referring-to-the-wiki">Referring to the Wiki</h4>
 <p>Perhaps my preference for games is decidedly more linear, but, sure, I looked
 up the wiki for these games while playing through them.<br />
 The biggest impact this has is you’ll find out about all the best
@@ -93,7 +89,7 @@ items/weapons, many of which you’ll probably miss the opportunity to get on
 first try.</p>
 <p>There were times I got quite lost/stuck as to where I should be headed, too, in
 these games. That could also be due to how old these games are.</p>
-<h3 id="characters-and-story">Characters and Story</h3>
+<h4 id="characters-and-story">Characters and Story</h4>
 <p>I think what FFVII was significantly weaker than FFIV and Chrono Trigger in the
 “ludonarrative” aspect of characters: In the latter, you have specific
 characters with fixed magic abilities. This strictly dictates how you can
@@ -105,7 +101,7 @@ of the story confused me. (FFIV, Chrono Trigger were much more tractable).</p>
 <p>It’d be fair to say that these games let the characters develop by way of
 sidequests; these would elaborate more on the back-story of the character. By
 exploring more, you’d get more story, and better weapons/etc. (hopefully).</p>
-<h2 id="conclusion">Conclusion</h2>
+<h3 id="conclusion">Conclusion</h3>
 <p>These games are certainly classics, although they do show their age. I can’t
 say I’d enthusiastically recommend them, but the artistic style is quite cute,
 &amp; I don’t feel I wasted my time playing them.</p>
@@ -130,94 +126,5 @@ say I’d enthusiastically recommend them, but the artistic style is quite cute,
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

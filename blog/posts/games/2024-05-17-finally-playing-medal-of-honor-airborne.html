@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -51,7 +47,7 @@
 My desktop runs Linux these days; Valve’s Proton works pretty well for Windows games, and ProtonDB said that MoHA ran just fine. So, I was able to give it a go.<br />
 It more/less worked! Albeit, the game was frequently laggy (and occasionally crashed).</p>
 <p>Mostly I didn’t like the game. Here’s what I thought of it:</p>
-<h2 id="parachuting-and-its-effect-on-level-design">Parachuting and its Effect on Level Design</h2>
+<h3 id="parachuting-and-its-effect-on-level-design">Parachuting and its Effect on Level Design</h3>
 <p>The game is set during WW2, and you play as an American paratrooper.<br />
 This enables the game’s key ‘gimmick’: when you start the mission, you parachute into the mission.</p>
 <p>The levels are then designed in two parts: the first half is a somewhat open map you parachute into, and the second half is a more traditional/linear experience.<br />
@@ -65,7 +61,7 @@ Medal of Honor generally prefers to aim for the cinematic former.</p>
 <p>In some cases, the player can parachute right to the end of one of these segments; but, the mission objectives are heavily defended, and then you don’t get to parachute into the next objective either.</p>
 <p>Overall.. I thought this was a pretty neat game mechanic.<br />
 I don’t think it adds enough to the game to be worth implementing.</p>
-<h2 id="downsides-to-the-parachuting-as-implemented-checkpoints-and-progress">Downsides to the Parachuting as Implemented: Checkpoints and Progress</h2>
+<h3 id="downsides-to-the-parachuting-as-implemented-checkpoints-and-progress">Downsides to the Parachuting as Implemented: Checkpoints and Progress</h3>
 <p>As it’s implemented in MoHA, the parachuting did lead to some frustrating gameplay, or at least how it interacted with checkpoints.</p>
 <p>Checkpoints are based on completing objectives.<br />
 If you die before completing the (initial) objectives, you’ll parachute into the level again.<br />
@@ -74,7 +70,7 @@ AFAICT, enemies continuously spawn (up to a limit), based on ‘morale’.<br />
 – This wasn’t immediately clear to me, but it did frustrate me a bit. It meant that I might spend a significant amount of time killing enemies and making progress, only to have that all undone if I died before reaching an objective. (In contrast, if there are two objectives close together, you can get checkpoints very quickly).</p>
 <p>If there were a finite number of enemies, then this wouldn’t run into the same frustration. As is, it means that “turtling” is just the wrong way to play the game.<br />
 If checkpoints were more frequent, this wouldn’t run into the same frustration.</p>
-<h2 id="shooter-mechanics">Shooter Mechanics</h2>
+<h3 id="shooter-mechanics">Shooter Mechanics</h3>
 <p>These felt a bit clunky to me.</p>
 <p>The first thing that seemed clunky was the ammo.<br />
 In the earlier Medal of Honor Allied Assault, enemies drop ammo for the guns they use. An enemy with a rifle drops rifle ammo, an enemy with a submachine gun drops submachine gun ammo. You didn’t get to swap to use <em>their</em> rifle.<br />
@@ -85,13 +81,13 @@ In MoHA, the drops from enemies seem random. They might drop their weapon, in wh
 By pushing up, the enemies will ‘retreat’; once pushed back to the objective, the enemies stop respawning.</p>
 <p>The most strikingly clunky thing about the game (compared to shooters since) is the “aim down sights” mechanic.. the intended use is for the player to use this behind cover, and then peek around cover to shoot enemies. For this, the game keeps the player standing, and the movement keys are used for ‘peek’.<br />
 In practice, players will want to move about while using this ADS. MoHA supports this, but it’s not the default, so it feels clunky.</p>
-<h2 id="the-flow-when-it-worked">The Flow, When it Worked</h2>
+<h3 id="the-flow-when-it-worked">The Flow, When it Worked</h3>
 <p>Once I figured out the idiosyncrasies.. the gameplay loop that ended up mostly working was reasonable: rush up to cover near an enemy (or ideally, to a position which flanks the enemy), do the shooting while trying to not get shot, rinse &amp; repeat.</p>
-<h2 id="rocket-spam-from-enemies-got-tiring-quickly">Rocket Spam from Enemies Got Tiring Quickly</h2>
+<h3 id="rocket-spam-from-enemies-got-tiring-quickly">Rocket Spam from Enemies Got Tiring Quickly</h3>
 <p>There are enemies with rocket launchers.<br />
 These would spam rockets, which I found annoying.<br />
 I found this particularly obnoxious because there was such a high duration between checkpoints.</p>
-<h2 id="story">Story</h2>
+<h3 id="story">Story</h3>
 <p>The game has a weird mix of tone.</p>
 <p>Videogames are supposed to be fun. (Except maybe the pretentious artsy bullshit ones). War and history is horrible.<br />
 So, games with historical parts aren’t going to be fully realistic. Some games aim to be simulations, some aim to be more arcade-like.</p>
@@ -131,94 +127,5 @@ But, say, your pistol has infinite ammo, you can start missions with a loadout o
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

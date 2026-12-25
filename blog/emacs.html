@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="./css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="./css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="./js/my_analytics.js"></script>
-        <script src="./js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -44,11 +40,11 @@
 <p>While Visual Studio Code may be the de-facto kind of the text editor world
 among programmers, the neckbeard tools of vim and Emacs aren’t unheard of.</p>
 <p>Here are my notes related to “why I use Emacs”.</p>
-<h2 id="my-background">My Background</h2>
+<h3 id="my-background">My Background</h3>
 <p>I started using Emacs because of its org-mode feature.</p>
 <p>Before using emacs, I mainly used vim (and would aim enable vim keybindings
 in whatever tool I could). Even in Emacs, I do prefer vim’s modal editing.</p>
-<h2 id="emacs-and-vim-both-allow-keyboard-driven-text-navigationmanipulation">Emacs and Vim Both Allow Keyboard-Driven Text Navigation/Manipulation</h2>
+<h3 id="emacs-and-vim-both-allow-keyboard-driven-text-navigationmanipulation">Emacs and Vim Both Allow Keyboard-Driven Text Navigation/Manipulation</h3>
 <p>Emacs and vim are mostly driven using the keyboard.<br />
 The big benefit of being keyboard driven is not having to move your hand to move
 the mouse.<br />
@@ -134,7 +130,7 @@ for navigations fancier than cursor keys + Home/End + PageUp/PageDown.<br />
 – Despite how crap the out of the box experience is, and that it’s got a steep
 learning curve, I would still absolutely recommend a programmer who cares about
 mastering their tools learn Vim keybindings.</p>
-<h2 id="the-doom-emacs-distribution-is-great">The Doom Emacs Distribution is Great</h2>
+<h3 id="the-doom-emacs-distribution-is-great">The Doom Emacs Distribution is Great</h3>
 <p>I still think it’s something of a rite-of-passage to having a go at trying to
 configure an Emacs (or Vim) into something usable; especially for students who
 have the spare time to follow community guides and recommendations.</p>
@@ -147,8 +143,8 @@ editing, as well as a well thought out set of keybindings for invoking these.
 (e.g. running <code>npm run X</code> is <code>&lt;SPC&gt; m n r</code>. Rather, <code>&lt;SPC&gt; m</code> is the prefix to
 all key sequences related to the local _m_ode. And then <code>n r</code> being to bring up
 <code>node run</code> isn’t too difficult to remember).</p>
-<h2 id="great-things-about-emacs-hard-to-find-elsewhere">Great Things About Emacs (Hard to Find Elsewhere)</h2>
-<h4 id="org-mode">Org Mode</h4>
+<h3 id="great-things-about-emacs-hard-to-find-elsewhere">Great Things About Emacs (Hard to Find Elsewhere)</h3>
+<h5 id="org-mode">Org Mode</h5>
 <p>Org-mode is a markup format, with a long tail of features for organising:
 taking notes and managing tasks.</p>
 <ul>
@@ -182,7 +178,7 @@ of. e.g. it has support for exporting org files into other formats, it has
 great table editing features, it can be used to track time (by clocking in and
 out of headlines).</li>
 </ul>
-<h4 id="magit">Magit</h4>
+<h5 id="magit">Magit</h5>
 <p>Maybe you’ve been fooled to think that programmers who know git would use git on
 the command line, and wouldn’t need to use a GUI.</p>
 <p>Magit, however, is an excellent interface on top of git, that makes using the
@@ -213,7 +209,7 @@ checked in.</li>
 </ul></li>
 </ul></li>
 </ul>
-<h4 id="discoverability">Discoverability</h4>
+<h5 id="discoverability">Discoverability</h5>
 <p>Emacs’ great discoverability eases out much of the difficulty that comes from it
 being able to do so many things.</p>
 <ul>
@@ -238,7 +234,7 @@ for listing the currently available bindings.
 </ul></li>
 </ul></li>
 </ul>
-<h4 id="extensibility">Extensibility</h4>
+<h5 id="extensibility">Extensibility</h5>
 <ul>
 <li>I know that most programs have plugins/extensions.<br />
 But it seems that the approach Emacs takes (with a heavy emphasis on
@@ -253,20 +249,20 @@ Especially since with the commands in Elisp, you can:
 <li>bind to keybindings</li>
 </ul></li>
 </ul>
-<h2 id="useful-guides">Useful Guides</h2>
-<h4 id="sacha-chuas-visual-guide">Sacha Chua’s Visual Guide</h4>
+<h3 id="useful-guides">Useful Guides</h3>
+<h5 id="sacha-chuas-visual-guide">Sacha Chua’s Visual Guide</h5>
 <p><a href="http://sachachua.com/blog/series/a-visual-guide-to-emacs/">http://sachachua.com/blog/series/a-visual-guide-to-emacs/</a><br />
 This is very cute, utterly fantastic.<br />
 She also links to some <a href="http://sachachua.com/blog/2014/04/emacs-beginner-resources/">Emacs Beginner
 Resources</a>.</p>
-<h2 id="tuhdos-emacs-tutor">Tuhdo’s Emacs Tutor</h2>
+<h3 id="tuhdos-emacs-tutor">Tuhdo’s Emacs Tutor</h3>
 <p><a href="http://tuhdo.github.io/emacs-tutor.html">tuhdo’s emacs-tutor</a> comes with
 large, pretty gifs of Emacs doing its thing.<br />
 I kindof like that it shows off feature based stuff at the start.</p>
 <p>Somewhat apprehensive at the thought of a community which needs
 fancy-animated-gifs to get excited about anything, though: – I’m not sure
 about Emacs, but Vim at least has excellent help documentation.</p>
-<h2 id="recommended-list-of-plugins">Recommended List of Plugins</h2>
+<h3 id="recommended-list-of-plugins">Recommended List of Plugins</h3>
 <p><a href="https://github.com/emacs-tw/awesome-emacs">awesome-emacs</a> is a pretty good
 starting point.</p>
 
@@ -277,94 +273,5 @@ starting point.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -58,7 +54,7 @@ warts-and-all, though, so let me reflect on it a bit..</p>
 <p>(NOTE 2015/08/22: enough people I showed <em>the</em> post to liked it; I was told by
 a labmate I was famous for my blog [which I sincerely doubt], which I figure
 to mean the blogpost I’m hand-wringing over here..)</p>
-<h2 id="cs3216-the-elite">CS3216 the Elite</h2>
+<h3 id="cs3216-the-elite">CS3216 the Elite</h3>
 <p>– Complaints over the exclusive nature of entry into CS3216 made their way
 onto NUSWhispers; these complaints were met with contempt or ridicule.<br />
 (The worst of the complaints being a notion of “CS3216 is for smart/great kids;
@@ -89,7 +85,7 @@ student who otherwise won’t encounter them in coursework. Learn your way aroun
 a terminal, because working in a full-screen terminal looks cool-as-shit and
 like leet-hacker-skills. etc. etc. – I mean, obviously not <em>all</em> of these
 things; obviously not <em>all</em> at once.</p>
-<h2 id="git">Git</h2>
+<h3 id="git">Git</h3>
 <p><a href="../../posts/programming/2014-04-26-online-resources-for-git.html">I wish everyone knew git
 better</a>.</p>
 <p>During 3216, I had a teammate who “didn’t know git”, and in a reflection
@@ -113,7 +109,7 @@ others, and health/wellbeing.</p></li>
 to master. (This is what the blogpost was written for.).</p></li>
 <li><p>‘How am I supposed to feel about that?’.</p></li>
 </ul>
-<h2 id="tone">Tone</h2>
+<h3 id="tone">Tone</h3>
 <p>I’m split about the tone.</p>
 <p>There’s some self-chastisement; but it’s all in terms of “I’m being a jerk” and
 “I wish I were a better man”, and not in terms of “if my team sucked, it’s
@@ -143,7 +139,7 @@ disrespectful, to not learn basics of what you’re working on.<br />
 mediate situations really well. And confronting people is hard. What I wish in
 general is that it’d be much easier to applaud and admire mediation than to
 admire posts where someone gets angry at someone who does stupid shit.).</p>
-<h2 id="excellence">Excellence</h2>
+<h3 id="excellence">Excellence</h3>
 <p>What I didn’t remember from the blogpost was the notion of “pursuing
 excellence”.<br />
 Not sure the term “renaissance programmer” is widely used, but then as now I
@@ -180,94 +176,5 @@ Surely a healthy, helpful attitude to have. :-)</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

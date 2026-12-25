@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -52,7 +48,7 @@
 <pre><code>cannot execute: required file not found</code></pre>
 <p>which is confusing because the file is right there.</p>
 <p>In this post, I’ll walk through a “hello world” example, which hopefully illustrates what’s going on.</p>
-<h3 id="quickly-entering-non-nixos-from-nixos">Quickly Entering non-NixOS from NixOS</h3>
+<h4 id="quickly-entering-non-nixos-from-nixos">Quickly Entering non-NixOS from NixOS</h4>
 <p>A simple example of this is a “hello world” C program compiled on a non-NixOS system.</p>
 <p>From NixOS, we can still enter a non-NixOS system easily using <a href="https://github.com/89luca89/distrobox">distrobox</a>.
 (Distrobox is similar to <a href="https://docs.fedoraproject.org/en-US/fedora-silverblue/toolbox/">Fedora’s toolbox</a>; it lets you easily work with your HOME directory from within a container, which can be useful for OSs like NixOS or Fedora Silverblue).</p>
@@ -65,7 +61,7 @@
 
 $ distrobox create ubuntu --image ubuntu:latest</code></pre>
 <p>And enter this with <code>distrobox enter ubuntu</code>.</p>
-<h3 id="building-hello-world-in-the-ubuntu-distrobox">Building Hello World in the Ubuntu Distrobox</h3>
+<h4 id="building-hello-world-in-the-ubuntu-distrobox">Building Hello World in the Ubuntu Distrobox</h4>
 <p>Within the ubuntu distrobox, we install <code>build-essential</code> (since we want to compile a simple C program):</p>
 <pre><code>$ sudo apt update
 $ sudo apt install build-essential</code></pre>
@@ -76,7 +72,7 @@ $ sudo apt install build-essential</code></pre>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  printf<span class="op">(</span><span class="st">&quot;hello world</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>And then compile this (<code>gcc hello.c</code>). And run it, if you like: <code>./a.out</code>.</p>
-<h3 id="examining-a.out">Examining a.out</h3>
+<h4 id="examining-a.out">Examining a.out</h4>
 <p>Checking what <code>ldd</code> says about the compiled <code>hello.c</code>, from within the ubuntu distrobox:</p>
 <pre><code>$ ldd ./a.out
         linux-vdso.so.1 (0x00007ffe04ff9000)
@@ -94,7 +90,7 @@ bash: ./a.out: cannot execute: required file not found</code></pre>
 <p>Using <code>fish</code> shell, the error is more useful:</p>
 <pre><code>$ ./a.out
 exec: Failed to execute process './a.out': The file exists and is executable. Check the interpreter or linker?</code></pre>
-<h3 id="a-bash-script-analogy">A Bash Script Analogy</h3>
+<h4 id="a-bash-script-analogy">A Bash Script Analogy</h4>
 <p><code>ld-linux</code> is the <a href="https://linux.die.net/man/8/ld-linux">dynamic-linker</a>.</p>
 <p>What’s going on is comparable to executing a shell script with a <a href="https://en.wikipedia.org/wiki/Shebang_(Unix)">shebang</a>:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
@@ -116,7 +112,7 @@ exec: Failed to execute process './badinterp': The file specified the interprete
 <pre><code>error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory</code></pre>
 <p>whereas a shell uses <code>PATH</code> to find exectuables, the dynamic linker uses <code>LD_LIBRARY_PATH</code> to find dynamically linked libraries.</p>
 <p>This is also why setting <code>LD_LIBRARY_PATH</code> often results in problems related to “version GLIBCXX_ not found”. – By setting the <code>LD_LIBRARY_PATH</code>, the dynamic linker loads a glibc version that’s different than what the program expects, and so runs into problems.</p>
-<h3 id="working-around-the-problem-fhs-environments">Working Around the Problem: FHS Environments</h3>
+<h4 id="working-around-the-problem-fhs-environments">Working Around the Problem: FHS Environments</h4>
 <p>One workaround provided by nixpkgs is <a href="https://nixos.org/manual/nixpkgs/stable/#sec-fhs-environments">FHS environments</a>.
 (These are implemented using <a href="https://github.com/containers/bubblewrap">bubblewrap</a>, which flatpak uses).</p>
 <p>e.g. in this case, we can write a simple <code>fhs.nix</code>:</p>
@@ -128,7 +124,7 @@ exec: Failed to execute process './badinterp': The file specified the interprete
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>and then build/run this with <code>nix-build ./fhs.nix</code>, and running <code>./result/bin/hello</code>.</p>
 <p>(FWIW, this FHS env would need to be re-built every time the binary changes).</p>
-<h3 id="automating-this-workaround-nix-alien">Automating this Workaround: nix-alien</h3>
+<h4 id="automating-this-workaround-nix-alien">Automating this Workaround: nix-alien</h4>
 <p>This approach of “write an FHS env for the unpatched binary, and run that” has been automated by the tool <a href="https://github.com/thiagokokada/nix-alien">nix-alien</a>.</p>
 <p>We can add <code>nix-alien</code> to the shell with:</p>
 <pre><code>$ nix shell &quot;github:thiagokokada/nix-alien#nix-alien&quot;</code></pre>
@@ -162,7 +158,7 @@ hello world</code></pre>
 <p>The <code>builtins.fetchTarball</code> is essentially performing the same role as <code>&lt;nixpkgs&gt;</code>. (The latter uses <code>nixpkgs</code> on <code>NIX_PATH</code>, the former uses a particular revision of the <code>nixpkgs</code> repository).</p>
 <p><code>buildFHSUserEnv</code> is an alias for <code>buildFHSEnv</code>.</p>
 <p><code>targetPkgs</code> is empty (so doesn’t have any effect on this example), but it’s useful for additional dynamically linked libraries the precompiled binary may need.</p>
-<h3 id="a-universal-nixos-workaround">A Universal NixOS Workaround:</h3>
+<h4 id="a-universal-nixos-workaround">A Universal NixOS Workaround:</h4>
 <p>Another solution, which works in some cases where <code>buildFHSEnv</code> does not, is <a href="https://github.com/Mic92/nix-ld">nix-ld</a>.</p>
 <p>This can be enabled by updating your NixOS config with:</p>
 <pre><code>  programs.nix-ld.enable = true;</code></pre>
@@ -178,7 +174,7 @@ cannot execute ./a.out: You are trying to run an unpatched binary on nixos, but 
 <p>entering this with <code>nix-shell</code>, and running this:</p>
 <pre><code>$ ./a.out
 hello world</code></pre>
-<h3 id="another-workaround-patchelf">Another Workaround: patchelf</h3>
+<h4 id="another-workaround-patchelf">Another Workaround: patchelf</h4>
 <p>Another way to work around the program is to just patch the binary directly.
 (This is typically how precompiled binaries are handled in nixpkgs packages).</p>
 <p>This can be done with <a href="https://github.com/NixOS/patchelf">patchelf</a>. Again, adding it to PATH with:</p>
@@ -188,7 +184,7 @@ hello world</code></pre>
 <p>and running the binary:</p>
 <pre><code>$ ./a.out
 hello world</code></pre>
-<h4 id="automatic-patchelf-in-nix-packaging-autopatchelfhook">Automatic patchelf in Nix Packaging: autoPatchelfHook</h4>
+<h5 id="automatic-patchelf-in-nix-packaging-autopatchelfhook">Automatic patchelf in Nix Packaging: autoPatchelfHook</h5>
 <p>When writing Nix packages, nixpkgs has an <a href="https://nixos.org/manual/nixpkgs/stable/#setup-hook-autopatchelfhook">autoPatchelfHook</a> which can take care of automatically performing tasks like this.</p>
 <p>This makes more sense when packaging a prebuilt release of some program, but we can still apply it to this prebuilt <code>./a.out</code>:</p>
 <p>e.g. a <code>hello.nix</code> file with:</p>
@@ -229,94 +225,5 @@ hello world</code></pre>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -63,14 +59,14 @@ MCUs</a> (for the
 <p>(There aren’t many keyboards using these core boards; <a href="https://www.youtube.com/watch?v=mc6wTqoDZe8">but I recently recorded a demonstration of a prototype I’ve been working on</a>; <a href="https://youtu.be/5eCvUGTr0aU">including tap-hold &amp; layers functionality</a>).</p>
 <p>For Kirei’s CH58x platform, <a href="https://github.com/semickolon/kirei/blob/27df23f37165d8a2b597134b32948745b8b1bee5/src/platforms/ch58x/debug.zig">it supports logging output to UART</a>.</p>
 <p>Here are some notes on viewing that output on a computer:</p>
-<h2 id="uart">UART</h2>
+<h3 id="uart">UART</h3>
 <p>I see the terms “TTL” and “RS232” mentioned alongside “UART”.</p>
 <p>These StackExchange questions are relevant:</p>
 <ul>
 <li><a href="https://electronics.stackexchange.com/questions/274287/what-is-the-difference-between-rs-232-and-ttl-uart" class="uri">https://electronics.stackexchange.com/questions/274287/what-is-the-difference-between-rs-232-and-ttl-uart</a></li>
 <li><a href="https://electronics.stackexchange.com/questions/37814/usart-uart-rs232-usb-spi-i2c-ttl-etc-what-are-all-of-these-and-how-do-th" class="uri">https://electronics.stackexchange.com/questions/37814/usart-uart-rs232-usb-spi-i2c-ttl-etc-what-are-all-of-these-and-how-do-th</a></li>
 </ul>
-<h2 id="connecting-to-serial-consoles">Connecting to Serial Consoles</h2>
+<h3 id="connecting-to-serial-consoles">Connecting to Serial Consoles</h3>
 <p>Some articles discussing how to connect to a serial console:</p>
 <ul>
 <li><p><a href="https://wiki.archlinux.org/title/Working_with_the_serial_console#Making_Connections">from Arch Wiki “Working with the serial console”</a></p>
@@ -79,7 +75,7 @@ MCUs</a> (for the
 </ul></li>
 <li><p><a href="https://learn.adafruit.com/welcome-to-circuitpython/kattni-connecting-to-the-serial-console">from AdaFruid’s “Welcome to CircuitPython”</a></p></li>
 </ul>
-<h3 id="tio">TIO</h3>
+<h4 id="tio">TIO</h4>
 <p>The Arch Wiki article mentions that <code>tio</code> is intended to replace <code>screen</code> for
 this use case, for <code>tmux</code> users.</p>
 <p>With <a href="https://nixos.org/">the Nix package manager</a>, getting <code>tio</code> is as simple
@@ -91,7 +87,7 @@ as <code>nix shell nixpkgs#tio</code>.</p>
 <pre><code>[09:22:12.178] tio v2.8
 [09:22:12.178] Press ctrl-t q to quit
 [09:22:12.179] Connected</code></pre>
-<h3 id="screen">Screen</h3>
+<h4 id="screen">Screen</h4>
 <p>With <a href="https://nixos.org/">the Nix package manager</a>, getting <code>screen</code> is as
 simple as <code>nix shell nixpkgs#screen</code>; although I’d recommend opening a new
 terminal emulator window, and not running it within tmux or
@@ -100,21 +96,21 @@ terminal emulator window, and not running it within tmux or
 <pre><code>screen /dev/ttyUSB0 115200</code></pre>
 <p>(115200 is used as a baudrate, since that’s what the <code>debug.zig</code> sets).</p>
 <p>Killing the session uses the sequence: <code>Ctrl-a k</code></p>
-<h2 id="connecting-to-ch58xs-uart">Connecting to CH58x’s UART</h2>
+<h3 id="connecting-to-ch58xs-uart">Connecting to CH58x’s UART</h3>
 <p>As the <code>debug.zig</code> code suggests, it’s using <code>A9</code> to transmit data.</p>
-<h3 id="connecting-using-ftdi-ft232rl-usb-adapter">Connecting using FTDI FT232RL USB Adapter</h3>
+<h4 id="connecting-using-ftdi-ft232rl-usb-adapter">Connecting using FTDI FT232RL USB Adapter</h4>
 <p>I happen to have an <a href="https://aliexpress.com/item/1005005857014294.html">FTDI FT232RL USB adapter</a>.</p>
 <p>This can be used to connect a serial console to the UART output.</p>
 <p>The jumper on the FTDI board should be changed to 3V3.</p>
 <p>Connect a cable from the TX of the CH58x TX (A9) to the RX on the FTDI board.</p>
-<p><img src="../../images/embedded/serial_uart_ftdi_weact_ch592.jpg" /></p>
+<p><img src="../../images/embedded/serial_uart_ftdi_weact_ch592.jpg" alt="FTDI FT232RL wired to a WeAct CH592" /></p>
 <p>Then, with the FTDI board connected to the computer, and the CH58x board
 powered, connecting to the serial console (<code>/dev/ttyUSB0</code> with baudrate 115200)
 should display output from Kirei:</p>
 <pre><code>$ tio /dev/ttyUSB0 --baudrate 115200
 [I] Kirei 🌸
 ...</code></pre>
-<h3 id="connecting-using-circuitpython">Connecting using CircuitPython</h3>
+<h4 id="connecting-using-circuitpython">Connecting using CircuitPython</h4>
 <p>Another way of connecting to the CH58x UART is with an Arduino board or a
 CircuitPython board.</p>
 <p>CircuitPython is much easier to use than Arduino.</p>
@@ -142,7 +138,7 @@ has some code that’s close to what we want.</p>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        usb_cdc.console.write(data)</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        usb_cdc.console.flush()</span></code></pre></div>
 <p>Connect a cable from the TX of the CH58x TX (A9) to the RX on the RP2040 board (GP1).</p>
-<p><img src="../../images/embedded/serial_uart_weact_rp2040_weact_ch592.jpg" /></p>
+<p><img src="../../images/embedded/serial_uart_weact_rp2040_weact_ch592.jpg" alt="WeAct RP2040 wired to a WeAct CH592" /></p>
 <p>Then, with the RP2040 board connected to the computer, and the CH58x board powered,
 connecting to the serial console (<code>/dev/ttyACM0</code>) should display output from Kirei:</p>
 <pre><code>$ tio /dev/ttyACM0
@@ -180,94 +176,5 @@ code.py output:
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

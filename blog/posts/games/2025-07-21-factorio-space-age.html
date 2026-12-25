@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -65,7 +61,7 @@ sufficiently powerful spaceship which reaches the Solar System Edge.</p>
 <p>“First time as a scientist, second time as an engineer, third time as a
 technician.” – The experience with Space Age is like playing Factorio
 for the first time, for another few times.</p>
-<h2 id="the-factorio-formula-and-the-twists">The Factorio Formula, and the Twists</h2>
+<h3 id="the-factorio-formula-and-the-twists">The Factorio Formula, and the Twists</h3>
 <p>The planet you start out on plays out the same as a typical Factorio playthrough
 does. – Though, since launching rockets is a fundamental aspect of Space Age,
 launching rockets takes significantly fewer resources than it did in vanilla
@@ -158,7 +154,7 @@ arranged.<br />
 It also makes getting started on Aquilo really interesting: solar power is very
 limited on Aquilo, and it requires power to get water, and other power sources
 require water to provide power.</p>
-<h2 id="constrained-land">Constrained Land</h2>
+<h3 id="constrained-land">Constrained Land</h3>
 <p>A common denominator across these new enviroments is that the area you have to
 work with is relatively constrained.</p>
 <p>On the starting planet, cliffs restrict where you can build. (Cliffs can be
@@ -176,7 +172,7 @@ Common advice to new players is to not condense the factory too much. By leaving
 plenty of space between buildings in your factory, you’ve got room to make
 adjustments and refinements to the factory. Whereas, a dense, compact factory
 risks being difficult to make changes to.</p>
-<h2 id="combat">Combat</h2>
+<h3 id="combat">Combat</h3>
 <p>Factorio is not a combat-oriented game.</p>
 <p>In the base game, combat plays a role as you expand your factory.<br />
 But by mid/late game, you’ve likely automated your factory’s defenses, turning
@@ -193,7 +189,7 @@ mini-bosses each guard a region. Once killed, you’re able to build in that
 territory.
 - Fulgora doesn’t have any combat/enemies.
 - Aquilo doesn’t have any either.</p>
-<h2 id="new-toys">New Toys</h2>
+<h3 id="new-toys">New Toys</h3>
 <p>In the base game, you unlock more powerful buildings which help make the game
 easier.<br />
 You unlock higher tiers of belts or assembling machines, which require more
@@ -231,7 +227,7 @@ is a limited resource in some Factorio settings. Fusion power’s only input
 requirements are its fuel cells.</p>
 <p>Late game (into post game) also allows for capturing the enemy nests &amp; using
 these. But, this wasn’t a system I made use of in game.</p>
-<h2 id="quality">Quality</h2>
+<h3 id="quality">Quality</h3>
 <p>The Space Age expansion also includes a “quality” mechanic. (“uncommon”, “rare”,
 “epic”, “legendary”).<br />
 Items can have a higher quality, which makes the item better. e.g. “rare
@@ -270,7 +266,7 @@ behind the faster belts).<br />
 And, it does offer a nice post-game challenge for players who find that
 appealing.<br />
 But, in my playthrough, I wasn’t interested.</p>
-<h2 id="space-age-has-a-more-interesting-systems-sandbox">Space Age Has a More Interesting Systems Sandbox</h2>
+<h3 id="space-age-has-a-more-interesting-systems-sandbox">Space Age Has a More Interesting Systems Sandbox</h3>
 <p>As with the vanilla game, in Space Age, the challenges are intrinsic to the
 gameplay.<br />
 The game has a bunch of systems you use to build up a factory.</p>
@@ -290,7 +286,7 @@ it’s probably worth making use of fusion power everywhere.</p>
 <p>The quality system provides an added challenge, and a concrete goal to reach
 towards. The player can aim to scale up their factory by upgrading the
 buildings to higher tiers.</p>
-<h2 id="highlight-rescuing-a-spaceship-from-a-failure-cascade">Highlight: Rescuing a Spaceship from a Failure Cascade</h2>
+<h3 id="highlight-rescuing-a-spaceship-from-a-failure-cascade">Highlight: Rescuing a Spaceship from a Failure Cascade</h3>
 <p>One highlight of my playthrough was having to rescue a spaceship in Aquilo
 orbit:</p>
 <p>I had a space platform that lingered in Aquilo orbit.<br />
@@ -340,7 +336,7 @@ planet.</p>
 <p>It wouldn’t have been the end of the game to have lost the spaceship.</p>
 <p>But, the challenge provoked some creative problem solving, and made me consider
 things I otherwise wouldn’t have.</p>
-<h2 id="what-i-liked">What I Liked</h2>
+<h3 id="what-i-liked">What I Liked</h3>
 <p>Railgun goes <em>thwip-pew</em>.</p>
 <p>I mean. Yeah. The overpowered mechanics are great to unlock.</p>
 <p>It’s tense the first time you have a spaceship travel to a new destination. –
@@ -350,7 +346,7 @@ like you’re testing a scrappy prototype of a ship.</p>
 which puts emphasis on different aspects of factory designs, challenging your
 mental models for how you’ve approached problems before.</p>
 <p>Despite how long the game takes to play, it was constantly engaging.</p>
-<h2 id="what-i-disliked">What I Disliked</h2>
+<h3 id="what-i-disliked">What I Disliked</h3>
 <p>Uhhh.</p>
 <p>I did watch Dosh’s video on Space Age before playing the game. In that, he said
 that it’s a shame that the factory on each planet didn’t need to be all that
@@ -399,94 +395,5 @@ triggered to attack.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

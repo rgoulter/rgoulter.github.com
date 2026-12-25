@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -65,7 +61,7 @@ experience with jsonnet, and briefly tried Dhall. I don’t have enough experien
 to do a good comparison). – In a sense, these could all be described as “JSON
 plus functions plus modules (plus types)”.</p>
 <p>Here are some notes on that.</p>
-<h2 id="context-what-kind-of-configuration-does-a-keyboard-use">Context: What Kind of Configuration Does a Keyboard Use</h2>
+<h3 id="context-what-kind-of-configuration-does-a-keyboard-use">Context: What Kind of Configuration Does a Keyboard Use</h3>
 <p>Fancy keyboards allow the user to customize the keyboard’s behaviour.</p>
 <p>One example is for users can change the keyboard’s keymap to some alternative
 layout (such as Dvorak, or Colemak) on the keyboard itself; this reduces
@@ -96,7 +92,7 @@ keyboard</a>).</p>
 it’s easier to read someone else’s JSON than to read someone else’s C.</p>
 <p>So. Custom keyboard firmware makes use of configurations for things like
 keyboard definitions and keymap definitions.</p>
-<h2 id="nickel">Nickel</h2>
+<h3 id="nickel">Nickel</h3>
 <p>Roughly, my feeling is that Nickel is to JSON and YAML what Rust is to C and
 C++.</p>
 <p>C is ubiquitous, and bare bones. C++ has some features which make it seem nicer
@@ -111,7 +107,7 @@ Dhall’s syntax seems similar to Haskell).</p>
 <p>Since I was using Nickel to write configuration (as opposed to writing the
 application which uses the configuration, or library modules for the
 configuration), I didn’t poke around with Nickel’s typing or contracts.</p>
-<h2 id="json-plus-functions-allows-for-clearer-configuration">“JSON plus Functions” Allows for Clearer Configuration</h2>
+<h3 id="json-plus-functions-allows-for-clearer-configuration">“JSON plus Functions” Allows for Clearer Configuration</h3>
 <p>With JSON, there’s no choice but to be explicit, unfactored, and undocumented.</p>
 <p>Consider the value each of the additions to JSON in “JSON plus functions plus
 modules (plus types)”.</p>
@@ -130,7 +126,7 @@ describe in JSON, but may be useful to describe in USB keyboard configurations
 page</a>”).</p>
 <p>And for anything non-trivial, there’s always going to be a benefit in being able
 to add documentation.</p>
-<h2 id="configuration-languages-hamstrung-by-json">Configuration Languages Hamstrung by JSON</h2>
+<h3 id="configuration-languages-hamstrung-by-json">Configuration Languages Hamstrung by JSON</h3>
 <p>These “JSON plus functions” languages do allow for a nicer experience, but I
 think they’re also inherently limited by JSON’s success.</p>
 <p>I like sum types, pattern matching and value destructuring. (And apparently
@@ -145,7 +141,7 @@ you can do meaningfully useful things with the value (check for invalid
 variants, exhaustively check variants have been considered, etc.); the other
 JSON values don’t have this constraint. Still, it’d be nice to somehow have sum
 types in more places.</p>
-<h2 id="it-lacks-tuples">It Lacks Tuples</h2>
+<h3 id="it-lacks-tuples">It Lacks Tuples</h3>
 <p>I’m not sure if it was a deliberate design decision motivated by a preference
 for the explicit, or a distaste of implementing a tuple using heterogeneous
 values in an array (or perhaps a limitation that lists can’t be heterogeneous?),
@@ -164,7 +160,7 @@ uses tuples:</p>
 <a href="https://package.elm-lang.org/packages/elm/core/latest/List#partition">elm’s List.partition returns a tuple</a>.</p>
 <p>I don’t think the other “JSON plus functions” languages have tuples, either; so
 it’s not Nickel’s so much as JSON’s limitation.</p>
-<h2 id="smelly-syntax-lists-vs-arrays-and-recursive-vs-iterative">Smelly Syntax: Lists vs Arrays and Recursive vs Iterative</h2>
+<h3 id="smelly-syntax-lists-vs-arrays-and-recursive-vs-iterative">Smelly Syntax: Lists vs Arrays and Recursive vs Iterative</h3>
 <p>In my use case, use of <code>nickel</code> was done at compile time on a powerful machine,
 so I’m not concerned with memory consumption, nor too concerned about runtime.</p>
 <p>My taste was <em>tickled</em> by that Nickel’s <code>std.array</code> has functions which are
@@ -182,7 +178,7 @@ followed by the empty list). In Haskell, a list can be pattern-matched against
 <p>It’s natural for an expression-oriented language like Nickel to work with lists
 (and it would be unusual for an expression-based language to have loop
 constructs, I think); and JSON has arrays.</p>
-<h2 id="configuration-complexity-is-about-how-you-use-it">Configuration Complexity is About How You Use It</h2>
+<h3 id="configuration-complexity-is-about-how-you-use-it">Configuration Complexity is About How You Use It</h3>
 <p>A blogpost I think about a lot is the <a href="https://mikehadlow.blogspot.com/2012/05/configuration-complexity-clock.html">“Configuration Complexity
 Clock”</a>.
 Its picture tells 1,000 words; but roughly the point is that at each step, the
@@ -202,7 +198,7 @@ takes more effort than it needs to).</p>
 sometimes a “more powerful tool” is like a rocket-powered chainsaw: if you’re
 not careful about how you’re using it, you might end up causing more damage than
 it’s worth.</p>
-<h2 id="types-arent-sufficient-to-describe-interfaces">Types Aren’t Sufficient to Describe Interfaces</h2>
+<h3 id="types-arent-sufficient-to-describe-interfaces">Types Aren’t Sufficient to Describe Interfaces</h3>
 <p>Something John Ousterhout’s <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php">A Philosophy of Software
 Design</a> talks about is about
 the distinction between a software module’s interface and its implementation.
@@ -254,10 +250,10 @@ fields</a>. – But I guess I
 wish I saw people say “types <em>and</em> documentation”. (Although perhaps by the time
 you add enough features to the DSL, you’ve essentially just got hard-coded
 values in a general purpose programming language).</p>
-<h2 id="toolinglsp">Tooling/LSP</h2>
+<h3 id="toolinglsp">Tooling/LSP</h3>
 <p>I expect it will improve, but I found that the Nickel LSP server wasn’t quite
 clever enough to go-to-definition for all the situations I tried it in.</p>
-<h2 id="overall">Overall</h2>
+<h3 id="overall">Overall</h3>
 <p>Overall, I was pleased with my experience.</p>
 <p>“JSON plus functions” does let me apply creativity to describe a configuration
 in a way that I find to be a good balance of cleverness and clarity.</p>
@@ -284,94 +280,5 @@ there are also many benefits.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

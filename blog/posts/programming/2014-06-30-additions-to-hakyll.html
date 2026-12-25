@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -53,11 +49,11 @@ and ‘teaser’ text for each post.</p>
 <p>The repository for this site is at
 <a href="https://github.com/rgoulter/my-hakyll-blog">rgoulter/my-hakyll-blog</a>
 if you want to see the actual commits.</p>
-<h3 id="tags">Tags</h3>
+<h4 id="tags">Tags</h4>
 <p>Doing a Google search for “hakyll tags” probably will lead you to the same
 tutorial I found. But you found yourself here, so I’ll point out I used
 <a href="http://javran.github.io/posts/2014-03-01-add-tags-to-your-hakyll-blog.html">this tutorial</a></p>
-<h3 id="categories">Categories</h3>
+<h4 id="categories">Categories</h4>
 <p>The haddock documention for
 <a href="http://jaspervdj.be/hakyll/reference/Hakyll-Web-Tags.html">Hakyll.Web.Tags</a>
 describes that
@@ -73,7 +69,7 @@ add categories.<br />
 <a href="https://github.com/rgoulter/my-hakyll-blog/commit/336e3aee488fee2bb9f63eee34c848e9e8f1ad41">Here’s the commit where I make the changes</a>.
 The trickiest part was that the <a href="http://jaspervdj.be/hakyll/reference/Hakyll-Core-Identifier-Pattern.html">Glob</a>
 needed to be “posts/**.markdown” to match posts.</p>
-<h3 id="pagination-and-teasers">Pagination and Teasers</h3>
+<h4 id="pagination-and-teasers">Pagination and Teasers</h4>
 <p>These come hand in hand if you “adapt” from the same sites I did.<br />
 The literate-haskell of <a href="http://www.eanalytica.com/site/">EAnalytica’s site</a>
 has pretty candid comments discussing the Haskell it uses. In turn, EAnalytica
@@ -111,94 +107,5 @@ where my blog adds pagination and teasers.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

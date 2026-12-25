@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -64,7 +60,7 @@ to spreadsheets and document exporting/publishing.</p>
 which allows source code blocks of different languages to interact.</p>
 <p>It’s an underappreciated tool. For how useful the functionality is,
 it’s (at best) limited to Emacs users.</p>
-<h2 id="what-ive-found-it-useful-for">What I’ve Found it Useful For</h2>
+<h3 id="what-ive-found-it-useful-for">What I’ve Found it Useful For</h3>
 <p>“Plaintext Jupyter Notebooks” gets 95% of the way to describing org’s source code block evaluation.<br />
 – “Plaintext”, on the one hand, means it lacks some user-friendliness that Jupyter Lab’s rich web interface provides.
 On the other hand, plaintext has its own advantages.</p>
@@ -92,7 +88,7 @@ supports idiomatically embedding links to reference material, or explanation for
 commands were run. These are useful things for DevOps-related tasks.</li>
 </ul></li>
 </ul>
-<h3 id="nice-to-have-properties-for-notebooks">Nice-to-Have Properties for Notebooks</h3>
+<h4 id="nice-to-have-properties-for-notebooks">Nice-to-Have Properties for Notebooks</h4>
 <p>I suspect this takes a bit of practice to get right.</p>
 <ol type="1">
 <li><p>Easy to execute: notebooks are easy to execute for the notebook author.</p></li>
@@ -107,9 +103,9 @@ as much abstraction as helps make the code understandable, and no more.</p></li>
 (e.g. With the output of commands when querying a system that’s in a malformed state..
 it’d be useful to have a notebook which <em>reported</em> that bad state,
 without overwriting those results with the latest (presumably correct) state).</p>
-<h2 id="dynamics-executable-document-living-document-literate-programming">Dynamics: Executable Document, Living Document, Literate Programming</h2>
+<h3 id="dynamics-executable-document-living-document-literate-programming">Dynamics: Executable Document, Living Document, Literate Programming</h3>
 <p>Emacs org mode’s code block support enables some dynamics:</p>
-<h4 id="executable-document">Executable Document</h4>
+<h5 id="executable-document">Executable Document</h5>
 <p>Because the org mode’s source code blocks can be executed, with the results
 embedded in the document, the resulting document can be described as an
 “executable document”: it’s a document where you can execute the (embedded) code
@@ -120,14 +116,14 @@ you’d just re-execute the document).</p>
 <p>If the document emphasises documentation/specification, you can call it “executable documentation” or “executable specification”.<br />
 i.e. the benefits of a specification (communicating what something is) with the
 benefits of an automated check (confidence in the system’s correctness).</p>
-<h4 id="living-document">Living Document</h4>
+<h5 id="living-document">Living Document</h5>
 <p>A “living” document is a document which is fresh and maintained. (As opposed to
 outdated).</p>
 <p>In programming, ‘living documents’ often are associated with some kind of
 automated execution or generation.</p>
 <p>Executable documents can be maintained as living documents: you can be confident
 the document is ‘up to date’ by re-executing it.</p>
-<h4 id="literate-programming">Literate Programming</h4>
+<h5 id="literate-programming">Literate Programming</h5>
 <p>I think ‘literate programming’ is broadly (mis)understood as programming where
 the code and prose are freely mixed together.</p>
 <p>I think a more accurate and precise definition is: literate programming
@@ -139,7 +135,7 @@ by order that a compiler would require).</p>
 <p>Org mode’s source code supports this.<br />
 Though, I suspect good ‘literate programming’ is requires a good amount of
 discipline and thought.</p>
-<h2 id="org-babel-is-meta-programming">Org-Babel is Meta-Programming</h2>
+<h3 id="org-babel-is-meta-programming">Org-Babel is Meta-Programming</h3>
 <p>From <a href="https://orgmode.org/worg/org-contrib/babel/intro.html">the org mode community’s introduction to org babel</a>:</p>
 <blockquote>
 <p>Because the return value of a function written in one language can be passed
@@ -156,7 +152,7 @@ with R.</p>
 It’s up to the programmer to choose an appropriate way of arranging the code.</p>
 <p>I have not made much use of the <em>polyglot</em> nature of org-babel. But, I think it’s interesting.<br />
 It’s easy to imagine how having a notebook with a mix of =shell= (e.g. bash) cells, some =python= shells could be useful.</p>
-<h2 id="notebooks-interface-partway-between-manual-and-automated">Notebooks Interface: Partway Between “Manual” and “Automated”</h2>
+<h3 id="notebooks-interface-partway-between-manual-and-automated">Notebooks Interface: Partway Between “Manual” and “Automated”</h3>
 <p>I think the most common ways to interact with some program are either entirely manual, or entirely automated.</p>
 <p>e.g. if you’ve got some Python code, you’ll either run the code to observe its output;
 or perhaps you’ll write some automated check to have confidence that the code works.</p>
@@ -192,94 +188,5 @@ don’t quite have a fully automated setup easily available.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

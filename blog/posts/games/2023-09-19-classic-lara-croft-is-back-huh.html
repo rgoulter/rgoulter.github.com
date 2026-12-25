@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -48,7 +44,7 @@
 </div>
 
 <p><a href="https://twitter.com/tombraider/status/1702355960809812035">A remaster of the first three Tomb Raider games has been announced</a>.</p>
-<h3 id="remastered-games">Remastered Games</h3>
+<h4 id="remastered-games">Remastered Games</h4>
 <p>This continues a trend of classic games receiving touch ups and being sold as new.</p>
 <p>For gamers, this has the advantage of making these remastered games easy to play on modern systems. Without such remasters, you’d either have to play the game on a console with physical media, or perhaps fiddle with compatibility mechanisms to get the game to play on PC.</p>
 <p>This seems to have gone quite well for the “Age of Empires” series.<br />
@@ -58,7 +54,7 @@ In the end, they re-released it twice: with an “HD” edition, and then with a
 Unfortunately, here the remaster altered some of the iconic graphics from the original. The game removed nazi swastikas, but also some of the Japanese “rising sun” icons. (Although I disagree with their removal from the game, I can at least understand why you’d want to remove nazi swastikas; I find removing big red circles a bit too much, though). – The game doesn’t depict brutal realities of war; but it does depict situations where a small crew of Allied commandos go and beat up a bunch of the bad guys (including situations where enemies occupy towns, and use prisoners of war for labour).<br />
 So, the argument of “the removed symbols may remind people of the bad things done in war” is bizarre, since you’re playing as <em>the good guys stopping the bad guys</em>.</p>
 <p>Other old classics like Crash Bandicoot and Spyro have had faithful re-releases.</p>
-<h3 id="different-laras">Different Laras</h3>
+<h4 id="different-laras">Different Laras</h4>
 <p>The “Tomb Raider” series has had several different generations of its series:</p>
 <p>The original, classic “Tomb Raider” was developed by Core Design; these Tomb Raider games still have numbers after the title. By “Tomb Raider IV”, the developers were a somewhat burnt out, and so killed off Lara at the end of the game. TR5 was told as flashbacks. – TR6 was an attempt at making a new game for the next generation of consoles; but the game was released in an unfinished state and wasn’t all that good.</p>
 <p>Crystal Dynamics picked up “Tomb Raider” with a reboot with a more dramatic “Lara Croft”; these games “Tomb Raider: Legend”, “Tomb Raider: Anniversary” (a remake of TR1), and “Tomb Raider: Underworld” were quite different than the classics: the controls were for twin-stick controllers, giving players control of the camera; and Lara had a different look (replacing the classic green tank top with a khaki top).</p>
@@ -69,7 +65,7 @@ The gameplay in the games changes again, now closer to an open-world action game
 Kerzner describes classic Lara as a Byronic heroine (passionate and heroic, but unlikable/antisocial), whose exaggerated figure reflects the exaggerated gameplay; whereas Survivor Lara is more down to earth as a character, with a relatively more realistic figure, but more of a damsel-in-distress in a game with mass-market accessibility.</p>
 <p>(The ways in which Survivor Lara is less-than-ideal is also interesting: the more action-oriented gameplay leads to this ‘realistic’ Lara killing <em>way</em> more people than the classic Lara ever did; and although the new look is more ‘realistic’, it’s still the same Megan-Fox-in-Transformers glamorous with a thin layer of dirt on top despite the brutal adventuring).</p>
 <p>Kerzner also describes the current zeitgeist’s attitude to big boobs as “eww, icky”, as a response to negative sexual attention many women receive; that the big boobs get removed so as to reduce repulsiveness (as opposed to adding other stuff, to add appeal elsewhere). – This leads to the notion that the title of Kerzner’s video responds to: that Survivor Lara is presumed to be ‘more feminist’.</p>
-<h3 id="classic-lara-is-back">Classic Lara is Back</h3>
+<h4 id="classic-lara-is-back">Classic Lara is Back</h4>
 <p>And so it’s quite surprising to see that these remastered games feature a Lara that retains the look of the original.</p>
 <p>Or as <a href="https://www.youtube.com/watch?v=-4HX0fXY8yo">Melonie Mac</a> puts it:</p>
 <p>“[I wanted a remaster, but was worried they] would mess it up … the design would look bad, they would change Lara’s proportions, they would change the controls. That’s a huge thing: the controls!”</p>
@@ -90,7 +86,7 @@ Kerzner describes classic Lara as a Byronic heroine (passionate and heroic, but 
 </ul></li>
 </ul>
 <p>Overall.. short-shorts in the snow is a bit silly; but, as is someone carrying around an arsenal of weapons, leaping acrobatics around in gunfights, going 1-on-1 against a T-Rex!, and dodging around ancient traps. – Short-shorts in snow is silly, but I don’t think it weighs significantly so as to degrade the character.</p>
-<h3 id="hashtag-representation">Hashtag Representation</h3>
+<h4 id="hashtag-representation">Hashtag Representation</h4>
 <p>I find it striking that a number of the people reacting on social media to the announcement of the TR Remaster were women.</p>
 <p>As always: generally, you can’t say “this group of people all think the same way”. It’s frustrating for people to feel left out or rejected.<br />
 Kerzner’s video does a good job discussing why some women don’t love the classic Lara look.<br />
@@ -130,94 +126,5 @@ In Mac’s discussion that classic Lara’s appearance is significant, by reduci
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

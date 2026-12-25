@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -56,7 +52,7 @@ The levels themselves are laid out along an easily discernable grid.<br />
 This makes the navigation physics pretty easy to understand.<br />
 But, it’s also quite a constraint on the ability to design good looking levels.</p>
 <p>Despite that, there are many memorable moments throughout the game that leaves more of an impact than, say, a more spectacle-heavy game like Call of Duty.</p>
-<h3 id="the-gameplay-loop">The Gameplay Loop</h3>
+<h4 id="the-gameplay-loop">The Gameplay Loop</h4>
 <p>At its moments of low friction, Tomb Raider II involves traversing through an area, dealing with any threats (e.g. enemies or traps), and perhaps collecting key items or interacting with switches in order to get to the next area. – e.g. you’ll notice there’s a switch, you’ll pull the switch, and this opens a door nearby where you’ll then proceed to the next area.</p>
 <p>When there’s more friction, often you’ll have overlooked some part of the area that allows you to proceed; or perhaps there’s some under-explained puzzle mechanic that you need to understand to continue.</p>
 <p>“Under-explained puzzle mechanic” is a good thing. A puzzle explained isn’t much of a puzzle.<br />
@@ -69,7 +65,7 @@ I’d say it’s “soft stuck” when you’re not fully certain how to proceed
 Whereas, you feel “hard stuck” if you still think you’ve checked everywhere, and you think you’ve tried everything that could possibly work.<br />
 – It’s <em>really</em> satisfying to think: “Hmm, okay, I’ll try this,” and for that to be the solution.</p>
 <p>I felt more stuck early on in the game. For the last two levels, the challenge shifted to the areas being trap-heavy.</p>
-<h3 id="the-controls">The Controls</h3>
+<h4 id="the-controls">The Controls</h4>
 <p>These days, with twin stick controllers, the most common controls involve using the right stick for controlling the camera, and the left stick for movement.</p>
 <p>These classic Tomb Raider games use “tank controls”. i.e. up/down/left/right control Lara relative to <em>Lara’s body</em>, regardless of where the camera is looking.</p>
 <p>This works well with the grid system to have a navigation logic which works quite discretely. It’s something like: Lara can do a standing jump reaching 1 block away; or a running jump reaching 2 blocks away; or she can grab the edge of a block 3 blocks away after a running jump.</p>
@@ -79,7 +75,7 @@ This makes combat more about acrobatically dodging around enemies (and navigatin
 Two things I miss from twin-stick controls: the controls don’t support strafing around an enemy; and with the auto aim, it’s difficult to tell which target I’m aiming at (which is important for one level where there are friendly units).</p>
 <p>The tank controls are more direct, more raw, and ‘lower level’ than the twin-stick controls. – You can screw up and look stupid; but it’s satisfying to pull off an elegant maneouver.</p>
 <p>What <em>doesn’t</em> work well is that since the tank controls’ camera is automatically controlled, this can result in awkward situations where you can’t see what’s in front of you. This mostly impacts combat in some places.</p>
-<h3 id="memorable-moments">Memorable Moments</h3>
+<h4 id="memorable-moments">Memorable Moments</h4>
 <p>The start of the underwater missions sees Lara underwater, and the first thing we have to do is find a pocket of air to breathe in!<br />
 I don’t <em>love</em> the underwater levels; I think the underwater combat is lame.<br />
 But, the design of the levels is fun. At one part, you’re in an upside-down ocean liner.</p>
@@ -107,94 +103,5 @@ But, the design of the levels is fun. At one part, you’re in an upside-down oc
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

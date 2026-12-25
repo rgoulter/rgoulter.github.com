@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -54,7 +50,7 @@ say.</p>
 <p>This is a draft. <a href="https://onedrive.live.com/redir?resid=D8B6217BE240272D!94399&amp;authkey=!AH692L5mL_TVLeo&amp;ithint=file%2cpptx">Here is a link to the presentation
 draft</a>.<br />
 (Obviously, the colours need to change.).</p>
-<h1 id="what-is-my-fyp">What is my FYP?</h1>
+<h2 id="what-is-my-fyp">What is my FYP?</h2>
 <p>Let’s have a GIF explain that:</p>
 <figure>
 <img src="https://github.com/rgoulter/c-worksheet.vim/raw/master/demo.gif" class="img-responsive" alt="demo" />
@@ -98,7 +94,7 @@ etc.).</p>
 plugin for Vim).<br />
 (It’s got a handful of stars on GitHub. You just know I’m amazing at
 publicity.).</p>
-<h1 id="goals-for-presentation-meta">Goals for Presentation (Meta)</h1>
+<h2 id="goals-for-presentation-meta">Goals for Presentation (Meta)</h2>
 <p>Hopefully, (esp. if you play around with it yourself), you’ll think that’s
 kinda cool.<br />
 I’ll know if I did a good job with my talk if you walk out thinking “that’s it,
@@ -118,14 +114,14 @@ esoteric aspects of (simple) C99, my favourite being:</p>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>isWhitespace<span class="op">[</span><span class="ch">'a'</span><span class="op">];</span>  <span class="co">//&gt; 0</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>isWhitespace<span class="op">[</span><span class="ch">' '</span><span class="op">];</span>  <span class="co">//&gt; 1</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>isWhitespace<span class="op">[</span><span class="ch">'</span><span class="sc">\t</span><span class="ch">'</span><span class="op">];</span> <span class="co">//&gt; 1</span></span></code></pre></div>
-<h2 id="whats-in-it-for-you-motivation-for-caring-about-the-presentation">“What’s In It For You” / Motivation For Caring About the Presentation</h2>
+<h3 id="whats-in-it-for-you-motivation-for-caring-about-the-presentation">“What’s In It For You” / Motivation For Caring About the Presentation</h3>
 <p>Something like ‘Example of a cool Programming-Language Application project you
 can make, once you have knowledge of how to make a parser &amp; roughly you could
 implement it’, esp. if the inspiration is ‘I want that for <em>my favourite
 language</em>’.</p>
 <p>On the other hand, PL applications needn’t be like this, and can be more
 modest, like, ‘organise imports’ or ‘indent properly’ or so.</p>
-<h1 id="parsers-and-pl-applications">Parsers and PL Applications</h1>
+<h2 id="parsers-and-pl-applications">Parsers and PL Applications</h2>
 <p>– It can become clear by the terminology, the way someone talks, how much they
 know or don’t know about a subject. “Parsers” is one of these areas I don’t
 know all that much about. (I never took the compilers/parser course.).</p>
@@ -141,7 +137,7 @@ different approaches.).</p>
 <p>But a key point I learned is, if you want to show results within functions /
 nested scopes / control structures, it’s not enough to just pass it off to a
 REPL. You must be able to parse the source code.</p>
-<h2 id="making-use-of-the-ast">Making Use of the AST</h2>
+<h3 id="making-use-of-the-ast">Making Use of the AST</h3>
 <p>In situations where you’re writing programs whose data is other programs,
 you’re going to want to make use of techniques a level abstracted from directly
 traversing the AST.</p>
@@ -166,7 +162,7 @@ be done in a similar way.</p>
 <p>Anyway. The dynamic (in ANTLR) is usually that the Tree Listeners can be used
 to ‘grab what you want’ out of the AST, Tree Visitor is better at ‘evaluating’
 some part of the AST to a value.</p>
-<h2 id="my-choice-of-parser-technique">My Choice of Parser / Technique</h2>
+<h3 id="my-choice-of-parser-technique">My Choice of Parser / Technique</h3>
 <p>For the ‘parser’, I made use of ANTLR parser-generator (like flex/yacc; just
 give it a BNF-esque grammar, and it generates the lexer/parser for you). Mostly
 because this can generate a parser in Java, and I was using Scala for the
@@ -199,7 +195,7 @@ not suffice because you still need to know for a statement e.g. <code>x = y = 4
 <em>what</em> information you’d like to get from GDB/LLDB). – This isn’t necessarily
 a bad approach.</p>
 <p><img src="http://i.imgur.com/i2WKSkH.png" class="img-responsive" /></p>
-<h3 id="instrumenting">Instrumenting</h3>
+<h4 id="instrumenting">Instrumenting</h4>
 <p>The approach I <em>did</em> take was to ‘instrument’ (or ‘augment’) the code.<br />
 i.e. insert statements into the C program so that I can run the program to get
 the output.</p>
@@ -236,10 +232,10 @@ work on Windows, btw]).</p>
 challenge here is getting the ctype from a declaration. Furthermore, you need
 to be able to get the ctype of an expression, and from the ctype be able to
 generate ‘toString’ output for it.</p>
-<h1 id="considerations-made-when-doing-this-for-c">Considerations Made When Doing This For C</h1>
+<h2 id="considerations-made-when-doing-this-for-c">Considerations Made When Doing This For C</h2>
 <p>Specifically for C, my program basically outputs for declarations (like cdecl),
 and outputs values for expression statements.</p>
-<h3 id="representing-c-kinds">Representing C Kinds</h3>
+<h4 id="representing-c-kinds">Representing C Kinds</h4>
 <p>A C variable/expression will be of some type:
 * a primitive type (e.g. int, float, char),
 * a pointer to some C type,
@@ -267,14 +263,14 @@ congratulations. (If not, you probably haven’t heard of ADTs.).</p>
 <p>(See <a href="https://github.com/rgoulter/c-worksheet-instrumentor/blob/master/src/main/scala/edu/nus/worksheet/instrumentor/CType.scala">CType.scala</a>).</p>
 <p>In Java … ha ha ha, just kidding. (Just because you <em>can</em>, doesn’t mean you
 <em>should</em>.).</p>
-<h4 id="making-use-of-this-adt">Making use of this ADT</h4>
+<h5 id="making-use-of-this-adt">Making use of this ADT</h5>
 <p>Again, often in FP programming, once you have the types, the rest is fairly
 straight-forward. In my case:
 * I want this ‘CType’ from the AST. (kinda because C99 doesn’t have
 <code>typeof(x)</code>).
 * I want to output e.g. string-of some ‘CType’. (because C99 doesn’t have
 <code>stringof(x)</code>).</p>
-<h2 id="declarations">Declarations</h2>
+<h3 id="declarations">Declarations</h3>
 <p><img src="http://i.imgur.com/93zni61.png" class="img-responsive" /></p>
 <p>The devil is in the detail, but (in terms of ANTLR):
 * You can use a TreeVisitor to evaluate a declaration statement to a list of
@@ -291,14 +287,14 @@ members will look the same as a ‘normal’ declaration, etc.<br />
 – What helps here is comparing the ASTs of declarations which are quite
 similar. <code>int *(*a)[5];</code>, <code>int **b[5];</code>, <code>int (**c)[5]</code> have similar-ish trees,
 but very different semantics.</p>
-<h3 id="the-adts-make-it-easier">The ADTs make it easier</h3>
+<h4 id="the-adts-make-it-easier">The ADTs make it easier</h4>
 <p>In case the above diagram doesn’t make that obvious, then it’s roughly “collect
 the type specifiers and any point-to-(type-specifier) info; this is passed to
 the declarator as the AST is traversed. Something something recursion, and
 that’s how simple it is.<br />
 Again, roughly, since each alternative for the declarator corresponds to some
 alternative of the above ADT, it does help write the program logic.</p>
-<h3 id="cdecl">CDecl</h3>
+<h4 id="cdecl">CDecl</h4>
 <p>The actual cdecl (e.g. at cdecl.org, or as a programming exercise in the
 “Expert C Programming” book) is more/less a heuristic, doesn’t actually take
 care of all C declarations.<br />
@@ -306,13 +302,13 @@ But going from (String -&gt;) AST -&gt; CType, it’s not so hard to go CType -&
 to ‘explain’ what a C declaration is.<br />
 Figuring it out takes the same kindof logic as figuring out how to do AST -&gt;
 CType stuff.</p>
-<h2 id="expressions">Expressions</h2>
+<h3 id="expressions">Expressions</h3>
 <p>This is more/less straightforward, following the CType ADT.</p>
 <p>In particular, I use StringTemplate as a template rendering engine. (Like
 Python’s Jinja). So you have a <code>string_of_primitive</code>, <code>string_of_pointer</code>,
 <code>string_of_array</code>, etc. etc. and pass values to StringTemplate such that it can
 recursively generate the C code for you.</p>
-<h3 id="the-adts-make-it-easier-1">The ADTs make it easier</h3>
+<h4 id="the-adts-make-it-easier-1">The ADTs make it easier</h4>
 <p>Since what’s instrumented is C code, the goal is to come up with C code which
 constructs a String for some ctype. Again, since it’s recursive, then the code
 to generate this C code is going to involve recursion. So it’s just a matter of
@@ -321,11 +317,11 @@ etc.</p>
 <p>See
 <a href="https://github.com/rgoulter/c-worksheet-instrumentor/blob/master/src/main/resources/edu/nus/worksheet/instrumentor/templates/constructs.stg">constructs.stg</a>
 See</p>
-<h3 id="instrumenting-putting-it-all-together">Instrumenting: Putting it All Together</h3>
+<h4 id="instrumenting-putting-it-all-together">Instrumenting: Putting it All Together</h4>
 <p>I don’t reconstruct the AST directly, but just inject the instrumenting C code
 into a TokenStreamRewriter (one of ANTLR’s things, for a stream of the lexed
 tokens).</p>
-<h2 id="cool-stuff-segfault-handling">Cool stuff: Segfault Handling</h2>
+<h3 id="cool-stuff-segfault-handling">Cool stuff: Segfault Handling</h3>
 <p>That’s all ‘nice’, but something I’m quite proud of (&amp; in terms of ‘useful for
 a C beginner’) is it catches <code>SEGFAULT</code>s, and marks the output there:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> <span class="op">*</span>px<span class="op">;</span>     <span class="co">//&gt; px is pointer to int</span></span>
@@ -344,7 +340,7 @@ assignments &amp; function calls, excludes declaration statements) with the
 (like <code>catch { }</code>), output <code>SEGFAULT</code> to STDOUT, then exit.<br />
 – Of course, the instrumented C code then becomes something no sane human
 would ever write.</p>
-<h2 id="cool-stuff-type-inference-on-arbitrary-c-expressions">Cool stuff: Type Inference on Arbitrary C Expressions</h2>
+<h3 id="cool-stuff-type-inference-on-arbitrary-c-expressions">Cool stuff: Type Inference on Arbitrary C Expressions</h3>
 <p>Being able to infer the type of arbitrary expressions e.g. <code>4*12</code> or <code>p[q]</code>
 enhances the usability of the tool/plugin; the use case becomes “want to show
 the value of an expression at some point? Simply write that expression.”.</p>
@@ -353,7 +349,7 @@ array lookup, or a pointer offset.<br />
 But, again, while the logic is somewhat tedious, the code to do this inference
 straightforwardly follows the grammar/AST for expressions; and I’m not sure how
 you’d do that without an ADT like the one above.</p>
-<h1 id="limitations">Limitations</h1>
+<h2 id="limitations">Limitations</h2>
 <p>As discussed on the repository:</p>
 <ul>
 <li><p>No I don’t do squat with regards to <code>malloc</code>, etc. (Particularly since
@@ -364,7 +360,7 @@ mention custom ones like <code>xalloc</code>.).</p></li>
 It’s easy to come up with examples which show how tricky it could be to deal
 with that.</p></li>
 </ul>
-<h1 id="contributors-wanted">‘Contributors Wanted’</h1>
+<h2 id="contributors-wanted">‘Contributors Wanted’</h2>
 <p>If you find any bugs, I’d be delighted for you to file an issue.<br />
 – Keep in mind, though, that the Scala Worksheets tool doesn’t work when the
 program uses semicolons to delimit statements. - So I think I’ve not done a bad
@@ -385,7 +381,7 @@ to e.g. classpath issues.).<br />
 of tool-as-external-dependency would fix that.</p>
 <p>But of course, I’d be much happier to see people try and do some PL project
 with the language of their choice. (Doesn’t have to be a worksheet.).</p>
-<h1 id="now-that-i-have-your-attention---project-note-taking">Now That I Have Your Attention - Project Note Taking</h1>
+<h2 id="now-that-i-have-your-attention---project-note-taking">Now That I Have Your Attention - Project Note Taking</h2>
 <p>I think it’s fair to say no particular bit there is all that ‘hard’, but I can
 see that altogether it’s not exactly trivial.<br />
 FWIW, I had like half a year to make it. (Half, because who does most of their
@@ -444,94 +440,5 @@ would be needed),</li>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

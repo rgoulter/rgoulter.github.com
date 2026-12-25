@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -69,7 +65,7 @@ output annotated alongside the source code.</p>
 <p>You’d hope untouched code would stay working. – Nothing changed, so nothing should have broken.<br />
 In reality, since the project dependencies constantly get updated (e.g. library dependencies, and system tools), some code needed to change in order to build the code from source.</p>
 <p>Logging some thoughts here:</p>
-<h2 id="updating-the-c-worksheet-instrumentor-scala-project">Updating the C Worksheet Instrumentor (Scala Project)</h2>
+<h3 id="updating-the-c-worksheet-instrumentor-scala-project">Updating the C Worksheet Instrumentor (Scala Project)</h3>
 <p>The “C Worksheet Instrumentor” is the Scala part of the project which does the heavy work.</p>
 <p>Overall, the changes I made involved:</p>
 <ul>
@@ -93,7 +89,7 @@ This “C worksheet instrumentor” project was implemented using Scala, &amp; a
 <p>For building this, I used gradle.</p>
 <p>For Scala, I think the SBT (Scala Build Tool) is more common. <a href="../../posts/programming/2015-01-19-gradle-or-sbt.html">I wrote about my frustrations trying to set up the project with either back then</a>. (Since then, I moved to use gradle; I think because I was able to add a ProGuard configuration to gradle, but didn’t for SBT).<br />
 – I wish I could say my conclusion of “they both suck” was sophomoric. Perhaps “they’re both painful to set up” would be a more precise and tactful way of expressing it.</p>
-<h3 id="updating-gradle">Updating Gradle</h3>
+<h4 id="updating-gradle">Updating Gradle</h4>
 <p>In this case, where the <a href="https://github.com/rgoulter/c-worksheet-instrumentor/commits/master/build.gradle">build.gradle file was written in mid-2015</a>, the up to date release of gradle <a href="https://gradle.org/releases/">would have been v2.3; whereas at the time of writing, it’s Gradle 8.7</a>.<br />
 – I wasn’t able to use gradle 8.7 to run this old gradle file.</p>
 <p>I’ve since learned Gradle tooling itself does have solutions for “different projects depend on different gradle versions”: gradle supports generating a <a href="https://docs.gradle.org/current/userguide/gradle_wrapper_basics.html">“gradle wrapper” script</a>. This wrapper script will download &amp; invoke the appropriate gradle version.<br />
@@ -108,7 +104,7 @@ Previously, I had added code to the <code>build.gradle</code> related to shadowj
 e.g. it was able to explain to me to change from <code>jcenter()</code> to <code>mavenCentral()</code>, and syntax changes to the <code>dependencies {}</code> and <code>jar {}</code> blocks. This saves several minutes of time &amp; a search or two.</p>
 <p>And since Scala 2.11 didn’t run with a recent Java Runtime Environment, I updated the code (and matching dependencies) to Scala 2.12.</p>
 <p>In the end: <a href="https://github.com/rgoulter/c-worksheet-instrumentor/compare/cdd47b185df9690f9f5dde78d8f596b5c2af2296..74ceb4c1558450355488431bafe126641c0c480b">diff of changes to get the code to build</a>.</p>
-<h3 id="updating-ci">Updating CI</h3>
+<h4 id="updating-ci">Updating CI</h4>
 <p>One thing I did do well with this project was to have a fairly good test suite.</p>
 <p>I’d left the project in a state where it had CI jobs running on Travis CI, and on Appveyor.</p>
 <p>I do appreciate that these CI services often will let you run jobs for free, if your repository is public.</p>
@@ -116,33 +112,33 @@ e.g. it was able to explain to me to change from <code>jcenter()</code> to <cod
 <p>In the years since, Travis CI stopped running my jobs. So, I moved the builds for Linux/macOS to GitHub Actions.</p>
 <p>The builds failed AppVeyor due to Java version issues.<br />
 I got stuck for a moment since AppVeyor wasn’t reading the <code>appveyor.yml</code> file for build details. Deleting/recreating the AppVeyor sorted things out. (It had been something to do with AppVeyor’s behaviour for arbitrary git projects vs for GitHub-linked projects).</p>
-<h3 id="adding-nix">Adding Nix</h3>
+<h4 id="adding-nix">Adding Nix</h4>
 <p>The <a href="https://nixos.org/">nix package manager</a> has been a valuable tool to learn. It’s got a steep learning curve, but it’s very good at dealing with problems related to packaging. (Which, for developers, turns out to be <em>a lot</em>).</p>
 <p>One of the ways that writing CI/CD can be frustrating is for cases where something works locally, but figuring out how to run it on a fresh host can be frustrating.<br />
 With nix, this isn’t an issue. – Indeed, the CI/CD job I added which used nix really is trivial: it installs nix, and then runs <code>nix build .</code>.</p>
 <p>Another advantage with Nix is easy setup for isolated development environments. I remember reading blogposts like “my development setup for <lang>”. These days, it’s pretty much “a formatter, a linter, a language server”. Using a <code>shell.nix</code> means it’s easy to make these tools available (i.e. installed) when working on the project.</p>
 <p>The difficulty I ran into adding Nix support for the project was due to differences between how gradle wants to manage dependencies, vs how nix wants to. Searching through the nixpkgs codebase, a common approach is to use some kind of <a href="https://nixos.org/manual/nixpkgs/stable/#maven">Fixed Output Derivation deps pattern</a> in order to deal with the idiosyncracies of each. (Also, gradle uses <code>~/.gradle</code>, and nix builds its packages with <code>HOME</code> set to a non-existant directory, so the <code>gradle.user.home</code> had to be explicitly set to avoid issues).</p>
-<h3 id="minor-polishing">Minor Polishing</h3>
+<h4 id="minor-polishing">Minor Polishing</h4>
 <p>With the code building from source, and CI/CD in working state so as to run the build/tests for each commit, changes can be made with the confidence that if anything breaks, CI/CD will be able to catch problems.</p>
 <p>I spent time to add an “End to End” integration test: a test which called the command line program, and checked the results of the output. This was an improvement over the existing test suite, which ran the Scala code in-process.</p>
 <p>I also noticed that some tests failed when running on macOS where <code>cc</code> defaults to <code>clang</code>.<br />
 Turns out, some of the Worksheet functionality works with GCC but not Clang.<br />
 So, I refactored the tests so that the relevant parts of the test suite could be run with either GCC or with Clang.</p>
 <p>Another polish to add to the project was using <code>scalafmt</code> to ensure consistent code formatting across the project.</p>
-<h3 id="chatbot-llms-often-useful">Chatbot LLMs Often Useful</h3>
+<h4 id="chatbot-llms-often-useful">Chatbot LLMs Often Useful</h4>
 <p>As mentioned, I found a chatbot LLM to be useful for helping to update the code.</p>
 <p>To be honest, tasks like “update CI/CD” or “update the build file” are not glamorous: they might require knowing a fair amount about the tools, but the tools provide limited value.<br />
 (Whereas e.g. Nix is a powerful tool which lends itself to use cases outside of just “build this project”, and so is worth taking the time to learn).<br />
 – For these tasks, using chatbot LLMs helps make progress without having to spend a long time learning the tool.</p>
 <p>e.g. Since gradle files are written with the Groovy language (a Ruby-ish JVM language), and this is the only use of Groovy I have, it’s quicker to ask a chatbot “please write the Groovy code to…” than to spend time looking up Groovy syntax, and what methods Groovy lists have.</p>
 <p>Where I found it limited, with the LLM I was chatting with, was when I was asking a dumb question (trying something that goes against the grain of a tool’s approach), the chatbot was more inclined to give me an answer that sounded helpful, than to push back and say “no, it doesn’t work that way”.</p>
-<h3 id="lost-context-and-knowledge">Lost Context and Knowledge</h3>
+<h4 id="lost-context-and-knowledge">Lost Context and Knowledge</h4>
 <p>Working on a project so intermittently means you suffer from losing context/knowledge of various parts of it.</p>
 <p>Phrasing this in terms of risk and change: using something more unusual means there’s a higher risk that it’s more difficult to change if you need to.</p>
 <p>The more implicit and magical something is, the harder it is to identify.</p>
 <p>Scala is a complex language with a wide variety of sophisticated features.<br />
 I haven’t had to change the Scala codebase all that much. However, I do appreciate its ‘sophisticated’ features, such as the pattern matching, and named arguments.</p>
-<h2 id="updating-the-vim-plugin">Updating the Vim Plugin</h2>
+<h3 id="updating-the-vim-plugin">Updating the Vim Plugin</h3>
 <p>The C Worksheet is a neat idea, but it only really sense for the UI to be part of a text editor (rather than just listing annotated output on the command line).</p>
 <p>I had written <a href="https://github.com/rgoulter/c-worksheet.vim">c-worksheet.vim</a> back in 2015.</p>
 <p>Implementation-wise:<br />
@@ -181,94 +177,5 @@ The computer I use for day to day things is Linux. I happen to have Windows inst
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

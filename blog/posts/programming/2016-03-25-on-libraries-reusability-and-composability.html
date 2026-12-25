@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -74,7 +70,7 @@ interview question to determine whether or not a candidate can code.</p>
 comment from sindresorhus (who, apparently, curates the very popular
 awesome-nodejs list), defending one-line packages. – The defense, essentially,
 is that these are versioned ‘snippets’, which provide a reusable abstraction.</p>
-<h3 id="composition">Composition</h3>
+<h4 id="composition">Composition</h4>
 <p>A fun thing is. Haskell kids take this idea, and do kindof the opposite thing.
 Where NodeJS says “here’s a snippet we can use everywhere”, Haskell is more
 like “here’s a typeclass which is used everywhere”; e.g. semi-group or monoid
@@ -96,7 +92,7 @@ interpretation like in Ruby or Python).</p>
 compares/contrasts to Node’s.<br />
 Haskell’s typeclasses allow a benefit which you can’t really get easily in the
 more mainstream languages.</p>
-<h3 id="purpose-of-libraries">Purpose of Libraries</h3>
+<h4 id="purpose-of-libraries">Purpose of Libraries</h4>
 <p>Here’s a post from Benjamin Sandofsky, <a href="https://sandofsky.com/blog/third-party-libraries.html">“When to Avoid
 Libraries”</a>, arguing for
 prudence as to when to use external libraries; that programs should build their
@@ -111,7 +107,7 @@ interested in the details.</p>
 <p>Aside from saying “iterate towards a domain”, the other cute insights are “DRY
 code/libraries are quite difficult to debug”, and “if an abstraction leaks, no
 one cares which package is at fault in your program”.</p>
-<h3 id="other-thoughts">Other Thoughts</h3>
+<h4 id="other-thoughts">Other Thoughts</h4>
 <p>I can kindof agree with the idea of “reusable snippets of code” being a good
 thing. Usually the collections of snippets get called “Utils”. It’s common
 enough on various Java answers to see answers of “Oh, just use Apache Commons
@@ -140,94 +136,5 @@ don’t see that the above ethoses can reconcile.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

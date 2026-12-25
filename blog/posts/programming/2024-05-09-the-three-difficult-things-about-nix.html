@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -57,8 +53,8 @@
 <li><p>difficulty with software and how it mixes with Nix’s approach.</p></li>
 </ol>
 <p>Discussing this a bit more:</p>
-<h2 id="three-difficulties">Three Difficulties</h2>
-<h3 id="difficulty-with-the-nix-package-manager-itself">Difficulty with the Nix Package Manager Itself</h3>
+<h3 id="three-difficulties">Three Difficulties</h3>
+<h4 id="difficulty-with-the-nix-package-manager-itself">Difficulty with the Nix Package Manager Itself</h4>
 <p>When learning about Docker, you’ll need to learn about the difference between an “image” and a “container”.</p>
 <p>Or when learning Terraform, you need to build an intuition for how the providers model and manipulate the resources being declared.</p>
 <p>With the Nix package manager, there are also a bunch of concepts to learn.</p>
@@ -68,7 +64,7 @@ But, I agree it’s fair to say that the Nix expression language’s laziness ca
 And e.g. it took me some time to wrap my head around why many Nix files would open with <code>{ pkgs ? import &lt;nixpkgs&gt; {} }:</code>.</p>
 <p>Much of the community has adopted use of Nix Flakes.<br />
 There are several things about flakes that are not very ergonomic, and not all that intuitive, although overall I think they’re not too difficult to understand, and using flakes comes with more benefits than disadvantages.</p>
-<h3 id="difficulty-with-the-nixpkgs-codebase">Difficulty with the Nixpkgs Codebase</h3>
+<h4 id="difficulty-with-the-nixpkgs-codebase">Difficulty with the Nixpkgs Codebase</h4>
 <p>Nixpkgs is somewhat comparable to the “standard library” of Nix.</p>
 <p>A lot of Nix code will typically use common functions in nixpkgs. e.g. functions like <code>pkgs.mkShell</code> or <code>buildPythonPackage</code> <a href="https://wiki.nixos.org/wiki/Python">on the NixOS wiki page for Python</a> are a part of the nixpkgs codebase.</p>
 <p>Nixpkgs is a large codebase. It’s not immediately clear what’s useful and available. As you dive deeper into Nixpkgs, you quickly see it’s filled with a mixture of similar-but-different and often “clever” solutions to similar problems.</p>
@@ -76,14 +72,14 @@ There are several things about flakes that are not very ergonomic, and not all t
 <p>If you provided <code>pkgs.mkShell</code> in JavaScript, it would still be confusing to use.</p>
 <p>It can be difficult to figure out how to properly access and manipulate code in nixpkgs.</p>
 <p>The <code>lib.customisation</code> <a href="https://nixos.org/manual/nixpkgs/stable/#sec-functions-library-customisation">lib functions</a> are both confusing to understand and related to <code>.override</code> and <code>.callPackage</code> functions which are extremely common when dealing with Nix packages.</p>
-<h3 id="difficulty-with-software-and-how-it-mixes-with-nixs-approach">Difficulty with Software and How it Mixes with Nix’s Approach</h3>
+<h4 id="difficulty-with-software-and-how-it-mixes-with-nixs-approach">Difficulty with Software and How it Mixes with Nix’s Approach</h4>
 <p>This sorta applies more to NixOS than to Nix. (If someone runs into problems with Nix on non-NixOS, they can always just do things without touching Nix).</p>
 <p>One of the reasons Nix is difficult is that when something goes wrong, it often requires a deeper and broader understanding of what’s going, compared to other Linux systems. – You might need to understand what nix is doing, what the nixpkgs code in use is doing, or what the system-under-nix is doing.</p>
 <p>As a novice programmer, I could get by with copying and pasting snippets from StackOverflow (after searching for whatever error message I encountered). – Not so if you run into problems when on NixOS!</p>
 <p>Nix doesn’t <em>replace</em> other Linux things (like <code>make</code>), so much as it uses them in an uncommon way. – I recall reading a comment where someone’s cold shower against Nix hype was that it was “just” using <code>make</code> &amp; symlinks. – Nix and NixOS mean an additional layer that may need to be understood.</p>
 <p>Probably the most common example of this problem is that it’s difficult to run pre-built binaries on NixOS, unlike on most other Linux distributions. On other Linux systems, shared libraries get installed into a global location, and pre-built binaries are able to find these. Whereas NixOS puts shared libraries in isolated locations, so pre-built binaries don’t run without some massaging.</p>
 <p>It can be extra frustrating that something is easy on other Linux distributions but may be difficult with Nix/NixOS.</p>
-<h2 id="other-remarks">Other Remarks</h2>
+<h3 id="other-remarks">Other Remarks</h3>
 <p>There are sometimes difficulties people run into with Nix that don’t really fit into these categories. e.g. sometimes a tool takes an approach which doesn’t map well to how Nix wants things done. But, if someone has the above difficulties covered (they’ve got a good understanding of Nix, the relevant parts of Nixpkgs, and of what the program is doing), then the problem is more likely to feel tractable.</p>
 <p>Another way of putting the above difficulties is “you gotta know what you’re doing (if something goes wrong)”.<br />
 And for many developers, there’s an expectation of being able to get pretty far without needing to spend a long time learning all the details. (Often this is a pretty good strategy!).</p>
@@ -110,94 +106,5 @@ Nix provides benefits like “will work the same way next time you run it”, an
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

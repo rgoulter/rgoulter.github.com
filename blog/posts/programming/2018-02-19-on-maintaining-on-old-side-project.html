@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -72,8 +68,8 @@ process of finding a candidate. (Or so you’d think!).</p>
 portfolio’ and a step towards ‘good personal brand’; it seems like tech doesn’t
 particularly respect ‘good personal brand’.<br />
 So, side projects are just for fun. :-)</p>
-<h2 id="things-i-didnt-dounderstand-in-c-as-an-undergraduate">Things I Didn’t Do/Understand in C++ as an Undergraduate</h2>
-<h3 id="properly-setting-up-the-windows-build">Properly Setting Up the Windows Build</h3>
+<h3 id="things-i-didnt-dounderstand-in-c-as-an-undergraduate">Things I Didn’t Do/Understand in C++ as an Undergraduate</h3>
+<h4 id="properly-setting-up-the-windows-build">Properly Setting Up the Windows Build</h4>
 <p>The project is an old C++ project which was initially done for a computational
 geometry course. Generally, as an undergraduate, the process for such projects
 is “here’s how to manually install any dependency, here’s how to configure the
@@ -103,7 +99,7 @@ the relevant compiler to <code>PATH</code>.</p>
 <p>As an example of how ‘weird’ this is, CMake’s “MinGW Makefiles” didn’t work if
 MSYS2’s <code>sh.exe</code> was on <code>PATH</code>. With <code>MSYS2</code> and <code>MinGW</code> on the <code>PATH</code>, the
 correct generator to use would be <code>MSYS Makefiles</code>.</p>
-<h3 id="getting-the-thing-to-run-maybe-deploy">Getting the Thing to Run (&amp; Maybe Deploy)</h3>
+<h4 id="getting-the-thing-to-run-maybe-deploy">Getting the Thing to Run (&amp; Maybe Deploy)</h4>
 <p>My experience with programming in other languages:<br />
 If you can build the project, you can run the project.<br />
 My experience with C++:<br />
@@ -124,7 +120,7 @@ requisite DLLs for running the executable.<br />
 – It occurs to me that for “other languages”, I never really dealt with “how to
 deploy the program; how to share it with someone else”. This is one BIG
 advantage to JavaScript / web browser programs. (Or web applications).</p>
-<h3 id="vcpkg-is-great">VCPKG is Great</h3>
+<h4 id="vcpkg-is-great">VCPKG is Great</h4>
 <p>I am vaguely aware that conan.io is one piece of software trying to bring the
 concept of ‘modern language dependency installer’ to C++.</p>
 <p>I saw that an example of competing software is vcpkg.<br />
@@ -148,7 +144,7 @@ solved by distribution package managers like brew, pacman).<br />
 And that since vcpkgs is a privately-maintained repository of packages, rather
 than a ‘public federation’ of packages, there’s less effort required to find the
 dependencies which work for your project.</p>
-<h3 id="setting-up-appveyor">Setting Up AppVeyor</h3>
+<h4 id="setting-up-appveyor">Setting Up AppVeyor</h4>
 <p>One of the cool things about open-source projects these days is the fancy badges
 they have saying “hey the project is working”.</p>
 <p>Travis-CI is one such CI service which offers free builds for “open source”
@@ -171,7 +167,7 @@ time to realise that I was the caching didn’t affect the <code>init</code> sec
 AppVeyor build. (i.e. the cache only gets loaded for the <code>build</code> step, and
 cache gets saved after the <code>build</code> step).<br />
 Oops.</p>
-<h3 id="thoughts-on-the-c-language">Thoughts on the C++ Language</h3>
+<h4 id="thoughts-on-the-c-language">Thoughts on the C++ Language</h4>
 <p>The above remarks (e.g. about not knowing how to find DLLs, &amp; that it’s hard
 to install dependencies) are more about the environment C++ runs in, and the
 developer ecosystem.<br />
@@ -202,7 +198,7 @@ experienced programmer will run into. I don’t even know what kindof weird stuf
 that’d involve for C++!<br />
 But with C++, I feel it’s more like the ‘lowest common denominator’ of being
 able to write simple C++ programs (e.g. “Undergrad C++”) doesn’t cover very much.</p>
-<h2 id="concluding-thoughts">Concluding Thoughts</h2>
+<h3 id="concluding-thoughts">Concluding Thoughts</h3>
 <p>One way to summarize the above is I’ve gone from ‘I wrote a project in C++ while
 not knowing much about C++’ to ‘I had to learn a bit more about how C++ stuff
 works for polishing the project’.<br />
@@ -234,94 +230,5 @@ understanding what to avoid in a project, and what’s good to have.</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

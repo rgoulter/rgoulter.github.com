@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="./css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="./css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="./js/my_analytics.js"></script>
-        <script src="./js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -42,10 +38,10 @@
 -->
 <p>This page is for me to share notes of things I was confused by as I’ve
 used Nix.</p>
-<h1 id="concepts">Concepts</h1>
+<h2 id="concepts">Concepts</h2>
 <p>Nix is different enough from other programming tools
 that it’s necessary to have some discussion of concepts.</p>
-<h2 id="what-is-nix">What is Nix</h2>
+<h3 id="what-is-nix">What is Nix</h3>
 <p>Nix is to managing packages what lisp is to adding numbers together.</p>
 <p>More concretely, “Nix” refers to a package manager, the language those
 packages are written in; and usually referring to “Nix” also includes
@@ -57,7 +53,7 @@ can be hard to use. – It’s 95% wonderful, 5% pain in the arse.</p>
 is like Docker, without dealing with containers.</p>
 <p>If you think what you read about Nix (elsewhere) sounds interesting,
 try it out passively bit by bit over months.</p>
-<h2 id="derivations">Derivations</h2>
+<h3 id="derivations">Derivations</h3>
 <p>“Derivations” confused be for a long time.</p>
 <p>If you go through the widely recommended Nix Pills, prob’ly the first
 surprising Nix Pill is <a href="https://nixos.org/guides/nix-pills/our-first-derivation.html">pill 7, its intro to
@@ -87,7 +83,7 @@ high-level <code>.nix</code>”, and “realise” is the package actually being
 find it hard to appreciate without some familiarity with Nix stuff.
 But, Nix is much harder to understand without an intuition for what a
 derivation is.</p>
-<h2 id="realising-derivations">Realising Derivations</h2>
+<h3 id="realising-derivations">Realising Derivations</h3>
 <p>This also confused me for a long time: the relationship between
 Nix expressions and realised derivations.</p>
 <p>What also confused me is a <code>.nix</code> file might contain many derivations.<br />
@@ -107,7 +103,7 @@ statements).</p>
 Packages get built (which you’d expect to be an impure side-effect)
 from these declarative Nix expressions in source files, but not
 necessarily as simply/explicitly as “<code>package { src = ... }</code>”.</p>
-<h2 id="flakes">Flakes</h2>
+<h3 id="flakes">Flakes</h3>
 <p>Flakes are a recent addition to Nix.<br />
 People who understand flakes say flakes are cool.<br />
 (And now that I understand flakes a bit better: yeah, they’re cool).</p>
@@ -138,8 +134,8 @@ but the new-style command is:</p>
 <p>e.g. I wrote a flake for <a href="https://github.com/rgoulter/my-hakyll-blog">my hakyll
 blog</a>. I can build &amp; run the static
 site generator with just <code>nix run github:rgoulter/my-hakyll-blog</code>.</p>
-<h1 id="how-to">How To</h1>
-<h2 id="nix-env"><code>nix-env</code></h2>
+<h2 id="how-to">How To</h2>
+<h3 id="nix-env"><code>nix-env</code></h3>
 <p><code>nix-env</code> is easiest to start with, but also discouraged for being
 footgun-prone.</p>
 <p>Using <code>nix-env</code> can almost be a drop-in replacement for how you might otherwise
@@ -171,13 +167,13 @@ amount of requests for help in the community. It’s most likely to be
 used by beginners, who are likely to not know all the details of what
 they’re doing, or likely to not be able to figure out why an issue is
 occuring.</p>
-<h2 id="finding-packages">Finding Packages</h2>
+<h3 id="finding-packages">Finding Packages</h3>
 <ol type="1">
 <li><p><a href="https://search.nixos.org/packages" class="uri">https://search.nixos.org/packages</a></p></li>
 <li><p>To search the <code>nixpkgs</code>:</p></li>
 </ol>
 <div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nix</span> search nixpkgs <span class="op">&lt;</span>search term<span class="op">&gt;</span></span></code></pre></div>
-<h2 id="declarative-package-management">Declarative Package Management</h2>
+<h3 id="declarative-package-management">Declarative Package Management</h3>
 <p>“Declarative Package Management” is the easiest non-trivial thing to do with Nix.</p>
 <p>The Nixpkgs manual has a section describing <a href="https://nixos.org/manual/nixpkgs/stable/#sec-declarative-package-management">“declarative package
 management”</a>.</p>
@@ -200,7 +196,7 @@ is at about the same level).</p>
 <p>The first tricky taste of Nix is that there are several different ways
 to install this package.</p>
 <p>Non-exhaustively:</p>
-<h3 id="installing-with-packageoverrides">Installing with <code>packageOverrides</code></h3>
+<h4 id="installing-with-packageoverrides">Installing with <code>packageOverrides</code></h4>
 <p>At the time of writing, the manual suggests the way to use this
 expression is to override the list of packages in nixpkgs and add
 <code>myPackages</code>, by using <code>~/.config/nixpkgs/config.nix</code> with contents:</p>
@@ -219,7 +215,7 @@ expression is to override the list of packages in nixpkgs and add
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>And then installing this by running:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nix-env</span> <span class="at">--install</span> <span class="at">--attr</span> nixpkgs.myPackages</span></code></pre></div>
-<h3 id="installing-with-an-overlay">Installing with an Overlay</h3>
+<h4 id="installing-with-an-overlay">Installing with an Overlay</h4>
 <p>The chapter immediately following the Declarative Package Management
 in the nixpkgs manual is <a href="https://nixos.org/manual/nixpkgs/stable/#chap-overlays">about overlays</a>.</p>
 <p>Which seems like a nicer solution than the <code>packageOverrides</code> in <code>config.nix</code>.</p>
@@ -242,7 +238,7 @@ in the nixpkgs manual is <a href="https://nixos.org/manual/nixpkgs/stable/#chap-
 <div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nix-env</span> <span class="at">--install</span> <span class="at">--attr</span> nixpkgs.myPackages</span></code></pre></div>
 <p>And just re-running that each time <code>myPackages</code> is changed.</p>
 <p>e.g. here’s <a href="https://github.com/rgoulter/dotfiles/blob/1edb8db8345fe6eb11ebc401f20587499d30c086/nixpkgs/overlays/myPackages.nix">the overlay I was using</a>.</p>
-<h3 id="installing-with-vanilla-flake.nix">Installing with Vanilla <code>flake.nix</code></h3>
+<h4 id="installing-with-vanilla-flake.nix">Installing with Vanilla <code>flake.nix</code></h4>
 <p>For x86-64 Linux, with the following <code>flake.nix</code>:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode nix"><code class="sourceCode nix"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">description</span> <span class="op">=</span> <span class="st">&quot;A basic flake with declaratively managed packages&quot;</span><span class="op">;</span></span>
@@ -298,7 +294,7 @@ into the repository).</p>
 <span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="op">});</span></span>
 <span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>  <span class="op">};</span></span>
 <span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<h3 id="installing-with-flakes-nix-user-repository">Installing with Flakes (Nix User Repository)</h3>
+<h4 id="installing-with-flakes-nix-user-repository">Installing with Flakes (Nix User Repository)</h4>
 <p>Probably the tidiest way in the long term may be to organise your Nix code into
 its own repository.</p>
 <p>Making use of <a href="https://github.com/nix-community/nur-packages-template">nix-community’s nix-user-repository
@@ -328,7 +324,7 @@ to have:</p>
 <code>nix profile install github:&lt;username&gt;/&lt;repo&gt;#myPackages</code> or whatever
 URL. (The files have to be checked into a <code>git</code> repository).</p>
 <p>e.g. my <a href="https://github.com/rgoulter/nix-user-repository">nix user repository</a>.</p>
-<h3 id="installing-with-home-manager">Installing with Home Manager</h3>
+<h4 id="installing-with-home-manager">Installing with Home Manager</h4>
 <p><a href="https://github.com/nix-community/home-manager/">Home Manager</a> is to a
 user’s dotfiles what NixOS is to a Linux system.</p>
 <p>It’s widely used, and widely recommended. And presumably any scheme
@@ -344,7 +340,7 @@ Manager</a> has an example of using Home
 Manager for declarative management of <code>nix-env</code>.</p>
 <p>Seems like it’s worth trying if you’re comfortable copy-pasting now and
 understanding later, or once you’ve gained more familiarity with Nix.</p>
-<h2 id="nix-shell"><code>nix-shell</code></h2>
+<h3 id="nix-shell"><code>nix-shell</code></h3>
 <p>A nix shell is a shell which leverages Nix to make packages available
 when using that shell. (i.e. not installing the program to the user’s
 system).<br />
@@ -364,7 +360,7 @@ the current directory. A simple <code>shell.nix</code> file is:</p>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    neovim</span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">];</span></span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<h2 id="shells-with-nix-flakes">Shells with Nix Flakes</h2>
+<h3 id="shells-with-nix-flakes">Shells with Nix Flakes</h3>
 <p>“But <code>nix-shell</code> with a <code>shell.nix</code> like the above uses nix channels,
 not the fancy new flakes”.</p>
 <p>The new flake-aware Nix approach to get an ephemeral development
@@ -394,7 +390,7 @@ flake’s devShell) by running:</p>
 <p>With the <code>.envrc</code> generated from this template, the flake’s devshell
 is automatically built, and its packages made available to the current
 shell.</p>
-<h2 id="discussion-about-hello-world-tutorial">Discussion about Hello World Tutorial</h2>
+<h3 id="discussion-about-hello-world-tutorial">Discussion about Hello World Tutorial</h3>
 <p>The <a href="https://nixos.org/manual/nix/stable/expressions/simple-expression.html">Nix manual has a tutorial for a simple
 expression</a>;
 how to write a Nix package for gnu <code>hello</code>.</p>
@@ -490,8 +486,8 @@ that you can start to make use of the language-support section of <a href="https
 nixpkgs
 manual</a>,
 or the <a href="https://wiki.nixos.org/">NixOS Wiki</a>.</p>
-<h1 id="opinions">Opinions</h1>
-<h2 id="risks-of-nix-on-non-nixos">Risks of Nix on non-NixOS</h2>
+<h2 id="opinions">Opinions</h2>
+<h3 id="risks-of-nix-on-non-nixos">Risks of Nix on non-NixOS</h3>
 <p>Using Nix on operating systems that aren’t NixOS (macOS, or some other
 Linux) is the easiest way to get a taste of the Nix package manager.</p>
 <p>But it’s also prone to problems you won’t face on NixOS.</p>
@@ -505,7 +501,7 @@ too).</p>
 the compiler from a pure nix shell is one way to mitigate it.</p>
 <p>I think most people who use Nix eventually find there way to using
 NixOS.</p>
-<h2 id="nixos-is-easier-than-youd-anticipate">NixOS is Easier Than You’d Anticipate</h2>
+<h3 id="nixos-is-easier-than-youd-anticipate">NixOS is Easier Than You’d Anticipate</h3>
 <p>You can <em>expect</em> NixOS is not brutally difficult to use for most things.</p>
 <p>In terms of using NixOS on as the OS on your workstation:</p>
 <p>Put in the most optimistic pessimistic way: the main difference
@@ -530,10 +526,10 @@ using it before they gained a good understanding of Nix.</p>
 trying.<br />
 But I’d recommend trying nix on Linux or macOS first to get a taste of
 what the advantages and difficulties will be.</p>
-<h1 id="tips">Tips</h1>
-<h2 id="how-to-retain-nix-shell-so-it-doesnt-get-garbage-collected">How to Retain <code>nix-shell</code> so it Doesn’t Get Garbage Collected</h2>
+<h2 id="tips">Tips</h2>
+<h3 id="how-to-retain-nix-shell-so-it-doesnt-get-garbage-collected">How to Retain <code>nix-shell</code> so it Doesn’t Get Garbage Collected</h3>
 <p><a href="https://github.com/NixOS/nix/issues/2208" class="uri">https://github.com/NixOS/nix/issues/2208</a></p>
-<h2 id="the-sha256-hash-is-used-to-identify-the-source-for-fetchfromgithub-etc.">The <code>sha256</code> Hash is Used to <em>Identify the Source</em> for fetchFromGitHub, etc.</h2>
+<h3 id="the-sha256-hash-is-used-to-identify-the-source-for-fetchfromgithub-etc.">The <code>sha256</code> Hash is Used to <em>Identify the Source</em> for fetchFromGitHub, etc.</h3>
 <p>e.g. in the Nix expression:</p>
 <div class="sourceCode" id="cb26"><pre class="sourceCode nix"><code class="sourceCode nix"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fetchFromGitHub <span class="op">{</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">owner</span> <span class="op">=</span> <span class="st">&quot;istio&quot;</span><span class="op">;</span></span>
@@ -575,94 +571,5 @@ is).</p>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -51,12 +47,12 @@
 Anyhow, the games which have the highest number-of-hours-played on my Steam account are what you’d call “Open World” games. In this case, Saints Row the Third, and Just Cause 2.</p>
 <p>These 3 games each have a lot in common; and while they’re all quite a lot of fun (for probably the same reasons), they each have a slightly different approach to the open-world formula they follow; and none of them have everything which would make them a notch above the others.</p>
 <p>So, here are my musings and comparisons of these three games.</p>
-<h3 id="setting">1. Setting</h3>
+<h4 id="setting">1. Setting</h4>
 <p>In terms of general setting, Saints Row is set in a city, and you play as a gangster, and both Just Cause and Far Cry are set in an archipelagoes somewhere in the Pacific.<br />
 The environments don’t necessarily distinguish the games from each other, though; they’re all action-shooter games. Far Cry is first-person, the others third.</p>
 <p>What these games share in the open-world formula is primarily the ability to go wherever-you-want in the world (when not on a mission). But these games also share the concept of taking-over and conquering the island/city. (“the game world”, let’s say).<br />
 You start off as just a wee powerless peon and work your way up to be the king.</p>
-<h3 id="progressing">2. Progressing</h3>
+<h4 id="progressing">2. Progressing</h4>
 <p>So, in terms of how this conquest is made varies in each game.</p>
 <p>Far Cry has the most violent interpretation of conquest here.<br />
 In terms of conquerable territory, the Far Cry islands are populated with Outposts and Radio Towers.<br />
@@ -81,7 +77,7 @@ In Just Cause, there’re always enemies more/less everywhere (except the captur
 <p>Of these, Far Cry’s is the best; the mechanic to conquer, in a shooting game, is by shooting stuff.<br />
 Just Cause’s isn’t bad, but the player never really conquers anything which has a strong impact.<br />
 Saints Row’s is frustratingly bad. The activities in Saints Row play as minigames, and constrain the player. For all the hours I’ve put into Saints Row, I’ve not conquered the whole map because I can’t play the damn-minigames so well. The minigames detract from the game, I feel, in that I’m wanting to “get back to the game” when I’m playing the minigames.</p>
-<h3 id="getting-around">3. Getting Around</h3>
+<h4 id="getting-around">3. Getting Around</h4>
 <p>In an open world, it would be painful to have to walk from one end of a huge world to the other end. (Especially if there’s no gameplay in between).<br />
 The level of mitigating this varies from game to game.</p>
 <p>Far Cry 3 lets you Fast-Travel to outposts you’ve unlocked. (Teleports you there).<br />
@@ -99,7 +95,7 @@ Similar for helicopters (stored on helipads, not in garages).</p>
 The dynamic being that, once you get the fastest plane/helicopter, that becomes the quickest way to get from A to B; you’ll end up just flying to the destination and abandoning the helicopter. The vehicle loses value.<br />
 On the whole, I love this aspect of Saints Row, and it’s an example of something I wish Just Cause had; having a garage/helipad so as to freely get a vehicle you own. (In Just Cause, you can ‘buy’ a vehicle, but you only get the one vehicle, not free copies of it).<br />
 (Far Cry wouldn’t necessarily benefit from such a feature, since vehicles don’t play a huge role in getting around the island, and vehicles are littered about the island anyway).</p>
-<h3 id="money">4. Money</h3>
+<h4 id="money">4. Money</h4>
 <p>Far Cry 3 had money mostly used for buying weapons, ammo and attachments; maps (for collectibles) could also be bought from the store.<br />
 You get money for selling collected items. Loot to sell can be found from enemies, once killed, or from chests scattered about the world.<br />
 Other ways of making money were by doing activities. (Activities which involved lightly-constrained shooting; e.g. use weapon X to kill target Y; <em>not</em> unrelated minigames).<br />
@@ -112,7 +108,7 @@ A regular income is also given for each property owned; more properties = more-m
 <p>Of these, I like Saints Row’s idea of having some kind of regular income, which can be increased by owning more territory. (As an aside, if the expenses remain constant, then this means the player will conquer the map ‘exponentially’. I suspect what happens is that prices rise as well as how much money is earned).<br />
 Being able to farm for money is good, especially when the activity is good fun. Saints Row, I think, also has this; even though some of the activities are banal, activities where you get to cause mayhem in the streets with a tank are good fun.<br />
 A looting scheme only really makes sense with RPG elements in a game; but I’d say in an action game having to manually pick-up and sell items is rather tedious. (Far Cry 3 does some things to counter tedium; a quick-sell feature for obviously useless items, as well as a quick-ammo-refill feature mean there’s less micro-management of inventory).</p>
-<h3 id="character-progression">5. Character Progression</h3>
+<h4 id="character-progression">5. Character Progression</h4>
 <p>All three games make some use of starting out with a rather weak character, and turning him into something much stronger.</p>
 <p>Just Cause increases player’s maximum health for every 5 or so health collectibles found; and proficiency with weapons/vehicles similarly for their collectibles.<br />
 On the whole, though, your abilities with the grapple and parachuting and superhuman kickassery are pretty much there at the start.</p>
@@ -145,94 +141,5 @@ But, uh, I enjoyed these games, and liked different bits from each of them. As g
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

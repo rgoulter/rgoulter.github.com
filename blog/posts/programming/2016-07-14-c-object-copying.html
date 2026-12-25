@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -62,7 +58,7 @@ perhaps it may be easier to remember where C++ doesn’t copy things).</p>
 <p><a href="https://gist.github.com/rgoulter/b33b54ecc6f17e454387234d941e229b">Here’s one I prepared
 earlier</a>.
 (The gist program contains a good output listing for the snippets below).</p>
-<h2 id="a-custom-object">A Custom Object</h2>
+<h3 id="a-custom-object">A Custom Object</h3>
 <p>Consider a custom object <code>MyObj</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MyObj <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a> <span class="kw">public</span><span class="op">:</span></span>
@@ -98,7 +94,7 @@ earlier</a>.
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div>
 <p><code>MyObj</code> is a straightforward class; we provide a constructor, destructor,
 copy-constructor and assignment operator which each output when they’re called.</p>
-<h2 id="in-initialisation">In Initialisation</h2>
+<h3 id="in-initialisation">In Initialisation</h3>
 <div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>  MyObj x0 <span class="op">=</span> MyObj<span class="op">(</span><span class="dv">10</span><span class="op">);</span>  <span class="co">// A1</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  MyObj x1<span class="op">(</span><span class="dv">5</span><span class="op">);</span>           <span class="co">// A2</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  MyObj x2<span class="op">(</span>x1<span class="op">);</span>          <span class="co">// A3</span></span>
@@ -110,14 +106,14 @@ operator.</p></li>
 <li><p><code>A3</code> is an explicit call to the copy-constructor.</p></li>
 <li><p><code>A4</code> is also a call to the copy-constructor. (i.e. same as (<code>A3</code>)).</p></li>
 </ul>
-<h2 id="in-assignment">In Assignment</h2>
+<h3 id="in-assignment">In Assignment</h3>
 <div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>  x2 <span class="op">=</span> x3<span class="op">;</span>  <span class="co">// B1</span></span></code></pre></div>
 <ul>
 <li><code>B1</code> is a call to the assignment operator.<br />
 The copy-constructor isn’t invoked in the assignment operator (in this
 example).</li>
 </ul>
-<h2 id="in-function-calls">In Function Calls</h2>
+<h3 id="in-function-calls">In Function Calls</h3>
 <p>Consider functions:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> outp<span class="op">(</span>MyObj o<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">&quot;   Output MyObj(&quot;</span> <span class="op">&lt;&lt;</span> o<span class="op">.</span>x<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">&quot;)&quot;</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
@@ -133,7 +129,7 @@ example).</li>
 <li><p><code>C1</code>, a call to <code>outp</code> invokes a copy.</p></li>
 <li><p><code>C2</code>, where <code>outpC</code> takes a constant-reference, does not invoke a copy.</p></li>
 </ul>
-<h2 id="assigning-to-references">Assigning to References</h2>
+<h3 id="assigning-to-references">Assigning to References</h3>
 <div class="sourceCode" id="cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>  <span class="at">const</span> MyObj<span class="op">&amp;</span> crx0 <span class="op">=</span> x0<span class="op">;</span>  <span class="co">// D1</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  MyObj<span class="op">&amp;</span> rx0 <span class="op">=</span> x0<span class="op">;</span>         <span class="co">// D2</span></span></code></pre></div>
 <ul>
@@ -141,7 +137,7 @@ example).</li>
 <li><p><code>D2</code> doesn’t invoke a copy.</p></li>
 </ul>
 <p>Assigning to references doesn’t invoke copies.</p>
-<h2 id="results-of-functions">Results of Functions</h2>
+<h3 id="results-of-functions">Results of Functions</h3>
 <p>Consider the function:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>MyObj f1<span class="op">()</span> <span class="op">{</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">&quot;  f1():&quot;</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
@@ -166,7 +162,7 @@ from the function, and a copy-constructor to the tmp value.</li>
 semantics’.</li>
 </ul></li>
 </ul>
-<h2 id="pointer-dereferencing">Pointer Dereferencing</h2>
+<h3 id="pointer-dereferencing">Pointer Dereferencing</h3>
 <div class="sourceCode" id="cb9"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>  MyObj<span class="op">*</span> ptr <span class="op">=</span> <span class="kw">new</span> MyObj<span class="op">(</span><span class="dv">13</span><span class="op">);</span>  <span class="co">// F1</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  MyObj deref <span class="op">=</span> <span class="op">*</span>ptr<span class="op">;</span>          <span class="co">// F2</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  MyObj<span class="op">&amp;</span> derefRef <span class="op">=</span> <span class="op">*</span>ptr<span class="op">;</span>      <span class="co">// F3</span></span>
@@ -204,94 +200,5 @@ that.</li>
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>

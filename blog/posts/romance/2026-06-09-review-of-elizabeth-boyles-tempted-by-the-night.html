@@ -11,10 +11,6 @@
         <link rel="stylesheet" type="text/css" href="../../css/syntax-light.css" />
         <link rel="stylesheet" type="text/css" href="../../css/syntax-dark.css" media="(prefers-color-scheme: dark)" />
 
-        <!-- My analytics stuff -->
-        <script src="../../js/my_analytics.js"></script>
-        <script src="../../js/my_analytics_debug.js"></script>
-
         <!-- Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-H13NWYDX0G"></script>
         <script>
@@ -74,12 +70,12 @@ Here? It’s a romance between a shy wallflower character and a bad boy. The par
 I don’t think the above would have spoiled my experience reading the story.<br />
 I’d like to ramble or elaborate on some of these points below.<br />
 If you’ve read that much and aren’t convinced it could be worth reading? You probably won’t have your enjoyment ruined if I discuss some more details about the story.</p>
-<h2 id="rule-of-fun">Rule of Fun</h2>
+<h3 id="rule-of-fun">Rule of Fun</h3>
 <p>A well known rule in fiction is the “rule of cool”.</p>
 <p>The “rule of cool” explains away all sorts of objections like “that’s dumb” or “that makes no sense”.</p>
 <p>I reckon here, respect needs to be given to the “rule of fun”.</p>
 <p>That is to say.. you can have a lot of fun if you allow the book to have fun. Even if some things about the story are dumb.</p>
-<h2 id="my-favourite-moment-in-the-book">My Favourite Moment in the Book</h2>
+<h3 id="my-favourite-moment-in-the-book">My Favourite Moment in the Book</h3>
 <p>Throughout the plot, the hero is trying to discover the heroine’s identity.</p>
 <p>She doesn’t have control over her invisibility; she’s invisible from sunset to sunrise. – So, during the day, the historical romance parts of the story get emphasised, and in the evening, the magical and intimate parts.</p>
 <p>My favourite moment in the book occurs at a party where both the hero and heroine are in attendance:<br />
@@ -87,7 +83,7 @@ The gathering hold an archery competition among the women. The hero’s pretty h
 When it came time to shoot her shot, the heroine chickened out, not wanting to risk the hero discovering who she is and rejecting her.<br />
 But as the sun sets, and no one is looking, she takes another shot and performs masterfully.<br />
 – It’s such a great moment; the hero sees the archer and <em>knows</em> it’s his heroine because he knows her capability.</p>
-<h2 id="thats-not-all">That’s Not All</h2>
+<h3 id="thats-not-all">That’s Not All</h3>
 <p>I have more thoughts on what I love about this book, Elizabeth Boyle’s books more broadly. – They’re not as widely read as they deserve to be. I’d like to write more on that later.</p>
 <p>But I wanted to write this out first.</p>
 
@@ -111,94 +107,5 @@ But as the sun sets, and no one is looking, she takes another shot and performs 
                 <a href="https://jaspervdj.be/hakyll">Hakyll</a>
             </footer>
         </div>
-
-        <script>
-            // The callbacks we wanna use
-            // Phone-home, telling Google Analytics various metrics/dimensions
-
-            // Use custom dimensions & metrics
-            var AnalyticDimensionReaderKind = 'dimension1';
-            var AnalyticMetricActiveTime      = 'metric1';
-            var AnalyticMetricLongestIdleTime = 'metric2';
-            var AnalyticMetricReadCount       = 'metric3';
-
-            var gaCallbacks = {
-                "scrollPercent": function(ms, perc) {
-                    if (perc > 85) {
-                        // EVENT: Page read
-                        ga('send', {
-                            hitType:       'event',
-                            eventCategory: 'Scrolling',
-                            eventAction:   'atBottom',
-                            eventValue:    String(ms)
-                        });
-                    }
-                },
-                "read": function(ms, ct, timeToReach) {
-                    // Use this to set DIMENSION
-                    // timeToReach < 5s ==> Skim (default = Visitor)
-                    if (timeToReach < 5 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "skimmer");
-                    }
-
-                    // timeToReach > 30s ==> Reader
-                    if (timeToReach > 30 * 1000) {
-                        // dimension1 = ReaderKind
-                        ga('set', AnalyticDimensionReaderKind, "reader");
-                    }
-
-                    // EVENT: Page read
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Reading',
-                        eventAction:   'read',
-                        eventValue:    String(timeToReach)
-                    });
-
-                    // METRIC
-                    ga('set', AnalyticMetricReadCount, String(ct));
-                },
-                "initialIdle": function(ms) {
-                    // EVENT: Started Reading
-                    ga('send', {
-                        hitType:       'event',
-                        eventCategory: 'Scrolling',
-                        eventAction:   'begun',
-                        eventValue:    String(ms)
-                    });
-                },
-                "timeSpent": function(total, active, curIdle, initIdle, longestIdle) {
-                    // Update METRIC(S)?
-                    ga('set', AnalyticMetricActiveTime, String(active));
-                    ga('set', AnalyticMetricLongestIdleTime, String(longestIdle));
-                },
-                "idle": function(ms) {
-                },
-                "longestIdle": function(ms) {
-                }
-            }
-
-            window.onload = function() {
-                myAnalyticsInit(gaCallbacks);
-
-                //
-                // Initial dimensions & metrics
-                //
-
-                ga('set', AnalyticMetricReadCount, String(0));
-
-                // EVENT: Page load
-                ga('send', {
-                    hitType:       'event',
-                    eventCategory: 'pageLoad',
-                    eventAction:   'begun',
-                    eventValue:    String(0)
-                });
-
-                // DIMENSION: visitor
-                ga('set', AnalyticDimensionReaderKind, "visitor");
-            }
-        </script>
     </body>
 </html>
